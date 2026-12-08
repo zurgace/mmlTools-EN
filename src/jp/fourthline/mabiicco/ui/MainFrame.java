@@ -117,7 +117,11 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		loadWindowPeoperties();
 		addComponentListener(this);
-		setIconImage(AppResource.getImageIcon("/img/MabiIcco_Icon(Large).png").getImage());
+		// The app icon is not in the public source (.gitignore), so a source build has none.
+		var appIcon = AppResource.getImageIcon("/img/MabiIcco_Icon(Large).png");
+		if (appIcon != null) {
+			setIconImage(appIcon.getImage());
+		}
 
 		setJMenuBar(createMenuBar());
 
