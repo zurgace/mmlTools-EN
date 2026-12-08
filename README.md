@@ -3,7 +3,7 @@ mmlTools-EN
 
 An English version of **MabiIcco**, the Mabinogi MML editor, that also installs and runs on Linux.
 
-This fork is in beta: its releases are numbered separately from MabiIcco's, starting at v0.1.
+Ready-to-run downloads for Windows and Linux are published with [mabiscribe](https://github.com/zurgace/ai-mml-mabinogi-transcribed), a MIDI-to-MML tool, on its [Releases page](https://github.com/zurgace/ai-mml-mabinogi-transcribed/releases).
 
 
 ## Credit
@@ -29,6 +29,8 @@ MabiIcco and mmlTools are made by **Fourthline** (たんらる). The program is 
 
 
 ## Install on Linux
+
+For a prebuilt download that needs no Java or Ant, see the Linux steps in the [mabiscribe README](https://github.com/zurgace/ai-mml-mabinogi-transcribed#linux-ubuntu-arch-and-others). To build from this source instead:
 
 `install.sh` builds MabiIcco and installs it for your user only, so it needs no root: the program goes in `~/.local/share/mabiicco`, the `mabiicco` command in `~/.local/bin`, and a MabiIcco entry in your app menu.
 
@@ -108,13 +110,15 @@ To uninstall:
 
 ## Install on Windows
 
-1. Open the [Releases page](https://github.com/zurgace/mmlTools-EN/releases) and download `MabiIcco-windows.zip` from the newest release (while in beta, releases are marked **Pre-release**).
+MabiIcco for Windows comes in the mabiscribe download, next to mabiscribe itself.
+
+1. Open the [mabiscribe Releases page](https://github.com/zurgace/ai-mml-mabinogi-transcribed/releases) and download `mabiscribe-windows.zip` from the newest release (while in beta, releases are marked **Pre-release**).
 2. Right-click the zip, choose **Extract All...**, and extract it to a folder you own, such as `Documents` (not `Program Files`, where MabiIcco can't save its crash-recovery file).
-3. Open the extracted `MabiIcco` folder and double-click `MabiIcco.exe`. You don't need to install Java: MabiIcco comes with its own.
+3. In the extracted `mabiscribe` folder, open the `MabiIcco` folder and double-click `MabiIcco.exe`. You don't need to install Java: MabiIcco comes with its own.
 4. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. This appears because the exe isn't code-signed.
 5. For a desktop shortcut, right-click `MabiIcco.exe`, choose **Send to**, then **Desktop (create shortcut)**. On Windows 11, **Send to** is under **Show more options**.
 
-To update, delete the old `MabiIcco` folder and extract the new zip in its place. Your settings are kept in `%USERPROFILE%\.mabiicco.config`.
+To update, delete the old `mabiscribe` folder and extract the new zip in its place. Your settings are kept in `%USERPROFILE%\.mabiicco.config`.
 
 
 ## Instruments (DLS files)
@@ -134,4 +138,4 @@ Needs a JDK (17 or newer) and Apache Ant.
 * `ant jar` builds `MabiIcco.jar` in the repository root. Start it with `java -jar MabiIcco.jar`; it loads `lib/` from next to the jar.
 * `ant test` runs the tests.
 * `ant app-image` builds `dist/MabiIcco`, a copy of MabiIcco with its own Java runtime, for the system you run it on. On Windows that is `dist\MabiIcco\MabiIcco.exe`.
-* Pushing a tag such as `v0.1` makes GitHub Actions build the Windows zip and publish it as a release. The **Windows build** workflow can also be started by hand from the Actions tab, which builds the zip without a release.
+* The mabiscribe releases are built from this repository's `master` with `ant app-image`.
