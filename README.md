@@ -138,4 +138,4 @@ Needs a JDK (17 or newer) and Apache Ant.
 * `ant jar` builds `MabiIcco.jar` in the repository root. Start it with `java -jar MabiIcco.jar`; it loads `lib/` from next to the jar.
 * `ant test` runs the tests.
 * `ant app-image` builds `dist/MabiIcco`, a copy of MabiIcco with its own Java runtime, for the system you run it on. On Windows that is `dist\MabiIcco\MabiIcco.exe`.
-* The mabiscribe releases are built from this repository's `master` with `ant app-image`.
+* The mabiscribe releases build MabiIcco with `ant app-image` from a copy of this repository kept in the `mabiicco/` folder of [ai-mml-mabinogi-transcribed](https://github.com/zurgace/ai-mml-mabinogi-transcribed).
