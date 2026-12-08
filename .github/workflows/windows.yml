@@ -1,0 +1,32 @@
+# Builds MabiIcco.exe, bundled with its own Java runtime, on a Windows machine.
+# Push a tag such as v1.5.12 to publish MabiIcco-windows.zip as a GitHub release.
+# "Run workflow" on the Actions tab builds it without a release (download it from the run's page).
+name: Windows build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: ant -q app-image
+      - run: Compress-Archive -Path dist/MabiIcco -DestinationPath MabiIcco-windows.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MabiIcco-windows
+          path: dist
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: gh release create "${{ github.ref_name }}" MabiIcco-windows.zip --title "MabiIcco ${{ github.ref_name }}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

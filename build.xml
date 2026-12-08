@@ -140,4 +140,18 @@
 		</jar>
 	</target>
 	<!-- // jar task -->
+
+	<!-- app-image task: dist/MabiIcco with its own Java runtime (MabiIcco.exe when run on Windows). Needs jpackage (JDK 17+) on the PATH. -->
+	<target name="app-image" depends="jar">
+		<delete dir="dist" />
+		<copy todir="dist/input" file="${jardest}/${app.id}.jar" />
+		<copy todir="dist/input/lib">
+			<fileset dir="${lib}" includes="commons-compress/** flatlaf/**" />
+		</copy>
+		<exec executable="jpackage" failonerror="true">
+			<arg line="--type app-image --name ${app.name} --app-version ${app.version} --vendor ${app.vendor}" />
+			<arg line="--input dist/input --main-jar ${app.id}.jar --dest dist" />
+		</exec>
+		<delete dir="dist/input" />
+	</target>
 </project>
