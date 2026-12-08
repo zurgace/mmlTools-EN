@@ -11,8 +11,8 @@ import jp.fourthline.mmlTools.core.MelodyParser;
 import jp.fourthline.mmlTools.core.MMLException;
 
 /**
- * ドラムの和音分割
- * 2011/12/15からマビさんの仕様が変わりました. (和音1、和音2が使えません)
+ * Splits drums into the harmony parts
+ * Mabinogi's spec changed on 2011/12/15. (Harmony 1 and Harmony 2 can no longer be used)
  * @author たんらる
  */
 public class DrumTools extends MMLTools {	
@@ -33,7 +33,7 @@ public class DrumTools extends MMLTools {
 
 
 	/**
-	 * メロディーパートを指定のランクの文字数でカットする（打楽器分割用）
+	 * Cuts the melody part to the character count of the given rank (for percussion splitting)
 	 * @param cutRank
 	 */
 	private void cutMMLDrum(ComposeRank cutRank) {
@@ -45,13 +45,13 @@ public class DrumTools extends MMLTools {
 
 
 	/**
-	 * ドラムの和音分割で、和音２を曲の長さ分以上になるように休符を挿入する（打楽器分割用）
-	 * ほしいもの：　編集後のChord2とOversec
+	 * When splitting drums into harmonies, inserts rests so that Harmony 2 is at least as long as the song (for percussion splitting)
+	 * Wanted results: the edited Chord2 and Oversec
 	 * @throws MMLException
 	 */
 	private void drumChord2InsertPlaylength(boolean minText) throws MMLException {
 		// total length - chord2 timing value
-		double total_length = getPlayTime(); // 分割前の演奏時間を計算しておく
+		double total_length = getPlayTime(); // compute the playing time before splitting
 		double pre_chord2_length = chord2Parser.getPlayLengthByTempoList();
 		double sub_length = total_length - pre_chord2_length;
 
@@ -71,9 +71,9 @@ public class DrumTools extends MMLTools {
 			sb.append('r');
 		}
 
-		if (!minText) { // 終了調整モード
+		if (!minText) { // end-adjustment mode
 			sb.append(tailLength(beats));
-		} else {    // 文字数最小モード
+		} else {    // minimum-character mode
 			sb.append('r');
 		}
 
@@ -85,7 +85,7 @@ public class DrumTools extends MMLTools {
 	}
 
 	/**
-	 * OverTime分を少なくするコード
+	 * Code that reduces the OverTime amount
 	 * @param time
 	 * @return
 	 */
@@ -119,10 +119,10 @@ public class DrumTools extends MMLTools {
 
 
 	/**
-	 * 指定ランクで、ドラムのメロディパートを和音に分割する
-	 * @param cutRank 分割するランク
-	 * @param minText 終端モード　falseの場合、時間最適。trueの場合、文字数最小。
-	 * @return 分割後のMML
+	 * Splits the drum melody part into harmony parts at the given rank
+	 * @param cutRank rank to split at
+	 * @param minText end mode: false optimizes for time, true minimizes the character count.
+	 * @return the MML after splitting
 	 * @throws MMLException
 	 */
 	public String makeForMabiMML(ComposeRank cutRank, boolean minText) throws MMLException {
@@ -132,7 +132,7 @@ public class DrumTools extends MMLTools {
 		parsePlayMode(true);
 
 		if (mml_chord1 != "") {
-			// 分割した場合、MMLを編集するため、再計算されるようにする
+			// Splitting edits the MML, so make sure it gets recalculated
 			clearTimeCalc();
 			drumChord2InsertPlaylength(minText);
 		}
@@ -141,7 +141,7 @@ public class DrumTools extends MMLTools {
 	}
 
 	/**
-	 * 打楽器音量調節テーブル
+	 * Percussion volume adjustment table
 	 * @param vol
 	 * @return
 	 */
@@ -158,9 +158,9 @@ public class DrumTools extends MMLTools {
 	}
 
 	/**
-	 * ボリュームを　2/3　にする。
-	 * 高速に処理するため、独自実装。
-	 * 分割前に実行すること。
+	 * Scales the volume to 2/3.
+	 * Custom implementation for speed.
+	 * Must be run before splitting.
 	 * @throws MMLException
 	 */
 	public String disDrumVolume() throws MMLException {
@@ -190,7 +190,7 @@ public class DrumTools extends MMLTools {
 
 
 /**
- * MMLを分割する（打楽器分割用）
+ * Splits the MML (for percussion splitting)
  *
  */
 class MMLCutter {

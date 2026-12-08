@@ -9,7 +9,7 @@ import jp.fourthline.mmlTools.core.MMLTokenizer;
 
 
 /**
- * Archeage向けMMLへの変換
+ * Conversion to MML for ArcheAge
  */
 public final class AAOptimizer implements MMLStringOptimizer.Optimizer {
 	private final int INIT_AA_VOL = 100;

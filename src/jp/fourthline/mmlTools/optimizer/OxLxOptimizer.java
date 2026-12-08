@@ -14,7 +14,7 @@ import jp.fourthline.mmlTools.core.MMLTokenizer;
 
 
 /**
- * Ox, Lxを使用した最適化.
+ * Optimization using Ox and Lx.
  */
 public class OxLxOptimizer implements MMLStringOptimizer.Optimizer {
 
@@ -34,7 +34,7 @@ public class OxLxOptimizer implements MMLStringOptimizer.Optimizer {
 	}
 
 	/**
-	 * Lの文字列と、生成中文字列のBuilder.
+	 * The L string and the Builder for the string being generated.
 	 */
 	private final OptimizerMap map = createOptimizerMap();
 
@@ -65,7 +65,7 @@ public class OxLxOptimizer implements MMLStringOptimizer.Optimizer {
 	}
 
 	/**
-	 * すべてに文字列を無条件追加
+	 * Unconditionally appends the string to all of them
 	 */
 	private void addString(String s) {
 		map.values().stream().forEach(t -> t.append(s));
@@ -91,7 +91,7 @@ public class OxLxOptimizer implements MMLStringOptimizer.Optimizer {
 
 	protected StringBuilder newBuilder(StringBuilder sb, String lenString, String s, int insertBack) {
 		int len = sb.length();
-		// &や他の指示よりも前に配置する.
+		// Place it before & and other commands.
 		sb.insert(len-insertBack, "l"+lenString);
 		sb.append(s);
 		return sb;
@@ -121,10 +121,10 @@ public class OxLxOptimizer implements MMLStringOptimizer.Optimizer {
 		newBuilderMap.clear();
 		String minString = getMinString();
 
-		// 保有するbuilderを更新.
+		// Update the builders held.
 		map.forEach((key, builder) -> updateBuilder(key, builder, minString, noteName, lenString, insertBack));
 
-		// 新規のbuilderで保有mapを更新.
+		// Update the held map with the new builders.
 		newBuilderMap.forEach(map::updateMapMinLength);
 
 		FlexDotPattern.updateFlexDot(map, noteName, lenString);
@@ -278,7 +278,7 @@ public class OxLxOptimizer implements MMLStringOptimizer.Optimizer {
 				addString(token);
 			}
 			if (firstC == '&') {
-				// '&' 以外は順番どおり.
+				// Everything except '&' stays in order.
 				tokenStack += token.length();
 			}
 		}

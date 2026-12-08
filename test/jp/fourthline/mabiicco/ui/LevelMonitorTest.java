@@ -39,7 +39,7 @@ public final class LevelMonitorTest extends UseLoadingDLS {
 		int height = dialog.getHeight();
 		BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
 
-		// データありのレベル
+		// Level with data
 		obj.write(data);
 		obj.write(data);
 		assertEquals(30840, obj.getLeft().getMax());
@@ -52,7 +52,7 @@ public final class LevelMonitorTest extends UseLoadingDLS {
 		obj.paintComponent(image.getGraphics());
 		assertImage(fileSelect("levelMonitor1.png"), image);
 
-		// データがなくなった
+		// The data ran out
 		obj.write(z_data);
 		obj.write(z_data);
 		assertEquals(0, obj.getLeft().getMax());
@@ -65,7 +65,7 @@ public final class LevelMonitorTest extends UseLoadingDLS {
 		obj.paintComponent(image.getGraphics());
 		assertImage(fileSelect("levelMonitor2.png"), image);
 
-		// データがなくなって経過
+		// Time passes after the data ran out
 		for (int i = 0; i < 40; i++) {
 			obj.write(z_data);
 			obj.write(z_data);

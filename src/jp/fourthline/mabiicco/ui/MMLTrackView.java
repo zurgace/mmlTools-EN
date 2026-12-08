@@ -126,20 +126,20 @@ public final class MMLTrackView extends JPanel implements ActionListener {
 		toolBar.setFloatable(false);
 		northPanel.add(toolBar);
 
-		// 各パートのボタンとテキストフィールドを作成します.
+		// Create the button and text field for each part.
 		ButtonGroup bGroup = new ButtonGroup();
 		partButton = new JToggleButton[MMLPART_NAME.length];
 		mmlText = new JTextField[MMLPART_NAME.length];
 		for (int i = 0; i < MMLPART_NAME.length; i++) {
 			int gridy = 2*i + 1;
 
-			// パートタイトル
+			// Part title
 			partButton[i] = new JToggleButton( MMLPART_NAME[i] );
 			partButton[i].setFocusable(false);
 			mmlTextPanel.add(partButton[i], createGridBag(1, gridy, false));
 			bGroup.add(partButton[i]);
 
-			// パートのテキストフィールド
+			// Part text field
 			mmlText[i] = new JTextField();
 			mmlText[i].setEditable(false);
 			mmlText[i].setFocusable(false);
@@ -149,7 +149,7 @@ public final class MMLTrackView extends JPanel implements ActionListener {
 			mmlTextPanel.add(mmlText[i], createGridBag(3, gridy, true));
 		}
 
-		// 一番上のパートが初期の選択パート.
+		// The top part is selected initially.
 		partButton[0].setSelected(true);
 	}
 
@@ -165,7 +165,7 @@ public final class MMLTrackView extends JPanel implements ActionListener {
 	}
 
 	/**
-	 * マウスクリックで関連するボタンを選択状態にする.
+	 * Selects the related button on mouse click.
 	 */
 	private static class ButtonCombAdapter extends MouseAdapter {
 		private final JToggleButton button;
@@ -191,8 +191,8 @@ public final class MMLTrackView extends JPanel implements ActionListener {
 	}
 
 	/**
-	 * インデックス指定で MMLTrackViewを生成.
-	 * @param trackIndex TrackTabIconを各ボタンに設定するためのIndex値.
+	 * Creates an MMLTrackView for the given index.
+	 * @param trackIndex index used to set the TrackTabIcon on each button.
 	 * @param actionListener
 	 */
 	private MMLTrackView(int trackIndex, ActionListener actionListener) {
@@ -249,8 +249,8 @@ public final class MMLTrackView extends JPanel implements ActionListener {
 	}
 
 	/**
-	 * 選択中のMMLパートのindex値を返します.
-	 * @return 選択中のindex
+	 * Returns the index of the selected MML part.
+	 * @return the selected index
 	 */
 	public int getSelectedMMLPartIndex() {
 		for (int i = 0; i < MMLPART_NAME.length; i++) {
@@ -263,7 +263,7 @@ public final class MMLTrackView extends JPanel implements ActionListener {
 	}
 
 	/**
-	 * 指定されたIndexのMMLパートを選択します.
+	 * Selects the MML part at the given index.
 	 * @param index
 	 */
 	public void setSelectMMLPartOfIndex(int index) {
@@ -330,10 +330,10 @@ public final class MMLTrackView extends JPanel implements ActionListener {
 	}
 
 	/**
-	 * 楽器選択
+	 * Instrument selection
 	 *  N: melody, chord1, chord2
 	 *  D: melody
-	 *  V: songEX, songComboBoxは選択不可
+	 *  V: songEX, songComboBox cannot be selected
 	 * songEX
 	 *  V: songEX
 	 */
@@ -360,7 +360,7 @@ public final class MMLTrackView extends JPanel implements ActionListener {
 		InstClass inst = (InstClass) comboBox.getSelectedItem();
 		InstClass songInst = ((InstClass) songComboBox.getSelectedItem());
 
-		// 選択された楽器にあわせて、MMLパートの有効/無効化を行う.
+		// Enable/disable the MML parts according to the selected instrument.
 		boolean[] instEnable = inst.getType().getEnablePart();
 		boolean[] songExEnable = songInst.getType().getEnablePart();
 		int iconIndex = 0;

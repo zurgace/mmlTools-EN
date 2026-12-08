@@ -9,6 +9,6 @@ public enum BarLineType {
 	NORMAL,
 	BOLD,
 	DOTTED,
-	DOUBLE,  // 複縦線
-	FINAL;   // 終止線
+	DOUBLE,  // double bar line
+	FINAL;   // final bar line
 }

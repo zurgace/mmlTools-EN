@@ -67,7 +67,7 @@ public final class MMLOutputPanel extends JPanel {
 	}
 
 	/**
-	 * 楽譜集生成用
+	 * For generating the MML collection
 	 */
 	private MMLOutputPanel(Dialog parent, MMLTrack track, List<MMLText> textList, MMLScore score) {
 		this.dialog = new JDialog(parent, AppResource.appText("mml.output.split"), true);
@@ -164,7 +164,7 @@ public final class MMLOutputPanel extends JPanel {
 	}
 
 	/**
-	 * テーブル情報をコピーする
+	 * Copies the table info
 	 */
 	private void tableListOutput() {
 		String text = table.getTableListInfo();
@@ -172,7 +172,7 @@ public final class MMLOutputPanel extends JPanel {
 	}
 
 	/**
-	 * 現在のトラック名をコピーする
+	 * Copies the current track name
 	 */
 	private void currentSelectedTrackNameOutput() {
 		String text;
@@ -194,7 +194,7 @@ public final class MMLOutputPanel extends JPanel {
 	}
 
 	/**
-	 * 現在のトラックのMMLをコピーする
+	 * Copies the current track's MML
 	 */
 	private void currentSelectedTrackMMLOutput() {
 		int row = table.getSelectedRow();
@@ -204,7 +204,7 @@ public final class MMLOutputPanel extends JPanel {
 	}
 
 	/**
-	 * 現在のトラックを分割コピーするダイアログを表示する
+	 * Shows the dialog for split-copying the current track
 	 */
 	private void currentSelectedTrackMMLSplitOutput() {
 		int row = table.getSelectedRow();
@@ -213,7 +213,7 @@ public final class MMLOutputPanel extends JPanel {
 	}
 
 	/**
-	 * 楽譜集分割用のパネルを作成する
+	 * Creates the panel for splitting into an MML collection
 	 */
 	MMLOutputPanel createSelectedTrackMMLSplitPanel(int row) {
 		MMLTrack track = trackList.get(row);
@@ -241,7 +241,7 @@ public final class MMLOutputPanel extends JPanel {
 	}
 
 	/**
-	 * ダイアログを表示する.
+	 * Shows the dialog.
 	 */
 	public void showDialog() {
 		dialog.getContentPane().add(this);

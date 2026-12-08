@@ -32,7 +32,7 @@ import jp.fourthline.mmlTools.core.MMLTickTable;
 
 
 /**
- * "*.mml" (3mleさん) のファイルを扱います.
+ * Handles "*.mml" (3MLE) files.
  */
 public final class MMLFile extends AbstractMMLParser {
 	private final MMLScore score = new MMLScore();
@@ -99,7 +99,7 @@ public final class MMLFile extends AbstractMMLParser {
 
 	private void createTrack() {
 		for (Extension3mleTrack track : trackList) {
-			int program = track.getInstrument() - 1; // 3MLEのInstruments番号は1がスタート.
+			int program = track.getInstrument() - 1; // 3MLE instrument numbers start at 1.
 			if (MabiDLS.getInstance().getInstByProgram(program) == null) {
 				program = 0;
 			}
@@ -110,7 +110,7 @@ public final class MMLFile extends AbstractMMLParser {
 			InstType instType = MabiDLS.getInstance().getInstByProgram(program).getType();
 			MMLTrack mmlTrack;
 			if ( (instType == InstType.VOICE) || (instType == InstType.CHORUS) ) {
-				// 歌パート
+				// Song part
 				mmlTrack = new MMLTrack().setMML("", "", "", text[0]);
 			} else {
 				mmlTrack = new MMLTrack().setMML(text[0], text[1], text[2], "");
@@ -123,7 +123,7 @@ public final class MMLFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * 再生開始位置を設定します.
+	 * Sets the playback start position.
 	 * @throws MMLVerifyException 
 	 * @throws MMLExceptionList 
 	 */
@@ -157,9 +157,9 @@ public final class MMLFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * [3MLE EXTENSION] をパースし, トラック構成情報を取得します.
-	 * @param str [3MLE EXTENSION] セクションのコンテンツ
-	 * @return トラック構成情報
+	 * Parses [3MLE EXTENSION] and gets the track layout info.
+	 * @param str contents of the [3MLE EXTENSION] section
+	 * @return track layout info
 	 */
 	private List<Extension3mleTrack> parse3mleExtension(String str) throws MMLParseException {
 		StringBuilder sb = new StringBuilder();
@@ -202,8 +202,8 @@ public final class MMLFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * @param data decompress済みのバイト列
-	 * @return トラック構成情報
+	 * @param data decompressed bytes
+	 * @return track layout info
 	 */
 	private List<Extension3mleTrack> parseData(byte[] data) {
 		LinkedList<Extension3mleTrack> trackList = new LinkedList<>();

@@ -25,7 +25,7 @@ import jp.fourthline.mmlTools.MMLNoteEvent;
 import jp.fourthline.mmlTools.MMLTrack;
 
 /**
- * 複数トラックの音量変更する.
+ * Changes the velocity of multiple tracks.
  */
 public final class MultiTracksVelocityChangeEditor extends JPanel {
 

@@ -27,18 +27,18 @@ public final class DrumConverterTest extends UseLoadingDLS {
 		String mml1 = track.getOriginalMML();
 		String mml2 = "MML@<dddddddddddddddddddddddddddddddddddn11<fb+an15b<fn45g>>b<g>gn23eb+f>edff+gg+aa+b>cc+dd+eff+gg+aa+b>cc+dd+eff+gg+ao3dddddddddddddddddddddddddd,,;";
 
-		// 楽器がドラムではないのでなにもしないパターン.
+		// The instrument isn't a drum, so nothing happens.
 		assertFalse(DrumConverter.isDrumTrack(track));
 		DrumConverter.getInstance().midDrum2MabiDrum(mmlManager, RangeMode.ALL_TRACK);
 		track.generate();
 
 		assertEquals(mml1, track.getOriginalMML());
 
-		// 楽器をドラムに変更して実行, インポートしたデータでないと変換しない.
+		// Change the instrument to drums and run; nothing is converted unless it is imported data.
 		track.setProgram(27);
 		assertFalse(DrumConverter.isDrumTrack(track));
 
-		// 現在のデータをインポートしたデータとして設定
+		// Set the current data as the imported data
 		track.setImportedData(MMLScoreSerializer.toStringImportedData(track.getMMLEventList()));
 		assertTrue(DrumConverter.isDrumTrack(track));
 		DrumConverter.getInstance().midDrum2MabiDrum(mmlManager, RangeMode.ALL_TRACK);

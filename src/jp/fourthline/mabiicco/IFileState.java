@@ -5,7 +5,7 @@
 package jp.fourthline.mabiicco;
 
 /**
- * ファイル操作関連の動作インタフェース.
+ * Interface for file operations.
  */
 public interface IFileState {
 	boolean isModified();

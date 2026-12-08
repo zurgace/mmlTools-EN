@@ -115,7 +115,7 @@ public final class About {
 	}
 
 	/**
-	 * ショートカットキー情報の表示
+	 * Shows the shortcut key info
 	 * @param parentFrame
 	 * @param map
 	 */
@@ -161,7 +161,7 @@ public final class About {
 	}
 
 	/**
-	 * DLS情報の表示
+	 * Shows the DLS info
 	 * @param parentFrame
 	 */
 	public void showInstList(Frame parentFrame) {

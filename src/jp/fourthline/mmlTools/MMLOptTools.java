@@ -12,8 +12,8 @@ import jp.fourthline.mmlTools.core.MMLException;
 
 
 /**
- * MML修正ツール
- * 連続している音符を置換する（ノイズ除去目的）
+ * MML correction tool
+ * Replaces consecutive notes (for noise removal)
  * @author たんらる
  */
 public class MMLOptTools {
@@ -46,8 +46,8 @@ public class MMLOptTools {
 	};
 
 	/**
-	 * 変換パターン
-	 * space: 休符
+	 * Conversion patterns
+	 * space: rest
 	 */
 	private final String[] pattern64_tick = {
 			"64 64",
@@ -69,9 +69,9 @@ public class MMLOptTools {
 	};
 
 	/**
-	 * フルートノイズを消すための、後方64休符置換
-	 * @param mml （例：c4,f8,e-32）
-	 * @return 合成後の token
+	 * Trailing 1/64-rest replacement, to remove flute noise
+	 * @param mml (e.g. c4,f8,e-32)
+	 * @return the combined token
 	 */
 	public String replaceNoise(String mml) throws MMLException {
 		MMLTokenizer mt = new MMLTokenizer(mml);
@@ -135,10 +135,10 @@ public class MMLOptTools {
 	}
 
 	/**
-	 * 後方64休符置換
-	 * @param note ノート文字 ("c", "c+")
-	 * @param width Length文字 ("64", "8")
-	 * @return 合成後の token
+	 * Trailing 1/64-rest replacement
+	 * @param note note letter ("c", "c+")
+	 * @param width length text ("64", "8")
+	 * @return the combined token
 	 */
 	public String replaceTail64(String note, String width) throws MMLException {		
 		int patternIndex = -1;

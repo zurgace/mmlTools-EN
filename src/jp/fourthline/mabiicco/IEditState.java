@@ -9,7 +9,7 @@ import java.awt.Point;
 import jp.fourthline.mabiicco.ui.editor.EditTool;
 
 /**
- * 編集関連の動作インタフェース.
+ * Interface for editing operations.
  */
 public interface IEditState {
 	boolean hasSelectedNote();
@@ -27,10 +27,10 @@ public interface IEditState {
 	void setTempMuteAll();
 	void convertTuplet();
 
-	/** 連続した複数のノートが選択されているかどうかを判定する */
+	/** Checks whether multiple consecutive notes are selected */
 	boolean hasSelectedMultipleConsecutiveNotes();
 
-	/** 音符間の休符を削除する */
+	/** Removes the rests between notes */
 	void removeRestsBetweenNotes();
 
 	void octaveUp();
@@ -40,6 +40,6 @@ public interface IEditState {
 
 	void setEditStateObserver(IEditStateObserver observer);
 
-	/** 編集ツールの変更 */
+	/** Changes the edit tool */
 	void changeEditTool(EditTool tool);
 }

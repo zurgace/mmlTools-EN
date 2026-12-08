@@ -179,7 +179,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	private JFileChooser wavoutFileChooser;
 	private JFileChooser txtFileChooser;
 
-	// laf変更時に更新が必要なもののリスト
+	// List of things that need updating when the LAF changes
 	private final List<Component> updateUIComponents = new ArrayList<>();
 
 	private final MabiIccoProperties appProperties = MabiIccoProperties.getInstance();
@@ -197,7 +197,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * laf更新時に更新が必要なコンポーネントを追加する.
+	 * Adds a component that needs updating when the LAF is updated.
 	 * @param c
 	 */
 	public void addUpdateUIComponent(Component c) {
@@ -399,7 +399,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 							JOptionPane.WARNING_MESSAGE);
 				}
 
-				// mabiicco由来のファイルであれば, generateされたものにする.
+				// If the file came from MabiIcco, use the generated version.
 				if (score != null) {
 					score = score.toGeneratedScore(MabiIccoProperties.getInstance().reGenerateWithOpen.get());
 				}
@@ -435,7 +435,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 		NanoTime time = NanoTime.start();
 		MMLScore score = loader.parse();
 		if ( (score != null) && (score.getTrackCount() > 0) ) {
-			// ミュートボタンの状態を反映させるために, 先にミュート解除する.
+			// Unmute first so that the mute button state is reflected.
 			MabiDLS.getInstance().all();
 			mmlSeqView.setMMLScore(score);
 
@@ -468,7 +468,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	private void quitAction() {
-		//  閉じる前に、変更が保存されていなければダイアログ表示する.
+		//  Before closing, show a dialog if the changes haven't been saved.
 		if (checkCloseModifiedFileState()) {
 			System.exit(0);
 		}
@@ -476,7 +476,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 
 	/**
 	 * @param file
-	 * @return　保存に成功した場合は true, 失敗した場合は false を返す.
+	 * @return true if saving succeeded, false if it failed.
 	 */
 	private boolean saveMMLFile(File file) {
 		try {
@@ -551,8 +551,8 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * ファイル保存のためのダイアログ表示.
-	 * @return 保存ファイル, 保存ファイルがなければnull.
+	 * Shows the dialog for saving a file.
+	 * @return the file to save, or null if there is none.
 	 */
 	private File showSaveDialog(JFileChooser fileChooser, String suffix) {
 		String recentPath = appProperties.getRecentFile();
@@ -577,7 +577,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 
 			status = JOptionPane.YES_OPTION;
 			if (file.exists()) {
-				// すでにファイルが存在する場合の上書き警告表示.
+				// Show an overwrite warning if the file already exists.
 				status = JOptionPane.showConfirmDialog(mainFrame, AppResource.appText("message.override")+"\n"+file.getName(), AppResource.getAppTitle(), JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
 			}
 			if (status == JOptionPane.YES_OPTION) {
@@ -588,8 +588,8 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * 別名保存のダイアログ表示
-	 * @return 保存した場合は trueを返す.
+	 * Shows the Save As dialog
+	 * @return true if saved.
 	 */
 	private boolean showDialogSaveFile() {
 		saveFileChooser.setFileFilter(mmiFilter);
@@ -604,7 +604,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * MIDI-exportダイアログ表示
+	 * Shows the MIDI export dialog
 	 */
 	private void midiExportAction() {
 		File file = showSaveDialog(exportFileChooser, "mid");
@@ -626,7 +626,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * Wavファイル出力
+	 * WAV file output
 	 */
 	private void startWavOutAction() {
 		File file = showSaveDialog(wavoutFileChooser, "wav");
@@ -637,7 +637,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * ファイルからTrack単位のインポートを行う.
+	 * Imports tracks from a file.
 	 */
 	private void fileImportAction() {
 		File file = fileOpenDialog();
@@ -652,7 +652,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 			showTime("import", time);
 			if (score != null) {
 				appProperties.setRecentFile(file.getPath());
-				// 新規ファイルに何も変更していない状態でインポートする場合は既存トラックを削除する
+				// When importing into a new file that has no changes, remove the existing tracks
 				boolean newImport = (openedFile == null) && (!fileState.isModified());
 				new MMLImportPanel(mainFrame, score, mmlSeqView, newImport).showDialog();
 			}
@@ -660,16 +660,16 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * ファイルの変更状態をみて、アプリケーション終了ができるかどうかをチェックする.
-	 * @return 終了できる状態であれば、trueを返す.
+	 * Checks the file's modified state to see whether the application can exit.
+	 * @return true if it is OK to exit.
 	 */
 	private boolean checkCloseModifiedFileState() {
 		if (!fileState.isModified()) {
-			// 保存が必要な変更なし.
+			// No changes that need saving.
 			return true;
 		}
 
-		// 保存するかどうかのダイアログ表示
+		// Show the dialog asking whether to save
 		int status = JOptionPane.showConfirmDialog(mainFrame, AppResource.appText("message.modifiedClose"), AppResource.getAppTitle(), JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
 		if (status == JOptionPane.CANCEL_OPTION) {
 			return false;
@@ -678,12 +678,12 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 		}
 
 		if (openedFile == null) {
-			// 新規ファイルなので、別名保存.
+			// New file, so Save As.
 			return showDialogSaveFile();
 		} else {
-			// ファイルOpenされているが、サポート外なので別名保存.
+			// A file is open but saving its format isn't supported, so Save As.
 			if (isSupportedSaveFile()) {
-				// 上書き保存可.
+				// Can be saved in place.
 				return saveMMLFile(openedFile);
 			} else return showDialogSaveFile();
 		}
@@ -730,7 +730,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * 選択アクション
+	 * Selection action
 	 * @param action
 	 */
 	private void selectAction(Runnable action) {
@@ -746,7 +746,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 		mainFrame.setCanReloadFile(false);
 		if (openedFile != null) {
 			if (fileState.isModified()) {
-				// 上書き保存有効
+				// Enable Save
 				if (isSupportedSaveFile()) {
 					mainFrame.setCanSaveFile(true);
 				}
@@ -757,10 +757,10 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 			}
 		}
 
-		// undo-UI更新
+		// Update the undo UI
 		mainFrame.setCanUndo(fileState.canUndo());
 
-		// redo-UI更新
+		// Update the redo UI
 		mainFrame.setCanRedo(fileState.canRedo());
 	}
 
@@ -774,11 +774,11 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 		mainFrame.setPasteEnable(editState.canPaste());
 		mainFrame.setRemoveRestsBetweenNotesEnable(editState.hasSelectedMultipleConsecutiveNotes());
 
-		// 楽譜集分割-UI更新
+		// Update the MML collection split UI
 		var track = mmlSeqView.getActiveTrack();
 		mainFrame.setXExport((track != null) && (!track.mmlRank().canCompose()));
 
-		// 追加通知.
+		// Additional notification.
 		editObservers.forEach(t -> t.notifyUpdateEditState());
 	}
 
@@ -794,8 +794,8 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * データ復旧.
-	 * @return 復旧処理を実行したとき trueを返す.
+	 * Data recovery.
+	 * @return true if recovery was performed.
 	 */
 	public boolean recoveryCheck() {
 		File recoveryFile = new File(AppResource.appText("recover.filename"));
@@ -832,7 +832,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 	}
 
 	/**
-	 * 復旧用データを書き出す.
+	 * Writes out the recovery data.
 	 */
 	public void writeRecoveryData() {
 		String filename = "";
@@ -890,15 +890,15 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 		if (source instanceof Supplier<?>) {
 			Object o = ((Supplier<?>) source).get();
 			if (o instanceof PianoRollView.NoteHeight h) {
-				// ノートの表示している高さを変更する.
+				// Change the displayed note height.
 				mmlSeqView.setPianoRollHeightScale(h);
 				appProperties.pianoRollNoteHeight.set(h);
 			} else if (o instanceof ScaleColor color) {
-				// 音階表示を変更する.
+				// Change the scale display.
 				mmlSeqView.setScaleColor(color);
 				appProperties.scaleColor.set(color);
 			} else if (o instanceof SoundEnv ss) {
-				// 音源環境を変更する.
+				// Change the sound source environment.
 				appProperties.soundEnv.set(ss);
 				appProperties.useDefaultSoundBank.set(!ss.useDLS());
 				showAppRestartDialog();
@@ -912,7 +912,7 @@ public final class ActionDispatcher implements ActionListener, IFileStateObserve
 				if (laf != null) {
 					appProperties.laf.set(laf);
 					updateUIComponents.forEach(t -> SwingUtilities.updateComponentTreeUI(t));
-					initializeFileChooser(); // WindowsUIでは updateUIしたあと詳細表示切り替えでNullPointerExceptionになるので、オブジェクトから再生成する.
+					initializeFileChooser(); // With the Windows UI, switching to the details view after updateUI throws a NullPointerException, so recreate the object.
 					mainFrame.repaint();
 				}
 			} else if (o instanceof VelocityWidth vw) {

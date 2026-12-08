@@ -8,11 +8,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Nx + BpCm統合版
+ * Combined Nx + BpCm version
  */
 public final class NxBpCmOptimizer extends NxOptimizer {
 	/**
-	 * パターン構築用のMap<Octave, MML>
+	 * Map<Octave, MML> for building patterns
 	 */
 	private final Map<Integer, String> map = new HashMap<>();
 
@@ -24,7 +24,7 @@ public final class NxBpCmOptimizer extends NxOptimizer {
 	}
 
 	/**
-	 * パターン追加
+	 * Adds a pattern
 	 * @param builder
 	 * @param nextOctave
 	 * @param token
@@ -55,17 +55,17 @@ public final class NxBpCmOptimizer extends NxOptimizer {
 	@Override
 	protected void notePattern(String token, String noteName, String noteLength) {
 		builderList.stream().forEach(t -> {
-			// 通常パターン
+			// Normal pattern
 			addToken(t, octave, token);
 			if (noteName.equals("b")) {
-				// b -> <c- パターン
+				// b -> <c- pattern
 				addToken(t, octave+1, "c-" + noteLength);
 			} else if (noteName.equals("c")) {
-				// c -> >b+ パターン
+				// c -> >b+ pattern
 				addToken(t, octave-1, "b+" + noteLength);
 			}
 			if ((!disableNopt) && (t.prevOct != octave)) {
-				// nパターン
+				// n pattern
 				if (noteLength.length() == 0) {
 					int noteNumber = getCurrentNoteNumber();
 					if ( (noteNumber >= 0) && (noteNumber <= 96) ) {

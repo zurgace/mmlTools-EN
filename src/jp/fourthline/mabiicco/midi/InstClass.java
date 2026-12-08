@@ -28,7 +28,7 @@ import jp.fourthline.mmlTools.core.ResourceLoader;
 import jp.fourthline.mmlTools.parser.MMLEventParser;
 
 /**
- * 楽器に関する情報を扱います. (instrument.propertiesに対応)
+ * Handles instrument information. (corresponds to instrument.properties)
  */
 public final class InstClass {
 	private final String name;
@@ -216,7 +216,7 @@ public final class InstClass {
 	}
 
 	/**
-	 * DLSの情報に基づくOptions
+	 * Options based on the DLS info
 	 */
 	static final class Options {
 		public final static int OPTION_NUM = 256;
@@ -225,7 +225,7 @@ public final class InstClass {
 		final boolean[] validList;
 		final int[] validNoteList;
 
-		// テストデータ作成用
+		// For creating test data
 		Options(boolean[] validList) {
 			this.validList = validList;
 			validNoteList = makeValidNoteList(validList);
@@ -253,8 +253,8 @@ public final class InstClass {
 					boolean overlap = region.getOptions() == 1;
 					for (int i = region.getKeyfrom(); i <= region.getKeyto(); i++ ) {
 						if (ExcludeRegion.isExlcude(region)) {
-							// 特定Regionを無効化する.
-							System.out.println("　　region skip > "+region.getSample().getName()+"["+region.getKeyfrom()+"-"+region.getKeyto()+"]");
+							// Disable specific regions.
+							System.out.println("    region skip > "+region.getSample().getName()+"["+region.getKeyfrom()+"-"+region.getKeyto()+"]");
 							region.setKeyfrom(0);
 							region.setKeyto(0);
 							break;
@@ -310,7 +310,7 @@ public final class InstClass {
 	}
 
 	/**
-	 * DLS表示用のValidチェック
+	 * Valid check for the DLS display
 	 * @param note
 	 * @return
 	 */
@@ -327,7 +327,7 @@ public final class InstClass {
 	}
 
 	/**
-	 * ピアノロール用のValidチェック
+	 * Valid check for the piano roll
 	 * @param note
 	 * @return
 	 */
@@ -343,7 +343,7 @@ public final class InstClass {
 	}
 
 	/**
-	 * プログラム番号上で有効なパート情報を取得する.
+	 * Gets the valid parts for a program number.
 	 * @param program
 	 * @return
 	 */
@@ -356,9 +356,9 @@ public final class InstClass {
 	}
 
 	/**
-	 * プログラム番号上で有効な最初のパート番号を取得する.
+	 * Gets the first valid part number for a program number.
 	 * @param program
-	 * @return パート番号
+	 * @return part number
 	 */
 	public static int getFirstPartNumberOnProgram(int program) {
 		boolean[] b = getEnablePartByProgram(program);
@@ -374,7 +374,7 @@ public final class InstClass {
 
 	private static String toProgramText(int program) {
 		StringBuilder sb = new StringBuilder();
-		sb.append(program & 0x1ff);    // ドラムフラグがあるので toMidiProgram()を使わない
+		sb.append(program & 0x1ff);    // Don't use toMidiProgram(), because of the drum flag
 		int bank = toMidiBank(program);
 		if (bank != 0) {
 			sb.append('.').append(bank);

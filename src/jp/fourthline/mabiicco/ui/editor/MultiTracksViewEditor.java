@@ -22,7 +22,7 @@ import jp.fourthline.mabiicco.ui.table.TrackListTable;
 import jp.fourthline.mmlTools.MMLTrack;
 
 /**
- * トラック表示設定.
+ * Track visibility settings.
  */
 public final class MultiTracksViewEditor extends JPanel {
 	private static final long serialVersionUID = 7227807579193973972L;

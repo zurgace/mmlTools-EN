@@ -43,7 +43,7 @@ public final class MeasureTest {
 		var ts2 = new TimeSignature(score, 384*3, 6, 8);
 
 		assertEquals(1, ts1.getMeasureOffset());
-		assertEquals(3, ts2.getMeasureOffset());  // TODO: tickOffsetの検査もいれておく
+		assertEquals(3, ts2.getMeasureOffset());  // TODO: also check tickOffset
 
 		score.addTimeSignature(ts1);
 		score.addTimeSignature(ts2);

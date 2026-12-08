@@ -31,7 +31,7 @@ public final class LevelMonitor extends JComponent implements ISoundDataLine {
 	private final DataChannel right = new DataChannel();
 
 	private final boolean dlsChain;
-	private int paintCode = -1; // アイドル時用負荷低減用.
+	private int paintCode = -1; // reduces the load when idle.
 
 	public static final class DataChannel {
 		private int max;
@@ -138,7 +138,7 @@ public final class LevelMonitor extends JComponent implements ISoundDataLine {
 				}
 				int code = (left.getCode() << 16) + (right.getCode());
 				if (code != paintCode) {
-					// アイドル時の負荷低減, 描画済みのデータを同じであれば再描画しない.
+					// Reduce the load when idle: don't repaint if the data is the same as what is already drawn.
 					repaint();
 				}
 			}

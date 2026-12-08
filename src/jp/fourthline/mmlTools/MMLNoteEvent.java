@@ -22,7 +22,7 @@ public final class MMLNoteEvent extends MMLEvent implements Cloneable {
 	private int velocity;
 	private int[] indexOfMMLString = null; // { startIndex, endIndex }
 
-	private boolean mute = false; // 一時ミュート
+	private boolean mute = false; // temporary mute
 
 	public MMLNoteEvent(int note, int tickLength, int tickOffset) {
 		this(note, tickLength, tickOffset, INIT_VOL);
@@ -150,13 +150,13 @@ public final class MMLNoteEvent extends MMLEvent implements Cloneable {
 		}
 		StringBuilder sb = new StringBuilder();
 
-		// 前のノートとの差を見て、休符を挿入する.
+		// Insert a rest based on the gap from the previous note.
 		sb.append( createMMLSpaceString(prevNoteEvent) );
 
-		// 前のノートとのオクターブ差分をみて、オクターブ変化を挿入する.
+		// Insert an octave change based on the octave difference from the previous note.
 		sb.append( changeOctaveinMMLString(prevNoteEvent.getOctave()) );
 
-		// 前のノートとの音量が違う場合、音量コマンドを挿入する.
+		// If the velocity differs from the previous note, insert a velocity command.
 		if (prevNoteEvent.getVelocity() != velocity) {
 			sb.append("v").append(velocity);
 		}
@@ -167,7 +167,7 @@ public final class MMLNoteEvent extends MMLEvent implements Cloneable {
 	}
 
 	/**
-	 * 前のNoteEvent間にある休符のMML文字列を生成します.
+	 * Generates the MML string for the rest between the previous NoteEvent and this one.
 	 * @param prevNoteEvent
 	 * @return
 	 */
@@ -182,7 +182,7 @@ public final class MMLNoteEvent extends MMLEvent implements Cloneable {
 	}
 
 	/**
-	 * ノートの高さにあわせて、MMLテキスト上でのオクターブ変更を行います.
+	 * Changes the octave in the MML text to match the note's pitch.
 	 * @param prevOctave
 	 * @return
 	 */

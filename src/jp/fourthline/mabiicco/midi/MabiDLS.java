@@ -31,7 +31,7 @@ import jp.fourthline.mmlTools.Marker;
 import jp.fourthline.mmlTools.core.MMLTickTable;
 
 /**
- * MabinogiのDLSファイルを使ってMIDIを扱います.
+ * Handles MIDI using Mabinogi's DLS files.
  */
 public final class MabiDLS {
 	private static MabiDLS instance = null;
@@ -94,11 +94,11 @@ public final class MabiDLS {
 		this.sequencer.addMetaEventListener(meta -> {
 			int type = meta.getType();
 			if (type == MMLTempoEvent.META) {
-				// テンポイベントを処理します.
+				// Handle tempo events.
 				byte[] metaData = meta.getData();
 				sequencer.setTempoInMPQ(ByteBuffer.wrap(metaData).getInt());
 			} else if (type == 0x2f) {
-				// トラック終端, wav出力の場合はループしない.
+				// End of track; don't loop when writing WAV.
 				if (loop && !wavout.isRec()) {
 					sequenceStart();
 				} else {
@@ -107,13 +107,13 @@ public final class MabiDLS {
 			}
 		});
 
-		// シーケンサとシンセサイザの初期化
+		// Initialize the sequencer and synthesizer
 		initializeSynthesizer();
 		Transmitter transmitter = this.sequencer.getTransmitter();
 		transmitter.setReceiver(new ExtendMessage.ExtendReceiver(this.synthesizer.getReceiver(), MAX_MIDI_PART));
 	}
 
-	// ループ再生時にも使用するパラメータ.
+	// Parameters also used for loop playback.
 	private boolean loop = false;
 	private long startTick;
 	private int startTempo;
@@ -127,7 +127,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * MMLScoreからMIDIシーケンスに変換して, 再生を開始する.
+	 * Converts the MMLScore to a MIDI sequence and starts playback.
 	 * @param mmlScore
 	 * @param startTick
 	 */
@@ -137,7 +137,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * MMLScoreからMIDIシーケンスに変換して, 再生を準備をする.
+	 * Converts the MMLScore to a MIDI sequence and prepares playback.
 	 * @param mmlScore
 	 * @param startTick
 	 */
@@ -276,14 +276,14 @@ public final class MabiDLS {
 		for (MidiChannel ch : this.channel) {
 			ch.programChange(DLS_BANK, 0);
 
-			/* ctrl 91 汎用エフェクト 1(リバーブ) */
+			/* ctrl 91 general-purpose effect 1 (reverb) */
 			ch.controlChange(91, 0);
 
 			// sustain off
 			ch.controlChange(64, 0);
 		}
 
-		// デフォルトSoundBankのドラム以外をアンロードする.
+		// Unload everything but the drums from the default SoundBank.
 		var sb = this.synthesizer.getDefaultSoundbank();
 		var list = new ArrayList<Patch>();
 		for (var inst : sb.getInstruments()) {
@@ -316,7 +316,7 @@ public final class MabiDLS {
 			}
 		}
 
-		// Bank情報を除去して比較する
+		// Compare with the bank info removed
 		for (InstClass inst : insts) {
 			if (InstClass.toMidiProram(inst.getProgram()) == InstClass.toMidiProram(program)) {
 				return inst;
@@ -327,7 +327,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * トラックIndexとパートIndexからチャンネル番号を得る.
+	 * Gets the channel number from the track index and part index.
 	 * @param trackIndex
 	 * @param partIndex
 	 * @return
@@ -337,7 +337,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * 単音再生
+	 * Plays a single note
 	 */
 	public void playNote(MMLScore score, int note, int velocity, int trackIndex, int partIndex) {
 		int channel = getChannel(trackIndex, partIndex);
@@ -368,11 +368,11 @@ public final class MabiDLS {
 		}
 	}
 
-	/** 和音再生 */
+	/** Plays a chord */
 	public void playNotes(MMLScore score, MMLNoteEvent[] noteList, int trackIndex, int partIndex) {
 		int channel = getChannel(trackIndex, partIndex);
 
-		/* シーケンサによる再生中は鳴らさない */
+		/* Don't play while the sequencer is playing */
 		if (sequencer.isRunning()) {
 			return;
 		}
@@ -381,8 +381,8 @@ public final class MabiDLS {
 		}
 		updateMidiControl(score);
 
-		// Mute設定は変更せず, 一時的にチャンネルのミュートを解除する
-		this.channel[channel].setMute(false); // TODO: ミュート & エレキギター/チェロ/ヴァイオリンなどのチャネルだと、残音が残ってしまう.
+		// Temporarily unmute the channel without changing the mute setting
+		this.channel[channel].setMute(false); // TODO: with mute & channels such as electric guitar/cello/violin, a residual sound lingers.
 
 		setTrackPanpot(trackIndex, 64);
 		setTrackVolume(trackIndex, MMLTrack.INITIAL_VOLUME);
@@ -416,7 +416,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * 歌パートのプログラム番号を選択する
+	 * Selects the program number for the song part
 	 * @param program
 	 * @param songProgram
 	 * @return
@@ -448,7 +448,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * 指定したトラックのパンポットを設定します.
+	 * Sets the panpot of the given track.
 	 * @param trackIndex
 	 * @param panpot
 	 */
@@ -463,7 +463,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * 指定したトラックのメイン・ボリュームを設定します.
+	 * Sets the main volume of the given track.
 	 * @param trackIndex
 	 * @param volume
 	 */
@@ -520,7 +520,7 @@ public final class MabiDLS {
 		midiSetMuteState();
 	}
 
-	/** MIDIにMuteStateを反映する. */
+	/** Applies the MuteState to MIDI. */
 	private void midiSetMuteState() {
 		for (int i = 0; i < muteState.length; i++) {
 			for (int chIndex = getChannel(i, 0); chIndex < getChannel(i+1, 0); chIndex++) {
@@ -540,8 +540,8 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * MIDIシーケンスを作成します。
-	 * チャンネル構成変更後したので使用できない。
+	 * Creates a MIDI sequence.
+	 * Can't be used since the channel layout was changed.
 	 * @throws InvalidMidiDataException 
 	 */
 	public Sequence createSequenceForPlay(MMLScore score) throws InvalidMidiDataException {
@@ -549,7 +549,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * MIDIシーケンスを作成します。
+	 * Creates a MIDI sequence.
 	 * @throws InvalidMidiDataException 
 	 */
 	public Sequence createSequenceForMidi(MMLScore score) throws InvalidMidiDataException {
@@ -557,7 +557,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * MIDIシーケンスを作成します。
+	 * Creates a MIDI sequence.
 	 * @param score
 	 * @param startOffset
 	 * @param attackDelayCorrect
@@ -570,7 +570,7 @@ public final class MabiDLS {
 		int totalTick = score.getTotalTickLength();
 		Track track = sequence.createTrack();
 
-		// マーカー
+		// Markers
 		if (withMeta) {
 			for (Marker marker : score.getMarkerList()) {
 				var data = marker.getMetaData();
@@ -578,7 +578,7 @@ public final class MabiDLS {
 			}
 		}
 
-		// グローバルテンポ
+		// Global tempo
 		List<MMLTempoEvent> globalTempoList = score.getTempoEventList();
 		for (MMLTempoEvent tempoEvent : globalTempoList) {
 			byte[] tempo = tempoEvent.getMetaData();
@@ -605,7 +605,7 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * 全パートを単独チャンネルで鳴らすシーケンスを作成する
+	 * Creates a sequence that plays every part on its own channel
 	 * @param score
 	 * @return
 	 * @throws InvalidMidiDataException
@@ -615,7 +615,7 @@ public final class MabiDLS {
 		int totalTick = score.getTotalTickLength();
 		Track track = sequence.createTrack();
 
-		// グローバルテンポ
+		// Global tempo
 		List<MMLTempoEvent> globalTempoList = score.getTempoEventList();
 		for (MMLTempoEvent tempoEvent : globalTempoList) {
 			byte[] tempo = tempoEvent.getMetaData();
@@ -653,13 +653,13 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * トラックに含まれるすべてのMMLEventListを1つのMIDIトラックに変換します.
+	 * Converts all MMLEventLists in a track into one MIDI track.
 	 * @param track
 	 * @param channel
 	 * @throws InvalidMidiDataException
 	 */
 	private void convertMidiTrack(Track track, MMLTrack mmlTrack, int channel, int targetProgram, int startOffset, boolean attackDelayCorrect, boolean withMeta, boolean withMute) throws InvalidMidiDataException {
-		// トラック名
+		// Track name
 		if (withMeta) {
 			var nameData = mmlTrack.getTrackName().getBytes();
 			MetaMessage nameMessage = new MetaMessage(3, nameData, nameData.length);
@@ -692,7 +692,7 @@ public final class MabiDLS {
 				0);
 		track.add(new MidiEvent(pcMessage, 0));
 
-		// Noteイベントの変換
+		// Convert note events
 		for ( MMLNoteEvent noteEvent : eventList ) {
 			if (withMute && noteEvent.isMute()) {
 				continue;
@@ -702,21 +702,21 @@ public final class MabiDLS {
 			int tickOffset = noteEvent.getTickOffset() + startOffset;
 			int endTickOffset = tickOffset + tick - startOffset;
 
-			// ボリュームの変更
+			// Volume change
 			if (noteEvent.getVelocity() >= 0) {
 				velocity = convertVelocityOnAtt(inst, note, noteEvent.getVelocity());
 			}
 
 			try {
 				int midiNote = inst.convertNoteMML2Midi(note);
-				// ON イベント作成
+				// Create the ON event
 				MidiMessage message1 = new ExtendMessage(ShortMessage.NOTE_ON, 
 						channel,
 						midiNote,
 						velocity);
 				track.add(new MidiEvent(message1, tickOffset));
 
-				// Off イベント作成
+				// Create the OFF event
 				MidiMessage message2 = new ExtendMessage(ShortMessage.NOTE_OFF,
 						channel, 
 						midiNote,
@@ -729,11 +729,11 @@ public final class MabiDLS {
 	}
 
 	/**
-	 * 音源のAttenuationをVelocityに反映する.
-	 * @param inst  音源
-	 * @param note  変換前のNote
-	 * @param velocity  変換前のVelocity
-	 * @return  変換後のVelocity
+	 * Applies the instrument's attenuation to the velocity.
+	 * @param inst  instrument
+	 * @param note  note before conversion
+	 * @param velocity  velocity before conversion
+	 * @return  velocity after conversion
 	 */
 	private int convertVelocityOnAtt(InstClass inst, int note, int velocity) {
 		velocity = inst.getType().convertVelocityMML2Midi(velocity);
@@ -753,7 +753,7 @@ public final class MabiDLS {
 			try {
 				MidiDevice device = MidiSystem.getMidiDevice(info);
 				if ( (device.getMaxTransmitters() != 0) && (device.getMaxReceivers() == 0) ) {
-					// -1は制限なし.
+					// -1 means no limit.
 					midiDeviceList.add(device.getDeviceInfo());
 				}
 			} catch (MidiUnavailableException e) {

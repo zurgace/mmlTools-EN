@@ -12,17 +12,17 @@ import jp.fourthline.mmlTools.ComposeRank;
 
 
 /**
- * MML基本ツール.
- * {@code MML@aaa,bbb,ccc;} 形式を扱います。
+ * Basic MML tool.
+ * Handles the {@code MML@aaa,bbb,ccc;} format.
  */
 public final class MMLText {
 	private static final int DEFAULT_PART_NUM = 4;
 	private final String[] text;
 
-	/** 歌パートを除いて他のパートの文字数を増やすオプション (2021/11/18 MabiKR) */
+	/** Option that excludes the song part and increases the character count of the other parts (2021/11/18 MabiKR) */
 	private boolean excludeSongPart = false;
 
-	/** メロディパートが空のときに作曲スキルで怒られないようにするために入れる文字列 */
+	/** String inserted when the melody part is empty, so the composing skill doesn't reject it */
 	private static String melody_empty_str = "";
 
 	public static void setMelodyEmptyStr(String str) {
@@ -111,12 +111,12 @@ public final class MMLText {
 	}
 
 	/**
-	 * メロディパートのテキストを取得する.
-	 * 他の場所で text[0] を直接参照しないこと.
+	 * Gets the melody part text.
+	 * Don't reference text[0] directly anywhere else.
 	 * @return
 	 */
 	private String melodyPart() {
-		// メロディ or 歌 パートがどちらも空で楽譜の文字がある場合、メロディパートに1文字入れる.
+		// If both the melody and song parts are empty but the score has text, put one character in the melody part.
 		String melody_part = text[0];
 		if (( melody_part.length() == 0) && ((this.text[1].length() != 0) || (this.text[2].length() != 0)) && !validSongPart() ) {
 			melody_part = MMLText.melody_empty_str;
@@ -125,9 +125,9 @@ public final class MMLText {
 	}
 
 	/**
-	 * {@code MML@aaa,bbb,ccc,ddd;} 形式でMMLを取得する
-	 *   ddd: 歌パートがない場合は、dddは出力しない.
-	 * @return　{@code MML@aaa,bbb,ccc,ddd;} 形式の文字列
+	 * Gets the MML in {@code MML@aaa,bbb,ccc,ddd;} format
+	 *   ddd: not output if there is no song part.
+	 * @return string in {@code MML@aaa,bbb,ccc,ddd;} format
 	 */
 	public String getMML() {;
 	String mml = "MML@"
@@ -155,9 +155,9 @@ public final class MMLText {
 	}
 
 	/**
-	 * 作曲ランクを表す文字列をフォーマットして作成します.
-	 * 歌パートがある場合は、4つ分のパート表示を行います.
-	 * @return フォーマット済みの文字列
+	 * Creates a formatted string showing the composing rank.
+	 * If there is a song part, shows all four parts.
+	 * @return the formatted string
 	 */
 	public String mmlRankFormat() {
 		String str = "Rank "
@@ -174,7 +174,7 @@ public final class MMLText {
 	}
 
 	/**
-	 * rankで分割する (楽譜集)
+	 * Splits by rank (MML collection)
 	 * @param rank
 	 * @return
 	 */

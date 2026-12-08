@@ -9,36 +9,36 @@ import java.util.List;
 import jp.fourthline.mabiicco.midi.InstClass.Options;
 
 /**
- * 楽器種別
+ * Instrument type
  */
 public interface InstType {
 	/**
-	 * 有効なパート情報を取得する. 
-	 * @return サイズは4の配列.
+	 * Gets the valid parts.
+	 * @return an array of size 4.
 	 */
 	boolean[] getEnablePart();
 
 	/**
-	 * @return 移調可能な場合は true, 移調できない場合は falseを返す.
+	 * @return true if it can be transposed, false if not.
 	 */
 	boolean allowTranspose();
 
 	/**
-	 * @return 和音パートにテンポ出力を許容するかどうかを返す.
+	 * @return whether tempo output is allowed in the harmony parts.
 	 */
 	boolean allowTempoChordPart();
 
 	/**
-	 * mmlのV指定からMidiの音量値に変換する.
+	 * Converts an MML V value to a MIDI velocity.
 	 * @param mml_velocity
-	 * @return midiの音量値.
+	 * @return the MIDI velocity.
 	 */
 	int convertVelocityMML2Midi(int mml_velocity);
 
 	int convertNote2ValidIndex(int mml_note);
 
 	/**
-	 * mmlのNoteからMidiのNote変換する.
+	 * Converts an MML note to a MIDI note.
 	 * @param mml_note
 	 * @param option
 	 * @return
@@ -46,7 +46,7 @@ public interface InstType {
 	int convertNoteMML2Midi(int mml_note, InstClass.Options option);
 
 	/**
-	 * 表示用のNoteチェック
+	 * Note check for display
 	 * @param mml_note
 	 * @param option
 	 * @return
@@ -54,44 +54,44 @@ public interface InstType {
 	boolean isValidNote(int mml_note, InstClass.Options option);
 
 	/**
-	 * 歌パートを除外するオプションを許可するか.
+	 * Whether the option to exclude the song part is allowed.
 	 * @return
 	 */
 	boolean allowExcludeSongPart();
 
 	List<String> getFeature();
 
-	/** 使用不可な楽器 */
+	/** Unusable instrument */
 	InstType NONE = new NoneType();
 
-	/** 通常の楽器 [ melody, chord1, chord2 ]. */
+	/** Normal instrument [ melody, chord1, chord2 ]. */
 	InstType NORMAL = new NormalType();
 
-	/** 打楽器楽器 [ melody ], 移調できない. */
+	/** Percussion instrument [ melody ], cannot be transposed. */
 	InstType PERCUSSION = new PercussionType(false);
 
-	/** 打楽器楽器 [ melody ], 移調できる. (シロフォン) */
+	/** Percussion instrument [ melody ], can be transposed. (xylophone) */
 	InstType KPUR = new PercussionType(true);
 
-	/** 打楽器楽器 [ melody ], 移調できない, MML->MIDI変換が乱数. */
+	/** Percussion instrument [ melody ], cannot be transposed, MML->MIDI conversion is random. */
 	InstType PERCUSSION_MOBILE = new PercussionMobileType();
 
-	/** 歌 [ song ]. */
+	/** Voice [ song ]. */
 	InstType VOICE = new SongType();
 
-	/** コーラス [ song ]. */
+	/** Chorus [ song ]. */
 	InstType CHORUS = new SongType();
 
-	/** ドラム [ melody, chord1, chord2 ], 移調できない. */
+	/** Drums [ melody, chord1, chord2 ], cannot be transposed. */
 	InstType DRUMS = new DrumsType();
 
 	/**
-	 * 単独で使用可能なメインの楽器のリスト.
+	 * List of main instruments that can be used on their own.
 	 */
 	List<InstType> MAIN_INST_LIST = List.of(NORMAL, PERCUSSION, KPUR, VOICE, DRUMS, PERCUSSION_MOBILE);
 
 	/**
-	 * 単独で使用不能なサブの楽器のリスト.
+	 * List of sub instruments that cannot be used on their own.
 	 */
 	List<InstType> SUB_INST_LIST = List.of(CHORUS);
 
@@ -123,7 +123,7 @@ public interface InstType {
 	}
 
 	/**
-	 * 移調可能な通常音量の音源. [ melody, chord1, chord2 ], 移調可能.
+	 * Instrument with normal velocity that can be transposed. [ melody, chord1, chord2 ], transposable.
 	 */
 	public static class NormalType implements InstType {
 		private static final boolean[] NONE_PART = new boolean[] { false, false, false, false };
@@ -164,7 +164,7 @@ public interface InstType {
 
 		@Override
 		public int convertVelocityMML2Midi(int mml_velocity) {
-			// 通常の楽器.
+			// Normal instrument.
 			if (mml_velocity > 15) {
 				mml_velocity = 15;
 			} else if (mml_velocity < 0) {
@@ -204,7 +204,7 @@ public interface InstType {
 	}
 
 	/**
-	 * 歌. [ song ], 移調可能.
+	 * Song. [ song ], transposable.
 	 */
 	public static class SongType extends NormalType {
 		private SongType() {
@@ -218,7 +218,7 @@ public interface InstType {
 	}
 
 	/**
-	 * ドラム. [ melody, chord1, chord2 ], 移調不可.
+	 * Drums. [ melody, chord1, chord2 ], not transposable.
 	 */
 	public static class DrumsType extends NormalType {
 		private DrumsType() {
@@ -232,7 +232,7 @@ public interface InstType {
 	}
 
 	/**
-	 * 打楽器楽器 [ melody ], 移調可否を指定する.
+	 * Percussion instrument [ melody ], whether it can be transposed is specified.
 	 */
 	public static class PercussionType extends NormalType {
 		private PercussionType(boolean allowTranspose) {
@@ -246,7 +246,7 @@ public interface InstType {
 
 		@Override
 		public int convertVelocityMML2Midi(int mml_velocity) {
-			// 打楽器系の楽器はv11がMAX.
+			// For percussion instruments, v11 is the max.
 			if (mml_velocity > 11) {
 				mml_velocity = 11;
 			} else if (mml_velocity < 0) {
@@ -257,7 +257,7 @@ public interface InstType {
 	}
 
 	/**
-	 * モバイル打楽器楽器 [ melody ], 移調できない, MML->MIDI変換が乱数.
+	 * Mobile percussion instrument [ melody ], cannot be transposed, MML->MIDI conversion is random.
 	 */
 	public static class PercussionMobileType extends NormalType {
 		private PercussionMobileType() {

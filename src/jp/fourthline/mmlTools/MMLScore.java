@@ -32,7 +32,7 @@ public final class MMLScore implements Cloneable {
 
 	public static final int MAX_TRACK = 24;
 
-	/** mabi64 合奏ズレ補正 */
+	/** mabi64 ensemble gap correction */
 	private static boolean fix64Tempo = false;
 	public static void setMMLFix64(boolean b) {
 		fix64Tempo = b;
@@ -50,26 +50,26 @@ public final class MMLScore implements Cloneable {
 	private int userViewMeasure;
 
 	/**
-	 * 新たにトラックを追加します.
+	 * Adds a new track.
 	 * @param track
-	 * @return トラック数の上限を超えていて、追加できないときは -1. 追加できた場合は、追加したindex値を返します(0以上).
+	 * @return -1 if the track limit is exceeded and it cannot be added. Otherwise the index of the added track (0 or more).
 	 */
 	public synchronized int addTrack(MMLTrack track) {
 		if (trackList.size() >= MAX_TRACK) {
 			return -1;
 		}
 
-		// 既存トラックがあれば、StartOffsetをあわせる
+		// If tracks already exist, match their StartOffset
 		if (trackList.size() > 0) {
 			int initialStartOffset = trackList.getFirst().getCommonStartOffset();
 			track.setStartOffset(initialStartOffset, globalTempoList);
 		}
 
-		// トラックリストの末尾に追加
+		// Append to the end of the track list
 		trackList.add(track);
 		int trackIndex = trackList.size() - 1;
 
-		// グローバルテンポリストの統合.
+		// Merge the global tempo list.
 		MMLTempoEvent.mergeTempoList(track.getGlobalTempoList(), globalTempoList);
 		track.setGlobalTempoList(globalTempoList);
 
@@ -77,7 +77,7 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * 指定したindexのトラックを削除します.
+	 * Removes the track at the given index.
 	 * @param index
 	 */
 	public synchronized void removeTrack(int index) {
@@ -91,7 +91,7 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * 保持しているトラックの数を返します.
+	 * Returns the number of tracks held.
 	 * @return
 	 */
 	public int getTrackCount() {
@@ -99,15 +99,15 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * 保持しているトラックリストを返します.
-	 * @return MMLTrackの配列
+	 * Returns the list of tracks held.
+	 * @return the MMLTrack list
 	 */
 	public synchronized List<MMLTrack> getTrackList() {
 		return trackList;
 	}
 
 	/**
-	 * 指定したindexのトラックを返します.
+	 * Returns the track at the given index.
 	 * @param index
 	 * @return
 	 */
@@ -119,7 +119,7 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * 指定されたindexにトラックをセットします.
+	 * Sets the track at the given index.
 	 * @param index
 	 * @param track
 	 */
@@ -128,7 +128,7 @@ public final class MMLScore implements Cloneable {
 		int startOffset = trackList.getFirst().getCommonStartOffset();
 		track.setStartOffset(startOffset, globalTempoList);
 
-		// グローバルテンポリストの統合.
+		// Merge the global tempo list.
 		MMLTempoEvent.mergeTempoList(track.getGlobalTempoList(), globalTempoList);
 		track.setGlobalTempoList(globalTempoList);
 	}
@@ -235,13 +235,13 @@ public final class MMLScore implements Cloneable {
 			}
 		}
 
-		// テンポ
+		// Tempo
 		MMLEvent.insertTick(globalTempoList, tickPosition, tick);
 
-		// マーカー
+		// Markers
 		MMLEvent.insertTick(markerList, tickPosition, tick);
 
-		// 拍子
+		// Time signatures
 		if (isMeasure) {
 			int measurePosition = Measure.tickToMeasure(this, tickPosition);
 			TimeSignature.addMeasure(this, measurePosition);
@@ -261,13 +261,13 @@ public final class MMLScore implements Cloneable {
 			}
 		}
 
-		// テンポ
+		// Tempo
 		MMLEvent.removeTick(globalTempoList, tickPosition, tick);
 
-		// マーカー
+		// Markers
 		MMLEvent.removeTick(markerList, tickPosition, tick);
 
-		// 拍子
+		// Time signatures
 		if (isMeasure) {
 			int measurePosition = Measure.tickToMeasure(this, tickPosition);
 			TimeSignature.removeMeasure(this, measurePosition);
@@ -276,7 +276,7 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * ノートのみのTick長を取得する.
+	 * Gets the tick length of the notes only.
 	 * @return
 	 */
 	public int getTotalTickLength() {
@@ -305,7 +305,7 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * テンポ, マーカを含むTick長を取得する.
+	 * Gets the tick length including tempos and markers.
 	 * @return
 	 */
 	public int getTotalTickLengthWithAll() {
@@ -313,7 +313,7 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * @return　(ms)
+	 * @return (ms)
 	 */
 	public long getTotalTime() {
 		int totalTick = getTotalTickLength();
@@ -350,8 +350,8 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * generateした結果が同じであれば, generateした状態のMMLScoreにする.
-	 * @param force  trueの場合は旧データとの比較をしない
+	 * If the generated result is the same, turns this into the generated MMLScore.
+	 * @param force  if true, skips the comparison with the old data
 	 * @return
 	 */
 	public MMLScore toGeneratedScore(boolean force) {
@@ -389,8 +389,8 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * 開始位置の設定を行う
-	 * 設定することによってOffsetがマイナスになる場合は反映しない
+	 * Sets the start position
+	 * Not applied if it would make any offset negative
 	 * @param startOffset
 	 * @return
 	 */
@@ -416,19 +416,19 @@ public final class MMLScore implements Cloneable {
 		}
 
 		int delta = startOffset - oldStartOffset;
-		// すべてのテンポが移動可能かどうかをチェックする
+		// Check that every tempo can be moved
 		for (var t : globalTempoList) {
 			if (t.getTickOffset() + delta < 0) {
 				return false;
 			}
 		}
-		// すべてのマーカが移動可能かどうかをチェックする
+		// Check that every marker can be moved
 		for (var t : markerList) {
 			if (t.getTickOffset() + delta < 0) {
 				return false;
 			}
 		}
-		// 反映
+		// Apply
 		trackList.forEach(t -> t.setStartOffset(startOffset, globalTempoList));
 		globalTempoList.forEach(t -> t.setTickOffset(t.getTickOffset() + delta));
 		markerList.forEach(t -> t.setTickOffset(t.getTickOffset() + delta));
@@ -436,7 +436,7 @@ public final class MMLScore implements Cloneable {
 	}
 
 	/**
-	 * tickに対する小節表記を取得する
+	 * Gets the measure notation for a tick
 	 * @param tick
 	 * @return
 	 */

@@ -16,7 +16,7 @@ import jp.fourthline.mmlTools.core.MMLException;
 
 
 /**
- * Nxを使用した最適化.
+ * Optimization using Nx.
  */
 public class NxOptimizer implements MMLStringOptimizer.Optimizer {
 
@@ -77,7 +77,7 @@ public class NxOptimizer implements MMLStringOptimizer.Optimizer {
 	}
 
 	/**
-	 * nのパターンを追加する
+	 * Adds the n pattern
 	 * @param prevMap
 	 */
 	private void addPattern(List<NxBuilder> prevMap) {

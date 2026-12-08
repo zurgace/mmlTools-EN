@@ -57,22 +57,22 @@ import java.util.function.IntConsumer;
 import jp.fourthline.mabiicco.MabiIccoExecutor;
 
 /**
- * 主表示部.
+ * Main display area.
  * 
  * <pre>
  * MMLSeqView
  *  |
  *  +- mainPanel
  *  |  |
- *  |  +- {@link PianoRollView} (JScrollPane 内）
+ *  |  +- {@link PianoRollView} (inside the JScrollPane)
  *  |  |
- *  |  +- {@link KeyboardView} (JScrollPane の行ヘッダ）
+ *  |  +- {@link KeyboardView} (row header of the JScrollPane)
  *  |  |
- *  |  +- {@link ColumnPanel} (JScrollPane の列ヘッダ）
+ *  |  +- {@link ColumnPanel} (column header of the JScrollPane)
  *  |  |
- *  |  +- {@link VelocityEditor} (JScrollPane 内）
+ *  |  +- {@link VelocityEditor} (inside the JScrollPane)
  *  |
- *  +- {@link MMLTrackView} ({@link TrackTabbedPane} extends JTabbedPane 内)
+ *  +- {@link MMLTrackView} (inside {@link TrackTabbedPane} extends JTabbedPane)
  * </pre>
  */
 public final class MMLSeqView extends AbstractMMLManager implements ChangeListener, ActionListener, MainView {
@@ -99,7 +99,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 
 	/**
 	 * Create the panel.
-	 * @param parentFrame 関連付けるFrame
+	 * @param parentFrame the Frame to associate
 	 */
 	public MMLSeqView(Frame parentFrame) {
 		this.parentFrame = parentFrame;
@@ -198,10 +198,10 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 
 	private void initialSetView() {
 		EventQueue.invokeLater(() -> {
-			// (ピアノロール全体の高さ / 2) - （表示領域 / 2）＝真ん中の座標。
+			// (total piano roll height / 2) - (visible area / 2) = the middle coordinate.
 			int y = (pianoRollView.getTotalHeight() / 2) - (scrollPane.getHeight() / 2);
 
-			// 初期のView位置
+			// Initial view position
 			scrollPane.getViewport().setViewPosition(new Point(0, y));
 		});
 	}
@@ -229,7 +229,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * トラックの追加。作成したトラックを選択状態にします。
+	 * Adds a track and selects the new track.
 	 */
 	@Override
 	public void addMMLTrack(MMLTrack newTrack) {
@@ -243,21 +243,21 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 			return;
 		}
 
-		// トラックビューの追加
+		// Add the track view
 		tabbedPane.add(newTrack.getTrackName(), MMLTrackView.getInstance(trackIndex, this, this));
 		tabbedPane.setSelectedIndex(trackIndex);
 		updateTrackTabIcon();
 		MabiDLS.getInstance().setMute(trackIndex, false);
 
-		// エディタ更新
+		// Update the editor
 		updateActivePart(true);
 		updateSelectedTrackAndMMLPart();
 		updateProgramSelect();
 	}
 
 	/**
-	 * 現在選択中のトラックを移動します.
-	 * @param toIndex 移動先index
+	 * Moves the currently selected track.
+	 * @param toIndex destination index
 	 */
 	@Override
 	public void moveTrack(int toIndex) {
@@ -285,8 +285,8 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * トラックの削除
-	 * 現在選択中のトラックを削除します。
+	 * Removes a track
+	 * Removes the currently selected track.
 	 */
 	public void removeMMLTrack() {
 		int index = tabbedPane.getSelectedIndex();
@@ -294,7 +294,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 		mmlScore.removeTrack(index);
 		resetTrackView();
 
-		// mute設定へ反映.
+		// Apply to the mute settings.
 		for (int i = index; i < mmlScore.getTrackCount(); i++) {
 			MabiDLS mabiDLS = MabiDLS.getInstance();
 			mabiDLS.setMute(i, mabiDLS.getMute(i+1));
@@ -303,9 +303,9 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 		if (mmlScore.getTrackCount() == 0) {
 			addMMLTrack(null);
 		} else {
-			// ピアノロール更新
+			// Update the piano roll
 			mainPanel.repaint();
-			// エディタ更新
+			// Update the editor
 			updateSelectedTrackAndMMLPart();
 		}
 
@@ -321,7 +321,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * 再生スタート（現在のシーケンス位置を使用）
+	 * Starts playback (from the current sequence position)
 	 */
 	public void startSequence() {
 		MabiIccoExecutor.getInstance().submit(() -> {
@@ -333,7 +333,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * 新規で複数のトラックをセットする。
+	 * Sets multiple tracks anew.
 	 */
 	@Override
 	public void setMMLScore(MMLScore score) {
@@ -363,7 +363,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * 現在のトラックにMMLを設定する。
+	 * Sets the MML of the current track.
 	 */
 	@Override
 	public void setMMLselectedTrack(MMLTrack mml) {
@@ -374,7 +374,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 		mmlScore.setTrack(index, mml);
 		tabbedPane.setTitleAt(index, mml.getTrackName());
 
-		// 表示を更新
+		// Update the display
 		MMLTrackView view = (MMLTrackView)tabbedPane.getComponentAt(index);
 		view.updateTrack();
 		updateSelectedTrackAndMMLPart();
@@ -382,8 +382,8 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * 現在選択中のトラックを取得する。
-	 * @return 選択中のMMLTrack
+	 * Gets the currently selected track.
+	 * @return the selected MMLTrack
 	 */
 	public MMLTrack getSelectedTrack() {
 		int index = tabbedPane.getSelectedIndex();
@@ -427,14 +427,14 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * 表示ライン表示を現在のシーケンス位置に戻す
+	 * Moves the view back to the current sequence position
 	 */
 	public void resetViewPosition() {
 		setViewPosition(pianoRollView.getSequenceX());
 	}
 
 	/**
-	 * シーケンスの現在位置を先頭に戻す
+	 * Moves the sequence position back to the start
 	 */
 	public void setStartPosition() {
 		Sequencer sequencer = MabiDLS.getInstance().getSequencer();
@@ -449,7 +449,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * 現在のTickにシーケンスを設定する。（一時停止用）
+	 * Sets the sequence to the current tick. (for pause)
 	 */
 	public void pauseTickPosition() {
 		Sequencer sequencer = MabiDLS.getInstance().getSequencer();
@@ -533,8 +533,8 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * 編集時の音符基準長を設定します.
-	 * @param alignTick 基準tick
+	 * Sets the base note length for editing.
+	 * @param alignTick base tick
 	 */
 	public void setEditAlign(int alignTick) {
 		editor.setEditAlign(alignTick);
@@ -545,8 +545,8 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 	}
 
 	/**
-	 * MMLTrackViewのタブを再構築する.
-	 * トラック追加/削除のundo, redo時に実行される.
+	 * Rebuilds the MMLTrackView tabs.
+	 * Runs on undo/redo of adding/removing tracks.
 	 */
 	private void resetTrackView() {
 		int selectedTab = tabbedPane.getSelectedIndex();
@@ -610,7 +610,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 			pianoRollView.setSequenceTick(tick);
 			panel.repaint();
 		} else {
-			// 移動先のテンポに設定する.
+			// Set to the tempo at the destination.
 			int tempo = mmlScore.getTempoOnTick(tick);
 			sequencer.setTickPosition(tick);
 			sequencer.setTempoInBPM(tempo);
@@ -639,7 +639,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 
 	@Override
 	public void generateActiveTrack() {
-		// 単一のTrackだけを更新したいところであるが, 整合性を保つために全体をGenerateする. 
+		// Ideally only one track would be updated, but generate everything to keep it consistent.
 		updateActivePart(true);
 	}
 
@@ -667,7 +667,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 			resetTrackView();
 			updateProgramSelect();
 		}
-		// すべての全パートMMLテキストを更新します. 
+		// Update the MML text of every part.
 		int count = tabbedPane.getTabCount();
 		for (int i = 0; i < count; i++) {
 			MMLTrackView view = (MMLTrackView) tabbedPane.getComponentAt(i);
@@ -688,7 +688,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 
 		updateSelectedTrackAndMMLPart();
 		if (MMLTrack.percussionMotionFix.apply(oldProgram) != MMLTrack.percussionMotionFix.apply(program)) {
-			// 打楽器モーション補正の値が変わる場合はMML再生成する.
+			// If the percussion motion correction value changes, regenerate the MML.
 			generateActiveTrack();
 		} else {
 			undoEdit.saveState();
@@ -774,7 +774,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 		updateActivePart(true);
 	}
 
-	// PianoRoll, Sequence系の描画を行うスレッドを開始します.
+	// Start the thread that draws the piano roll and sequence.
 	private void startSequenceThread() {
 		Timer timer = new Timer(25, (t) -> {
 			if (MabiDLS.getInstance().getSequencer().isRunning()) {
@@ -838,7 +838,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 
 	private void updatePianoRollView(int note, boolean updateSequenceBar) {
 		if (updateSequenceBar) {
-			// シーケンスバー更新のときは必要なコンポーネントだけをrepaintする
+			// When updating the sequence bar, repaint only the components that need it
 			scrollPane.repaint();
 		} else {
 			mainPanel.repaint();
@@ -851,7 +851,7 @@ public final class MMLSeqView extends AbstractMMLManager implements ChangeListen
 		Point point = viewport.getViewPosition();
 		Dimension dim = viewport.getExtentSize();
 
-		// 次の移動位置
+		// Next position
 		int positionX = MabiIccoProperties.getInstance().scrollFollowMode.get().nextPosition(this, point, curPositionTick, curPositionX, dim);
 
 		long positionY = pianoRollView.convertNote2Y(note);

@@ -22,14 +22,14 @@ public abstract sealed class AbstractNumberDialogAction permits MMLTranspose, Us
 	private final JSpinner spinner;
 
 	/**
-	 * 単一の数値入力Spinnerのダイアログ表示をして, 処理を実行する.
-	 * @param parentFrame  親Frame
-	 * @param title        タイトル
-	 * @param message      ダイアログに表示するメッセージ
-	 * @param initial      数値初期値
-	 * @param min          数値の最小値
-	 * @param max          数値の最大値
-	 * @param step         数値の変動ステップ
+	 * Shows a dialog with a single number-input spinner, then runs the action.
+	 * @param parentFrame  parent Frame
+	 * @param title        title
+	 * @param message      message shown in the dialog
+	 * @param initial      initial value
+	 * @param min          minimum value
+	 * @param max          maximum value
+	 * @param step         step size
 	 */
 	protected AbstractNumberDialogAction(Frame parentFrame, String title, String message, int initial, int min, int max, int step) {
 		this.parentFrame = parentFrame;
@@ -54,7 +54,7 @@ public abstract sealed class AbstractNumberDialogAction permits MMLTranspose, Us
 	}
 
 	/**
-	 * OKボタンを押されたときの処理
+	 * Called when the OK button is pressed
 	 * @param v
 	 */
 	public abstract void apply(int v);

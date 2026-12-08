@@ -30,21 +30,21 @@ public final class MMLTransposeTest extends UseLoadingDLS {
 	@Test
 	public void test_transpose1() throws MMLExceptionList, MMLVerifyException {
 		String mml    = "MML@cdcdccdd,,;";
-		String expect = "MML@c+d+c+d+c+c+d+d+,,;"; // 移調された場合.
+		String expect = "MML@c+d+c+d+c+c+d+d+,,;"; // when transposed.
 
-		// 普通の楽器.
+		// Normal instrument.
 		score.addTrack(new MMLTrack().setMML(mml).setProgram(0));
-		// 大太鼓.
+		// Bass drum.
 		score.addTrack(new MMLTrack().setMML(mml).setProgram(66));
-		// シロフォン.
+		// Xylophone.
 		score.addTrack(new MMLTrack().setMML(mml).setProgram(77));
 
-		// 移調.
+		// Transpose.
 		new MMLTranspose(null, mmlManager).apply(1);
 		score.generateAll();
 
 		assertEquals(expect, score.getTrack(0).getMabiMML());
-		assertEquals(mml   , score.getTrack(1).getMabiMML()); // 大太鼓のみ移調不可.
+		assertEquals(mml   , score.getTrack(1).getMabiMML()); // only the bass drum can't be transposed.
 		assertEquals(expect, score.getTrack(2).getMabiMML());
 	}
 

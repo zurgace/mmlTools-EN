@@ -1,4 +1,4 @@
 /**
- * MabiIccoのUI系.
+ * MabiIcco UI classes.
  */
 package jp.fourthline.mabiicco.ui;

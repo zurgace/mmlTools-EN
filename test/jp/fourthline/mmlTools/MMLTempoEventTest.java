@@ -25,8 +25,8 @@ public class MMLTempoEventTest {
 		ArrayList<MMLTempoEvent> expectList = new ArrayList<MMLTempoEvent>();
 		MMLTempoEvent tempoEvent1 = new MMLTempoEvent(120, 10);
 		MMLTempoEvent tempoEvent2 = new MMLTempoEvent(150, 10);
-		MMLTempoEvent tempoEvent3 = new MMLTempoEvent(150, 20);       // 違う位置に同じテンポも追加できる
-		MMLTempoEvent tempoEvent4 = new MMLTempoEvent(150, 30, true); // isFirstの場合は追加されない
+		MMLTempoEvent tempoEvent3 = new MMLTempoEvent(150, 20);       // the same tempo can be added at a different position
+		MMLTempoEvent tempoEvent4 = new MMLTempoEvent(150, 30, true); // not added when isFirst
 
 		tempoEvent1.appendToListElement(tempoList);
 		tempoEvent2.appendToListElement(tempoList);

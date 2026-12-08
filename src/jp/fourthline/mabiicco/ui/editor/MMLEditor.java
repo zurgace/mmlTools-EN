@@ -47,12 +47,12 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 
 	private EditMode editMode = EditMode.SELECT;
 
-	// 編集選択中のノート
+	// Notes selected for editing
 	private final ArrayList<MMLNoteEvent> selectedNote = new ArrayList<>();
-	// 編集中のdetachノートリスト
+	// Detached notes being edited
 	private final ArrayList<MMLNoteEvent> detachedNote = new ArrayList<>();
 
-	// 編集align (tick base)
+	// Edit alignment (tick based)
 	private int editAlign = 48;
 
 	private IEditStateObserver editObserver;
@@ -92,12 +92,12 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 		velocityChangeMenu = new VelocityChangeMenu(popupMenu,
 				() -> popupTargetNote.getVelocity(),
 				t -> {
-					// 音量コマンド挿入.
+					// Insert a velocity command.
 					mmlManager.getActiveMMLPart().setVelocityCommand(popupTargetNote, t);
 					mmlManager.generateActiveTrack();
 				},
 				t -> {
-					// 選択したノートの音量を変更する.
+					// Change the velocity of the selected notes.
 					for (MMLNoteEvent n : selectedNote) {
 						n.setVelocity(t);
 					}
@@ -117,7 +117,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 		newPopupMenu(AppResource.appText("menu.delete"), ActionDispatcher.DELETE, AppResource.appText("menu.delete.icon"));
 		newPopupMenu(AppResource.appText("note.properties"), ActionDispatcher.NOTE_PROPERTY);
 
-		// laf変更反映対応
+		// Reflect LAF changes
 		ActionDispatcher.getInstance().addUpdateUIComponent(popupMenu);
 	}
 
@@ -131,7 +131,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * スタート位置に合わせてアライメントする
+	 * Aligns to the start position
 	 * @param tick
 	 * @return
 	 */
@@ -182,9 +182,9 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	/**
 	 * @param noteEvent1
 	 * @param noteEvent2
-	 * @param lookNote falseの場合は、tickOffset間にあるすべてのノートが選択される. trueの場合はnote情報もみて判定する.
-	 * @param selectMode  trueの場合は反転モードON。すでに選択されているノートの場合は選択解除する
-	 * @param hadNotes    追加選択しているノートのリスト
+	 * @param lookNote if false, every note between the tickOffsets is selected. If true, the note values are checked too.
+	 * @param selectMode  if true, toggle mode is on: notes that are already selected get deselected
+	 * @param hadNotes    list of notes in the additional selection
 	 */
 	private void selectMultipleNote(MMLNoteEvent noteEvent1, MMLNoteEvent noteEvent2, boolean lookNote, boolean selectMode) {
 		int[] note = {
@@ -223,9 +223,9 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * ポイント上にあるアクティブパートのノートを得る
+	 * Gets the active part's note at the point
 	 * @param point
-	 * @return   ポイント上にアクティブパートのノートがなければ nullを返す.
+	 * @return   null if the active part has no note at the point.
 	 */
 	private MMLNoteEvent pointToNote(Point point) {
 		if (point != null) {
@@ -249,7 +249,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * @param point  nullのときはクリアする.
+	 * @param point  clears when null.
 	 */
 	@Override
 	public boolean selectNoteByPoint(Point point, int selectModifiers) {
@@ -271,8 +271,8 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * 指定されたPointに新しいノートを作成する.
-	 * 作成されたNoteは、選択状態になる.
+	 * Creates a new note at the given point.
+	 * The created note becomes selected.
 	 */
 	@Override
 	public void newMMLNoteAndSelected(Point p) {
@@ -280,7 +280,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * 選択状態のノート、ノート長を更新する（ノート挿入時）
+	 * Updates the selected note and its length (when inserting a note)
 	 */
 	@Override
 	public void updateSelectedNoteAndTick(Point p, boolean updateNote, boolean alignment) {
@@ -300,7 +300,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 			noteEvent.setNote(note);
 		}
 		noteEvent.setTick((int)newTick);
-		// ノート情報表示
+		// Show the note info
 		pianoRollView.setPaintNoteInfo(!alignment ? noteEvent : null);
 		notePlayer.playNote(noteEvent.getNote(), noteEvent.getVelocity());
 	}
@@ -313,15 +313,15 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 		}
 	}
 	/**
-	 * 選択状態のノートを移動する
+	 * Moves the selected notes
 	 * 
 	 * --------------------------------------------------------------
 	 * | shiftOption | alignment |  function                        |
 	 * --------------------------------------------------------------
-	 * |    false    |   false   |アライメントなしで移動する                 |
-	 * |    false    |   true    |NoteAlign設定に基づいて移動する(default)|
-	 * |    true     |   false   |横方向固定でオクターブ単位でノート移動する    |
-	 * |    true     |   true    |横方向固定でノート変更のみで移動する       |
+	 * |    false    |   false   |  move without alignment          |
+	 * |    false    |   true    |  move by NoteAlign (default)     |
+	 * |    true     |   false   |  time fixed, move by octaves     |
+	 * |    true     |   true    |  time fixed, move by pitch only  |
 	 * --------------------------------------------------------------
 	 */
 	@Override
@@ -359,7 +359,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 			note2.setTickOffset(note1.getTickOffset() + (int)alignedTickOffsetDelta);
 			if ( (note1.getTickOffset() <= startTick) && (note1.getEndTick() > startTick) ) {
 				velocity = note2.getVelocity();
-				// ノート情報表示
+				// Show the note info
 				pianoRollView.setPaintNoteInfo(showInfo ? note2 : null);
 			}
 		}
@@ -389,8 +389,8 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * 編集選択中のノートをイベントリストに反映する.
-	 * @param select trueの場合は選択状態を維持する.
+	 * Applies the notes selected for editing to the event list.
+	 * @param select if true, keeps the selection.
 	 */
 	@Override
 	public void applyEditNote(boolean select) {
@@ -445,9 +445,9 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * Editスタートポイントがノート上であるかどうかを判定する.
+	 * Checks whether the edit start point is on a note.
 	 * @param point
-	 * @return ノート上の場合はtrue.
+	 * @return true if on a note.
 	 */
 	@Override
 	public boolean onExistNote(Point point) {
@@ -455,9 +455,9 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * pointの位置で他トラックにノートが配置されていれば、アクティブパートを変更します.
+	 * If another track has a note at point, makes that the active part.
 	 * @param point
-	 * @return アクティブパートを変更した場合はtrue.
+	 * @return true if the active part was changed.
 	 */
 	@Override
 	public boolean selectTrackOnExistNote(Point point) {
@@ -470,7 +470,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * 音価編集位置にあるかどうかを判定する.
+	 * Checks whether the point is at a note-length edit position.
 	 * @param point
 	 * @return
 	 */
@@ -492,7 +492,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * Edit状態を変更する.
+	 * Changes the edit state.
 	 * @param nextMode
 	 */
 	@Override
@@ -559,7 +559,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 		return selectedNote.contains(event);
 	}
 
-	/** 連続した複数のノートが選択されているかどうかを判定する */
+	/** Checks whether multiple consecutive notes are selected */
 	@Override
 	public boolean hasSelectedMultipleConsecutiveNotes() {
 		if (selectedNote.size() >= 2) {
@@ -576,7 +576,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 		return false;
 	}
 
-	/** 音符間の休符を削除する */
+	/** Removes the rests between notes */
 	@Override
 	public void removeRestsBetweenNotes() {
 		List<MMLNoteEvent> activePart = mmlManager.getActiveMMLPart().getMMLNoteEventList();
@@ -595,7 +595,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * 選択されたノートを指定数上下させる
+	 * Moves the selected notes up or down by the given amount
 	 * @param value
 	 */
 	private void selectedNoteUpDown(int value) {
@@ -606,7 +606,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 		for (MMLNoteEvent noteEvent : selectedNote) {
 			var note = noteEvent.getNote() + value;
 			if ( (note < -1) || (note >= 108) ) {
-				// 移動後に1つでも範囲外となる場合は処理しない.
+				// Do nothing if even one note would go out of range.
 				return;
 			}
 		}
@@ -630,7 +630,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * クリップボードからMMLデータを取得する
+	 * Gets MML data from the clipboard
 	 */
 	private MMLEventList fromClipBoard() {
 		MMLEventList clipEventList = null;
@@ -646,8 +646,8 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * クリップボードへMMLデータを設定する
-	 * @param eventList     設定するMMLデータ.
+	 * Puts MML data on the clipboard
+	 * @param eventList     the MML data to set.
 	 */
 	private void toClipBoard(MMLEventList eventList) {
 		try {
@@ -934,7 +934,7 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * 指定したポイントがスタート位置よりあとかどうかを判定する
+	 * Checks whether the given point is after the start position
 	 */
 	@Override
 	public boolean canEditStartOffset(Point point) {
@@ -944,8 +944,8 @@ public final class MMLEditor implements MouseInputListener, IEditState, IEditCon
 	}
 
 	/**
-	 * ノート音量の変更
-	 * 選択されたノートの音量を変更する. 選択されたノートがなければ、ポイント上のノートの音量を変更する.
+	 * Changes note velocity
+	 * Changes the velocity of the selected notes. If none are selected, changes the velocity of the note at the point.
 	 * @param point
 	 * @param inc
 	 */

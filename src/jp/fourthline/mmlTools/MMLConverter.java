@@ -65,7 +65,7 @@ public class MMLConverter {
 	}
 
 	/**
-	 * 最適化済みのMML列を取得する.
+	 * Gets the optimized MML strings.
 	 * @return
 	 * @throws MMLExceptionList 
 	 */

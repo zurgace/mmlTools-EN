@@ -14,7 +14,7 @@ import jp.fourthline.mmlTools.parser.MMLEventParser;
 
 
 /**
- * 1行のMMLデータを扱います.
+ * Handles one line of MML data.
  */
 public final class MMLEventList implements Serializable, Cloneable {
 	private static final long serialVersionUID = -1430758411579285535L;
@@ -92,9 +92,9 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 指定したtickOffset位置にあるNoteEventを検索します.
+	 * Searches for the NoteEvent at the given tickOffset.
 	 * @param tickOffset
-	 * @return 見つからなかった場合は、nullを返します.
+	 * @return null if not found.
 	 */
 	public MMLNoteEvent searchOnTickOffset(long tickOffset) {
 		for (MMLNoteEvent noteEvent : noteList) {
@@ -124,7 +124,7 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 指定したtickOffset位置の手前のNoteを検索します.
+	 * Searches for the note just before the given tickOffset.
 	 * @param tickOffset
 	 * @return
 	 */
@@ -140,7 +140,7 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 指定したtickOffset位置のparsed-MML文字列に対するIndexを取得します.
+	 * Gets the index into the parsed-MML string for the given tickOffset.
 	 * @param tickOffset
 	 * @return
 	 */
@@ -161,8 +161,8 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * ノートイベントを追加します.
-	 * TODO: MMLNoteEvent のメソッドのほうがいいかな？Listを引数として渡す.
+	 * Adds a note event.
+	 * TODO: maybe this belongs in MMLNoteEvent? Pass the List as an argument.
 	 * @param addNoteEvent
 	 */
 	public void addMMLNoteEvent(MMLNoteEvent addNoteEvent) {
@@ -176,7 +176,7 @@ public final class MMLEventList implements Serializable, Cloneable {
 			addNoteEvent.setTickOffset(0);
 		}
 
-		// 追加したノートイベントに重なる前のノートを調節します.
+		// Adjust the preceding notes that overlap the added note event.
 		for (i = 0; i < noteList.size(); i++) {
 			MMLNoteEvent noteEvent = noteList.get(i);
 			int tickOverlap = noteEvent.getEndTick() - addNoteEvent.getTickOffset();
@@ -184,7 +184,7 @@ public final class MMLEventList implements Serializable, Cloneable {
 				break;
 			}
 			if (tickOverlap >= 0) {
-				// 追加するノートに音が重なっている.
+				// The note overlaps the note being added.
 				int tick = noteEvent.getTick() - tickOverlap;
 				if (tick == 0) {
 					noteList.remove(i);
@@ -197,10 +197,10 @@ public final class MMLEventList implements Serializable, Cloneable {
 			}
 		}
 
-		// ノートイベントを追加します.
+		// Add the note event.
 		noteList.add(i++, addNoteEvent);
 
-		// 追加したノートイベントに重なっている後続のノートを削除します.
+		// Remove the following notes that overlap the added note event.
 		for ( ; i < noteList.size(); ) {
 			MMLNoteEvent noteEvent = noteList.get(i);
 			int tickOverlap = addNoteEvent.getEndTick() - noteEvent.getTickOffset();
@@ -214,9 +214,9 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * リスト中のノートイベントに重複しているかを判定します.
-	 * @param noteEvent  判定するノートイベント.
-	 * @return 重複している場合は trueを返します.
+	 * Checks whether it overlaps a note event in the list.
+	 * @param noteEvent  note event to check.
+	 * @return true if it overlaps.
 	 */
 	public boolean isOverlapNote(MMLNoteEvent noteEvent) {
 		int i;
@@ -243,8 +243,8 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 指定のMMLeventを削除する.
-	 * 最後尾はtrim.
+	 * Deletes the given MMLEvent.
+	 * The tail is trimmed.
 	 * @param deleteItem
 	 */
 	public void deleteMMLEvent(MMLEvent deleteItem) {
@@ -252,8 +252,8 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 指定されたノートに音量コマンドを設定する.
-	 * 後続の同音量のノートも更新する.
+	 * Sets a velocity command on the given note.
+	 * Also updates the following notes that have the same velocity.
 	 * @param targetNote
 	 * @param velocity
 	 */
@@ -262,8 +262,8 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 指定されたノートに音量コマンドを解除する.
-	 * 後続の同音量のノートも更新する.
+	 * Removes the velocity command from the given note.
+	 * Also updates the following notes that have the same velocity.
 	 * @param targetNote
 	 */
 	public void unsetVelocityCommand(MMLNoteEvent targetNote) {
@@ -375,7 +375,7 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * ノート間の最小Tick未満の休符を詰めて消す.
+	 * Removes rests between notes that are shorter than the minimum tick, closing the gap.
 	 * @param eventList
 	 */
 	public void deleteMinRest() {
@@ -397,7 +397,7 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 移調する.
+	 * Transposes.
 	 * @param transpose
 	 */
 	public void transpose(int transpose) {
@@ -430,7 +430,7 @@ public final class MMLEventList implements Serializable, Cloneable {
 	}
 
 	/**
-	 * イベントリストのリストの中で最後のTickを得る.
+	 * Gets the last tick across a list of event lists.
 	 * @param eventList
 	 * @return
 	 */

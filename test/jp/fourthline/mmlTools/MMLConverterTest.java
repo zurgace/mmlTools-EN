@@ -104,7 +104,7 @@ public final class MMLConverterTest {
 
 	@Test
 	public void test3() throws MMLExceptionList {
-		// GEN3最適化のときにAltのキャッシュをクリアする
+		// Clear the Alt cache during GEN3 optimization
 		var list = new MMLEventList("");
 		MMLStringOptimizer.setOptimizeLevel(MMLStringOptimizer.GEN3);
 		list.addMMLNoteEvent(new MMLNoteEvent(34, 6, 807));
@@ -129,14 +129,14 @@ public final class MMLConverterTest {
 		test(mml, expect1, expect2);
 	}
 
-	// マビノギMMLでは休符の和音パートにテンポ出力しない。エクスポートでは和音の休符にもテンポ出力許可する
+	// Mabinogi MML doesn't output tempo to the harmony parts in rests. Export allows tempo output in harmony rests too.
 	@Test
 	public void testTempoCombine3() throws Exception {
 		String mml = "MML@<ar2.t90l1rt120rt180rt40rt100,l1.rrrr1l4r<g,l1.rrrr1l4r<f;";
 		var expect1 = "MML@<ar2.t90l1rt120rt180rt40rt100,l1.rrrr1l4r<g,l1.rrrr1l4r<f;";
 		var expect2 = "MML@<ar2.t90l1rt120rt180rt40rt100,l1.rrrr1l4r<g,l1.rrrr1l4r<f;";
 
-		// 和音の休符にテンポ出力するスペースもあるが、マビノギではメロディのほうに文字数が多くなるようにしている。エクスポートもおなじとする。
+		// There is room to output tempo in the harmony rests, but for Mabinogi the extra characters go to the melody. Export does the same.
 		// var expect2 = "MML@<a,l1rt90rt120rt180rt40rt100r2.<g4,l1.rrrr1l4r<f;";
 		test(mml, expect1, expect2);
 	}

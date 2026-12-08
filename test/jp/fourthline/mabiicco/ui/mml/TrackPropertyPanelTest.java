@@ -22,7 +22,7 @@ public final class TrackPropertyPanelTest {
 		var obj = new TrackPropertyPanel(track, mmlManager);
 		assertEquals(List.of("0:00:00", "0ms", "0:00:00", "0ms"), obj.getLabelText());
 
-		// マイナス方向のDelay
+		// Negative delay
 		track.setAttackDelayCorrect(-5);
 		obj = new TrackPropertyPanel(track, mmlManager);
 		assertEquals(List.of("0:00:00", "-26ms=N/A", "0:00:00", "0ms"), obj.getLabelText());
@@ -39,7 +39,7 @@ public final class TrackPropertyPanelTest {
 		obj = new TrackPropertyPanel(track, mmlManager);
 		assertEquals(List.of("0:00:00", "-125ms=-L8", "0:00:00", "0ms"), obj.getLabelText());
 
-		// プラス方向のDelay
+		// Positive delay
 		track.getGlobalTempoList().add(new MMLTempoEvent(120, 0));
 		track.setAttackDelayCorrect(5);
 		obj = new TrackPropertyPanel(track, mmlManager);
@@ -65,7 +65,7 @@ public final class TrackPropertyPanelTest {
 		var obj = new TrackPropertyPanel(track, mmlManager);
 		assertEquals(List.of("0:00:00", "0ms", "0:00:00", "0ms"), obj.getLabelText());
 
-		// マイナス方向のDelay
+		// Negative delay
 		track.setAttackSongDelayCorrect(-5);
 		obj = new TrackPropertyPanel(track, mmlManager);
 		assertEquals(List.of("0:00:00", "0ms", "0:00:00", "-26ms=N/A"), obj.getLabelText());
@@ -82,7 +82,7 @@ public final class TrackPropertyPanelTest {
 		obj = new TrackPropertyPanel(track, mmlManager);
 		assertEquals(List.of("0:00:00", "0ms", "0:00:00", "-125ms=-L8"), obj.getLabelText());
 
-		// プラス方向のDelay
+		// Positive delay
 		track.getGlobalTempoList().add(new MMLTempoEvent(120, 0));
 		track.setAttackSongDelayCorrect(5);
 		obj = new TrackPropertyPanel(track, mmlManager);

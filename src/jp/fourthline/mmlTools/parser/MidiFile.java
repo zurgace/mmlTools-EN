@@ -45,7 +45,7 @@ import jp.fourthline.mmlTools.optimizer.MMLStringOptimizer;
 
 
 /**
- * "*.mid" MIDIファイルの読み込み.
+ * Reads "*.mid" MIDI files.
  */
 public final class MidiFile extends AbstractMMLParser {
 	private final MMLScore score = new MMLScore();
@@ -91,7 +91,7 @@ public final class MidiFile extends AbstractMMLParser {
 		System.out.println("parse_align: " + parse_align);
 	}
 
-	/* MID->programへの変換 */
+	/* MID -> program conversion */
 	private static boolean canConvertInst = false;
 	private final Map<Integer, Integer> midInstTable = new HashMap<>();
 
@@ -133,7 +133,7 @@ public final class MidiFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * 事前にトラック情報を解析する
+	 * Parses the track info in advance
 	 * @param file
 	 * @return
 	 */
@@ -154,7 +154,7 @@ public final class MidiFile extends AbstractMMLParser {
 					}
 				}
 			} else {
-				System.out.println("not support format <" + formatType + ">"); // 例外にはしない.
+				System.out.println("not support format <" + formatType + ">"); // Not treated as an exception.
 			}
 
 			System.out.println(trackSelectMap);
@@ -165,7 +165,7 @@ public final class MidiFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * type0向け
+	 * For type 0
 	 * @param track
 	 * @return
 	 */
@@ -183,19 +183,19 @@ public final class MidiFile extends AbstractMMLParser {
 		Map<Integer, TrackSelect> map = new LinkedHashMap<>();
 		for (int i = 0; i < channel.length; i++) {
 			if (channel[i]) {
-				map.put(i, new TrackSelect(new TrackInfo(i).name)); // format0 はChからトラック名をつくる. @link parseFormat0Track
+				map.put(i, new TrackSelect(new TrackInfo(i).name)); // format0 builds the track name from the channel. @link parseFormat0Track
 			}
 		}
 		return map;
 	}
 
 	/**
-	 * type1向け
+	 * For type 1
 	 * @param track
 	 * @return
 	 */
 	private TrackSelect preparseTrack(Track track, int index) {
-		String name = new TrackInfo(index).name;    // format1 track[] のindexからトラック名をつくる. @link parseFormat1Track
+		String name = new TrackInfo(index).name;    // format1 builds the track name from the track[] index. @link parseFormat1Track
 		int size = track.size();
 		boolean nameParsed = false;
 		boolean noteParsed = false;
@@ -306,7 +306,7 @@ public final class MidiFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * format0 のトラックを読み取る
+	 * Reads a format 0 track
 	 * @param track
 	 * @throws MMLParseException
 	 */
@@ -334,9 +334,9 @@ public final class MidiFile extends AbstractMMLParser {
 			}
 		}
 
-		// チャンネルごとの情報を読み取る
+		// Read the info for each channel
 		for (int i = 0; i < MIDI_CHANNEL; i++) {
-			// 読み込む対象のトラックかどうかを判定する.
+			// Check whether this track should be imported.
 			if (trackSelectMap != null) {
 				var select = trackSelectMap.get(i);
 				if ( (select != null) && (!select.isEnabled()) ) {
@@ -356,13 +356,13 @@ public final class MidiFile extends AbstractMMLParser {
 				}
 			}
 
-			// MMLEventListのリストを使ってトラックを生成.
+			// Create the track from the list of MMLEventLists.
 			createMMLTrack(createMMLEventList(), trackInfo);
 		}
 	}
 
 	/**
-	 * format1 のトラックを読み取る
+	 * Reads format 1 tracks
 	 * @param track
 	 * @param count
 	 * @throws MMLParseException
@@ -372,7 +372,7 @@ public final class MidiFile extends AbstractMMLParser {
 			System.out.println(" - track -");
 			System.out.println(track[i].size());
 
-			// 読み込む対象のトラックかどうかを判定する.
+			// Check whether this track should be imported.
 			if (trackSelectMap != null) {
 				var select = trackSelectMap.get(i);
 				if ( (select != null) && (!select.isEnabled()) ) {
@@ -399,13 +399,13 @@ public final class MidiFile extends AbstractMMLParser {
 				}
 			}
 
-			// MMLEventListのリストを使ってトラックを生成.
+			// Create the track from the list of MMLEventLists.
 			createMMLTrack(createMMLEventList(), trackInfo);
 		}
 	}
 
 	/**
-	 * 整列済みノートイベントからMMLTrackをつくる
+	 * Creates an MMLTrack from sorted note events
 	 * @param eventList
 	 * @param trackInfo
 	 * @throws MMLParseException 
@@ -432,7 +432,7 @@ public final class MidiFile extends AbstractMMLParser {
 				MMLTrack track = trackInfo.createMMLTrack();
 				track.setMML(mml[0], mml[1], mml[2], "");
 				if (trackInfo.program == InstClass.DRUM) {
-					// ドラム変換用に基準データをセットしておく.
+					// Store the reference data for drum conversion.
 					track.setImportedData(MMLScoreSerializer.toStringImportedData(list));
 				}
 				if (score.addTrack(track) < 0) {
@@ -448,7 +448,7 @@ public final class MidiFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * 取り込んだノートイベントから重複しないMMLEventListを生成する.
+	 * Generates non-overlapping MMLEventLists from the imported note events.
 	 * @return
 	 */
 	private ArrayList<MMLEventList> createMMLEventList() {
@@ -475,7 +475,7 @@ public final class MidiFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * メタメッセージ
+	 * Meta message
 	 * @param msg
 	 * @param tick
 	 * @param trackInfo
@@ -484,7 +484,7 @@ public final class MidiFile extends AbstractMMLParser {
 		int type = msg.getType();
 		byte[] data = msg.getData();
 		switch (type) {
-		case MMLTempoEvent.META: // テンポ
+		case MMLTempoEvent.META: // tempo
 			ByteBuffer buf = ByteBuffer.allocate(4);
 			buf.put((byte)0);
 			buf.put(data);
@@ -493,32 +493,32 @@ public final class MidiFile extends AbstractMMLParser {
 				new MMLTempoEvent(tempo, (int)tick).appendToListElement(tempoList);
 			}
 			break;
-		case 3: // シーケンス名/トラック名
+		case 3: // sequence name/track name
 			String name = new String(data);
 			System.out.println("Name: "+name);
 			if (parseTrackName) {
 				trackInfo.setName(name);
 			}
 			break;
-		case 1: // テキストイベント
+		case 1: // text event
 			System.out.println("Text: "+new String(data));
 			break;
-		case 2: // 著作権表示
+		case 2: // copyright notice
 			System.out.println("(C): "+new String(data));
 			break;
-		case Marker.META: // マーカー
+		case Marker.META: // marker
 			String s = new String(data);
 			System.out.println("Marker: "+s);
 			if (parseMarker) {
 				score.getMarkerList().add(new Marker(s, (int) tick));
 			}
 			break;
-		case 4: // 楽器名
-		case 5: // 歌詞
-		case 7: // キューポイント
+		case 4: // instrument name
+		case 5: // lyrics
+		case 7: // cue point
 			System.out.println("Text(" + type + "): "+new String(data));
 			break;
-		case 0x58: // 拍子/メトロノーム設定
+		case 0x58: // time signature/metronome setting
 			System.out.printf("met: %d %d %d %d\n", data[0], 1<<data[1], data[2], data[3]);
 			if (parseBeat) {
 				int base = 1 << data[1];
@@ -537,7 +537,7 @@ public final class MidiFile extends AbstractMMLParser {
 				}
 			}
 			break;
-		case 0x59: // 調号
+		case 0x59: // key signature
 			System.out.printf("sig: %d %d\n", data[0], data[1]);
 			break;
 		default:
@@ -554,7 +554,7 @@ public final class MidiFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * ショートメッセージ
+	 * Short message
 	 * @param msg
 	 * @param tick
 	 * @param trackInfo
@@ -580,7 +580,7 @@ public final class MidiFile extends AbstractMMLParser {
 					try {
 						noteEvent.toMMLString();
 					} catch (MMLException e) {
-						// ノートが範囲外すぎるなどして, MML変換できない場合は無視.
+						// Ignore notes that can't be converted to MML, e.g. far out of range.
 						break;
 					}
 					activeNoteMap.put(note, noteEvent);
@@ -588,7 +588,7 @@ public final class MidiFile extends AbstractMMLParser {
 				}
 				break;
 			}
-			// data2 == 0 は Note Off.
+			// data2 == 0 means Note Off.
 		case ShortMessage.NOTE_OFF:
 			int note = convertMidiNote(trackInfo, data1);
 			MMLNoteEvent noteEvent = activeNoteMap.get(note);
@@ -621,7 +621,7 @@ public final class MidiFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * Tick変換
+	 * Tick conversion
 	 * @param tick
 	 * @return
 	 */

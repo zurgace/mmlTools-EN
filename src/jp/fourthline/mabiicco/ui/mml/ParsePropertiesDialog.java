@@ -67,7 +67,7 @@ public final class ParsePropertiesDialog extends JPanel {
 				p.add(label);
 				p.add(c);
 				attrPanel.add(p);
-				attrPanel.add(new JPanel());   // JComboBoxの性能劣化対策
+				attrPanel.add(new JPanel());   // workaround for JComboBox performance degradation
 				comboMap.put(key, c);
 			}
 		}
@@ -94,7 +94,7 @@ public final class ParsePropertiesDialog extends JPanel {
 				public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
 					super.setValueAt(aValue, rowIndex, columnIndex);
 					if (columnIndex == 0) {
-						// チェックボックスの内容を反映する
+						// Apply the checkbox state
 						var key = parser.getTrackSelectMap().keySet().toArray()[rowIndex];
 						parser.getTrackSelectMap().get(key).setEnable(aValue.equals(Boolean.TRUE));
 					}
@@ -112,7 +112,7 @@ public final class ParsePropertiesDialog extends JPanel {
 			JPanel trackPanel = new JPanel(new BorderLayout());
 			trackPanel.add(scrollPane, BorderLayout.CENTER);
 
-			// すべて選択, すべて解除ボタン
+			// Select All / Clear All buttons
 			JPanel panelT = new JPanel();
 			JButton allSelectButton = new JButton(AppResource.appText("menu.selectAll"));
 			allSelectButton.addActionListener(t -> {
@@ -155,7 +155,7 @@ public final class ParsePropertiesDialog extends JPanel {
 	}
 
 	/**
-	 * ダイアログを表示する.
+	 * Shows the dialog.
 	 */
 	public boolean showDialog() {
 		if (noOption) {

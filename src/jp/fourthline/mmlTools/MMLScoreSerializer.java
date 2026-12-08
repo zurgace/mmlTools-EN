@@ -70,7 +70,7 @@ public final class MMLScoreSerializer extends AbstractMMLParser {
 	public MMLScoreSerializer(MMLScore score) {
 		this.score = score;
 
-		// スタートOffsetはMMLTrack生成時に指定するため事前にみる
+		// Read the start offset first, since it is passed when the MMLTrack is created
 		parser = new TextParser()
 				.pattern(START_OFFSET,    t -> cache.startOffset = Integer.parseInt(t))
 				.pattern(START_DELTA,     t -> cache.startDelta = Integer.parseInt(t))
@@ -139,7 +139,7 @@ public final class MMLScoreSerializer extends AbstractMMLParser {
 	}
 
 	/**
-	 * MML@ - ; 内の空白文字を削除する.
+	 * Removes whitespace inside MML@ - ;.
 	 * @param text
 	 * @return
 	 */
@@ -389,14 +389,14 @@ public final class MMLScoreSerializer extends AbstractMMLParser {
 		}
 
 		for (MMLTrack track : score.getTrackList()) {
-			// インスタンス時に先に指定したいので、オフセットたちは先に出力する
+			// Write the offsets first, since they need to be set when the instance is created
 			if (track.getStartDelta() != 0) {
 				stream.println(START_DELTA + track.getStartDelta());
 			}
 			if (track.getStartSongDelta() != 0) {
 				stream.println(START_SONG_DELTA + track.getStartSongDelta());
 			}
-			//　本体
+			// Body
 			stream.println(MML_TRACK + track.getOriginalMML());
 			var importedData = track.getImportedData();
 			if (importedData != null) {

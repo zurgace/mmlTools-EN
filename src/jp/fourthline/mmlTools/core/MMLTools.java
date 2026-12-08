@@ -9,7 +9,7 @@ import java.util.List;
 
 
 /**
- * MMLツール（旧式）
+ * MML tools (legacy)
  */
 public class MMLTools {
 
@@ -32,10 +32,10 @@ public class MMLTools {
 		mabinogi_length = -1.0;
 	}
 
-	/**　
-	 * MMLの演奏時間を取得する.
-	 * @return 時間（秒）
-	 * @throws MMLException 変換に失敗した
+	/**
+	 * Gets the MML playing time.
+	 * @return time (seconds)
+	 * @throws MMLException if the conversion failed
 	 */
 	public double getPlayTime() throws MMLException  {
 		if (play_length < 0.0) {
@@ -46,10 +46,10 @@ public class MMLTools {
 	}
 
 	/**
-	 * マビノギでの演奏スキル時間を取得する.
-	 * <p>演奏時間  － 0.6秒 ＜ スキル時間 であれば、切れずに演奏される</p>
-	 * @return 時間（秒）
-	 * @throws MMLException 変換に失敗した
+	 * Gets the performance skill time in Mabinogi.
+	 * <p>If playing time - 0.6 sec &lt; skill time, it plays without being cut off</p>
+	 * @return time (seconds)
+	 * @throws MMLException if the conversion failed
 	 */
 	public double getMabinogiTime() throws MMLException {
 		if (mabinogi_length < 0.0) {
@@ -71,20 +71,20 @@ public class MMLTools {
 	}
 
 	/**
-	 * マビノギ演奏でのMML解析
-	 * @throws MMLException 変換に失敗した
+	 * Parses the MML for playing in Mabinogi
+	 * @throws MMLException if the conversion failed
 	 */
 	public void parseMMLforMabinogi() throws MMLException {
 		melodyParser = new MelodyParser(mml_melody);
 		chord1Parser = new MelodyParser(mml_chord1, "4", melodyParser.getTempo());
 		chord2Parser = new MelodyParser(mml_chord2, "4", chord1Parser.getTempo());
-		// TODO: 歌パートの扱いってどうなってるんだろ？
+		// TODO: how is the song part handled here?
 	}
 
 	/**
-	 * 演奏時間の解析
-	 * @param drumMode 打楽器モードの場合 trueを指定する.
-	 * @throws MMLException 変換に失敗した
+	 * Parses the playing time
+	 * @param drumMode pass true for percussion mode.
+	 * @throws MMLException if the conversion failed
 	 */
 	public void parsePlayMode(boolean drumMode) throws MMLException {
 		if (drumMode) {
@@ -158,9 +158,9 @@ public class MMLTools {
 	}
 
 	/**
-	 * {@code MML@aaa,bbb,ccc,ddd;} 形式でMMLを取得する
-	 *   ddd: 歌パートがない場合は、dddは出力しない.
-	 * @return　{@code MML@aaa,bbb,ccc,ddd;} 形式の文字列
+	 * Gets the MML in {@code MML@aaa,bbb,ccc,ddd;} format
+	 *   ddd: not output if there is no song part.
+	 * @return string in {@code MML@aaa,bbb,ccc,ddd;} format
 	 */
 	public String getMML() {
 		String mml = "MML@"

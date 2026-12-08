@@ -74,7 +74,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 	public void testUndoRedo() {
 		MMLScore score = new MMLScore();
 
-		// rank9 のMML生成.
+		// Generate rank 9 MML.
 		StringBuilder sb = new StringBuilder("MML@");
 		String rank9 = "Rank 9 ( 800, 0, 0 )";
 		String rank1 = "Rank 1 ( 1200, 0, 0 )";
@@ -83,63 +83,63 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		obj.setMMLScore(score);
 		assertEquals(1, obj.getMMLScore().getTrackCount());
 
-		// redo, undoは無効.
+		// redo and undo are disabled.
 		assertEquals(false, obj.getFileState().canRedo());
 		assertEquals(false, obj.getFileState().canUndo());
 		assertEquals(false, obj.getFileState().isModified());
 
-		// generate前は *Rank表記.
+		// Before generate, the rank is shown as *Rank.
 		assertEquals("*"+rank9, obj.getSelectedTrack().mmlRankFormat());
 		obj.updateActivePart(false);
 
-		// updateActivePart　で generate なし.
+		// updateActivePart without generate.
 		assertEquals("*"+rank9, obj.getSelectedTrack().mmlRankFormat());
 
-		// updateActivePart　で generate.
+		// updateActivePart with generate.
 		obj.updateActivePart(true);
 		assertEquals(rank9, obj.getSelectedTrack().mmlRankFormat());
 
-		// redo, undoは無効.
+		// redo and undo are disabled.
 		assertEquals(false, obj.getFileState().canRedo());
 		assertEquals(false, obj.getFileState().canUndo());
 		assertEquals(false, obj.getFileState().isModified());
 
-		// Track追加.
+		// Add a track.
 		Stream.iterate(0, i -> i++).limit(400).forEach(t -> sb.append('a'));
 		obj.addMMLTrack(new MMLTrack().setMML( sb.toString() ));
 		assertEquals(2, obj.getMMLScore().getTrackCount());
 		obj.updateActivePart(true);
 
-		// undoは有効.
+		// undo is enabled.
 		assertEquals(false, obj.getFileState().canRedo());
 		assertEquals(true, obj.getFileState().canUndo());
 		assertEquals(true, obj.getFileState().isModified());
 
-		// undo実行.
+		// Run undo.
 		obj.undo();
 		assertEquals(true, obj.getFileState().canRedo());
 		assertEquals(false, obj.getFileState().canUndo());
 		assertEquals(false, obj.getFileState().isModified());
 		assertEquals(1, obj.getMMLScore().getTrackCount());
 
-		// Rank表記は generate後.
+		// Rank notation after generate.
 		assertEquals(rank9, obj.getSelectedTrack().mmlRankFormat());
 		obj.updateActivePart(true);
 		String recoveryData = obj.getRecoveryData();
 
-		// redo実行.
+		// Run redo.
 		obj.redo();
 		assertEquals(false, obj.getFileState().canRedo());
 		assertEquals(true, obj.getFileState().canUndo());
 		assertEquals(true, obj.getFileState().isModified());
 		assertEquals(2, obj.getMMLScore().getTrackCount());
 
-		// 次のTrackを選択.
+		// Select the next track.
 		obj.switchTrack(true);
-		// Rank表記は generate後.
+		// Rank notation after generate.
 		assertEquals(rank1, obj.getSelectedTrack().mmlRankFormat());
 
-		// Rank9のデータへリカバリー.
+		// Recover to the rank 9 data.
 		System.out.println(recoveryData);
 		obj.recovery(recoveryData);
 		System.out.println(obj.getRecoveryData());
@@ -155,47 +155,47 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 	public void testAddRemoveTrack() {
 		assertEquals(1, obj.getMMLScore().getTrackCount());
 
-		// Track追加.
+		// Add a track.
 		obj.addMMLTrack(null);
 		assertEquals(2, obj.getMMLScore().getTrackCount());
 		assertEquals("Track2", obj.getSelectedTrack().getTrackName());
 
-		// 21個ふやす.
+		// Add 21.
 		Stream.iterate(0, i -> i++).limit(21).forEach(t -> {
 			obj.addMMLTrack(null);
 		});
 		assertEquals(15+8, obj.getMMLScore().getTrackCount());
 		assertEquals("Track23", obj.getSelectedTrack().getTrackName());
 
-		// 最大
+		// Maximum
 		obj.addMMLTrack(null);
 		assertEquals(24, obj.getMMLScore().getTrackCount());
 		assertEquals("Track24", obj.getSelectedTrack().getTrackName());
 
-		// 増えない.
+		// Doesn't increase.
 		obj.addMMLTrack(null);
 		assertEquals(24, obj.getMMLScore().getTrackCount());
 		assertEquals("Track24", obj.getSelectedTrack().getTrackName());
 
-		// 22個へらす.
+		// Remove 22.
 		Stream.iterate(0, i -> i++).limit(22).forEach(t -> {
 			obj.removeMMLTrack();
 		});
 		assertEquals(2, obj.getMMLScore().getTrackCount());
 		assertEquals("Track2", obj.getSelectedTrack().getTrackName());
 
-		// 増えす.
+		// Add.
 		obj.addMMLTrack(null);
 		assertEquals(3, obj.getMMLScore().getTrackCount());
 		assertEquals("Track3", obj.getSelectedTrack().getTrackName());
 
-		// 最小
+		// Minimum
 		obj.removeMMLTrack();
 		obj.removeMMLTrack();
 		assertEquals(1, obj.getMMLScore().getTrackCount());
 		assertEquals("Track1", obj.getSelectedTrack().getTrackName());
 
-		// へらない.
+		// Doesn't decrease.
 		obj.removeMMLTrack();
 		assertEquals(1, obj.getMMLScore().getTrackCount());
 		assertEquals("Track1", obj.getSelectedTrack().getTrackName());
@@ -205,34 +205,34 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 	public void testMute() {
 		assertEquals(1, obj.getMMLScore().getTrackCount());
 
-		// Track追加.
+		// Add a track.
 		obj.addMMLTrack(null);
 		obj.addMMLTrack(null);
 		obj.addMMLTrack(null);
 		assertEquals(4, obj.getMMLScore().getTrackCount());
 
-		// Track3をMute設定.
+		// Mute Track 3.
 		MabiDLS.getInstance().toggleMute(2);
 		assertEquals(false, MabiDLS.getInstance().getMute(0));
 		assertEquals(false, MabiDLS.getInstance().getMute(1));
 		assertEquals(true,  MabiDLS.getInstance().getMute(2));
 		assertEquals(false, MabiDLS.getInstance().getMute(3));
 
-		// Track2を選択.
+		// Select Track 2.
 		obj.switchTrack(false);
 		obj.switchTrack(false);
 		assertEquals("Track2", obj.getSelectedTrack().getTrackName());
 
-		// Track削除.
+		// Remove the track.
 		obj.removeMMLTrack();
 
-		// Track2がMute, Track3はMute解除.
+		// Track 2 is muted, Track 3 is unmuted.
 		assertEquals(false, MabiDLS.getInstance().getMute(0));
 		assertEquals(true,  MabiDLS.getInstance().getMute(1));
 		assertEquals(false, MabiDLS.getInstance().getMute(2));
 		assertEquals(false, MabiDLS.getInstance().getMute(3));
 
-		// 新規TrackはMute解除.
+		// A new track is unmuted.
 		MabiDLS.getInstance().toggleMute(3);
 		assertEquals(true, MabiDLS.getInstance().getMute(3));
 		obj.addMMLTrack(null);
@@ -247,7 +247,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		assertEquals(1, obj.getMMLScore().getTrackCount());
 		assertEquals(150, obj.getMMLScore().getTempoOnTick(96));
 
-		// t150テンポがクリアされてることを確認する.
+		// Check that the t150 tempo has been cleared.
 		obj.setMMLselectedTrack(new MMLTrack().setMML("MML@t130ccc"));
 		assertEquals(1, obj.getMMLScore().getTrackCount());
 		assertEquals(130, obj.getMMLScore().getTempoOnTick(96));
@@ -260,14 +260,14 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		assertEquals(tick, obj.getEditSequencePosition());
 		obj.nextStepTimeTo(true);
 
-		// 右側はOver許容.
+		// Overflow allowed on the right.
 		assertEquals(tick*2, obj.getEditSequencePosition());
 		obj.nextStepTimeTo(false);
 		assertEquals(tick, obj.getEditSequencePosition());
 		obj.nextStepTimeTo(false);
 		assertEquals(0, obj.getEditSequencePosition());
 
-		// 0が最小.
+		// 0 is the minimum.
 		obj.nextStepTimeTo(false);
 		assertEquals(0, obj.getEditSequencePosition());
 	}
@@ -292,7 +292,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		assertEquals(96*4, obj.getMMLScore().getTotalTickLength());
 		assertEquals("[384=3/4]", score.getTimeSignatureList().toString());
 
-		// 2拍目に1拍追加する.
+		// Add one beat at the 2nd beat.
 		obj.getMMLScore().setTimeCountOnly(2);
 		assertEquals("[192=3/4]", score.getTimeSignatureList().toString());
 		obj.nextStepTimeTo(true);
@@ -302,7 +302,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		assertEquals(96*5, obj.getMMLScore().getTotalTickLength());
 		assertEquals("[192=3/4]", score.getTimeSignatureList().toString());
 
-		// 先頭の1拍を削除する.
+		// Remove the first beat.
 		obj.nextStepTimeTo(false);
 		obj.removeTicks(false);
 		assertEquals("MML@crcc,drdd,eree,frff;", obj.getMMLScore().getTrack(0).getOriginalMML());
@@ -310,11 +310,11 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		assertEquals(96*4, obj.getMMLScore().getTotalTickLength());
 		assertEquals("[192=3/4]", score.getTimeSignatureList().toString());
 
-		// 先頭に1小節追加する.
+		// Add one measure at the start.
 		obj.addTicks(true);
 		assertEquals("[384=3/4]", score.getTimeSignatureList().toString());
 
-		// 3小節目を削除する.
+		// Remove the 3rd measure.
 		obj.nextStepTimeTo(true);
 		obj.nextStepTimeTo(true);
 		obj.removeTicks(true);
@@ -327,21 +327,21 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		int height = view.getTotalHeight();
 		viewport.setExtentSize(new Dimension(width, height));
 
-		// PianoRollView画像の作成.
+		// Create the PianoRollView image.
 		BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
 		view.setSize(width, height);
 		view.setViewportAndParent(viewport, obj);
 		view.paintComponent(image.getGraphics());
 		assertImage(fileSelect(filename+"_pianoRoll.png"), image);
 
-		// ColumnPanel画像の作成.
+		// Create the ColumnPanel image.
 		ColumnPanel columnView = (ColumnPanel) getField("columnView");
 		BufferedImage image2 = new BufferedImage(width, columnView.getPreferredSize().height, BufferedImage.TYPE_INT_ARGB);
 		columnView.setSize(width, columnView.getPreferredSize().height);
 		columnView.paintComponent(image2.getGraphics());
 		assertImage(fileSelect(filename+"_column.png"), image2);
 
-		// KeyboardView画像の作成.
+		// Create the KeyboardView image.
 		KeyboardView keyboardView = (KeyboardView) getField("keyboardView");
 		keyboardView.playNote(80, 11);
 		BufferedImage image3 = new BufferedImage(keyboardView.getPreferredSize().width, height, BufferedImage.TYPE_INT_ARGB);
@@ -362,7 +362,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		obj.getMMLScore().getTimeSignatureList().add(new TimeSignature(obj.getMMLScore(), 384, 6, 8));
 		obj.getMMLScore().getTimeSignatureList().add(new TimeSignature(obj.getMMLScore(), 672, 3, 4));
 
-		// 拡大
+		// Zoom in
 		assertEquals(6.0, view.getWideScale(), 0.001);
 		Stream.of(6.0, 5.0, 4.0, 3.0, 2.0, 1.5, 1.0, 0.75, 0.5, 0.375, 0.25, 0.1) .forEach(t -> {
 			assertEquals(t.doubleValue(), view.getWideScale(), 0.001);
@@ -371,7 +371,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		assertEquals(0.1, view.getWideScale(), 0.001);
 		checkImage(view, "sample1");
 
-		// 縮小
+		// Zoom out
 		columnView.PaintOnTarget(1152);
 		columnView.mousePressed(new MouseEvent(columnView, MouseEvent.MOUSE_PRESSED, 0, 0, 3840, 10, 0, 0, 1, false, MouseEvent.BUTTON1));
 		Stream.of(0.1, 0.25, 0.375, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0) .forEach(t -> {
@@ -383,7 +383,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 編集できず REVERTする.
+	 * Can't be edited, so it is REVERTed.
 	 */
 	@Test
 	public void test_editRevert() {
@@ -396,7 +396,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 楽器の変更.
+	 * Changing the instrument.
 	 */
 	@Test
 	public void test_updateActiveTrackProgram() {
@@ -406,16 +406,16 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 任意のfuncを実行したあとのActiveTrackを検査する.
+	 * Checks the ActiveTrack after running an arbitrary func.
 	 */
 	private class TP1 {
 		private final Runnable func;
 		private final int track;
 		private final int part;
 		/**
-		 * @param func 実行する内容.
-		 * @param track funcを実行したあとに期待するTrackのIndex.
-		 * @param part funcを実行したあとに期待するPartのIndex.
+		 * @param func what to run.
+		 * @param track expected track index after running func.
+		 * @param part expected part index after running func.
 		 */
 		private TP1(Runnable func, int track, int part) {
 			this.func = func;
@@ -465,7 +465,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 				new TP1(toPrev, 2, 1),
 				new TP1(toPrev, 2, 0)).forEach(t -> t.check());
 
-		// コーラスパート有効.
+		// Chorus part enabled.
 		obj.updateActiveTrackProgram(obj.getActiveTrackIndex(), 1, 100);
 		obj.updateActivePart(true);
 		Stream.of(
@@ -474,7 +474,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 				new TP1(toNext, 2, 3),
 				new TP1(toNext, 2, 0)).forEach(t -> t.check());
 
-		// 打楽器 & コーラス
+		// Percussion & chorus
 		obj.updateActiveTrackProgram(obj.getActiveTrackIndex(), 66, 100);
 		obj.updateActivePart(true);
 		Stream.of(
@@ -487,14 +487,14 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 				new TP1(toPrev, 2, 3),
 				new TP1(toPrev, 2, 0)).forEach(t -> t.check());
 
-		// 打楽器
+		// Percussion
 		obj.updateActiveTrackProgram(obj.getActiveTrackIndex(), 66, MMLTrack.NO_CHORUS);
 		obj.updateActivePart(true);
 		Stream.of(
 				new TP1(toNext, 2, 0),
 				new TP1(toPrev, 2, 0)).forEach(t -> t.check());
 
-		// 歌
+		// Song
 		obj.updateActiveTrackProgram(obj.getActiveTrackIndex(), 120, MMLTrack.NO_CHORUS);
 		obj.updateActivePart(true);
 		Stream.of(
@@ -552,12 +552,12 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		assertEquals(false, obj.getSelectedTrack().isExcludeSongPart());
 		assertEquals("*Rank 1 ( 1200, 400, 400, 1200 )", view.getRankText());
 
-		// 歌パートを除外する
+		// Exclude the song part
 		view.getSongComboBox().setSelectedIndex(3);
 		assertEquals(true, obj.getSelectedTrack().isExcludeSongPart());
 		assertEquals("*Rank 7` ( 1200, 400, 400 )", view.getRankText());
 
-		// 歌の音源に変更する
+		// Change to a song instrument
 		view.getComboBox().setSelectedIndex(39);
 		assertEquals(InstType.VOICE, MabiDLS.getInstance().getInstByProgram(obj.getSelectedTrack().getProgram()).getType());
 		assertEquals(false, obj.getSelectedTrack().isExcludeSongPart());
@@ -604,7 +604,7 @@ public final class MMLSeqViewTest extends UseLoadingDLS {
 		assertEquals(false, obj.getSelectedTrack().isExcludeSongPart());
 		assertEquals("*Rank 1 ( 1200, 400, 400, 1200 )", view.getRankText());
 
-		// 打楽器の音源に変更する (打楽器モーション補正のためMML再生成される)
+		// Change to a percussion instrument (the MML is regenerated for percussion motion correction)
 		view.getComboBox().setSelectedIndex(27);
 		assertEquals(InstType.PERCUSSION, MabiDLS.getInstance().getInstByProgram(obj.getSelectedTrack().getProgram()).getType());
 		assertEquals("Rank 1 ( 1200, 400, 400, 1200 )", view.getRankText());

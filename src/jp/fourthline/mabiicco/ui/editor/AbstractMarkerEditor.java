@@ -78,7 +78,7 @@ public abstract class AbstractMarkerEditor<T extends MMLEvent> extends AbstractC
 	}
 
 	/**
-	 * ターゲットTickを編集対象にあわせる
+	 * Aligns the target tick to the edit target
 	 * 
 	 * @param baseTick
 	 * @return
@@ -92,7 +92,7 @@ public abstract class AbstractMarkerEditor<T extends MMLEvent> extends AbstractC
 		this.targetTick = targetTickAlign(baseTick);
 		targetEvent = getTempoEventOnTick(this.targetTick, delta);
 
-		// 指定範囲内にイベントがなければ、挿入のみを有効にします.
+		// If there is no event within the range, enable insert only.
 		boolean existTarget = (targetEvent != null);
 		insertMenu.setEnabled(!existTarget);
 		editMenu.setEnabled(existTarget);

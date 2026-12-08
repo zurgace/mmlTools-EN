@@ -10,7 +10,7 @@ import java.awt.Point;
 import jp.fourthline.mmlTools.MMLNoteEvent;
 
 /**
- * EditModeから使用するContext.
+ * Context used by EditMode.
  */
 interface IEditContext {
 	boolean hasSelectedNote();

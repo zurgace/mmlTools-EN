@@ -18,7 +18,7 @@ import jp.fourthline.mmlTools.MMLTempoEvent;
 
 
 /**
- * 時間表示
+ * Time display
  */
 public final class TimeBox extends JComboBox<StringBuffer> {
 	private static final long serialVersionUID = 6907274508888816165L;
@@ -52,7 +52,7 @@ public final class TimeBox extends JComboBox<StringBuffer> {
 	}
 
 	/**
-	 * 表示を更新する
+	 * Updates the display
 	 * @param position
 	 */
 	private void update(long position) {

@@ -44,7 +44,7 @@ public class MMLTrackTest {
 	public void testGetMMLStrings() throws MMLExceptionList, MMLVerifyException {
 		MMLTrack track = new MMLTrack().setMML("MML@aaa,bbb,ccc,ddd;");
 		String[] expect = {
-				"a8t150v0a8v8aa", // melodyパートのみテンポ指定.
+				"a8t150v0a8v8aa", // tempo only in the melody part.
 				"bbb",
 				"ccc",
 				"d8t150v0d8v8dd"
@@ -59,7 +59,7 @@ public class MMLTrackTest {
 	public void testGetMMLStringsMusicQ() throws MMLExceptionList, MMLVerifyException {
 		MMLTrack track = new MMLTrack().setMML("MML@aaa,bbb,ccc,ddd;");
 		String[] expect = {
-				"a8t150v0a8v8aa", // melodyパートのみテンポ指定.
+				"a8t150v0a8v8aa", // tempo only in the melody part.
 				"bbb",
 				"ccc",
 				"d8t150v0d8v8dd"
@@ -100,7 +100,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * テンポ変速 途中で切れるタイプ
+	 * Tempo change: the type that gets cut off partway
 	 */
 	@Test
 	public void testPlayingShort() throws Exception {
@@ -110,7 +110,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * テンポ変速　終わらないタイプ
+	 * Tempo change: the type that doesn't end
 	 */
 	@Test
 	public void testPlayingLong() throws Exception {
@@ -120,7 +120,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * テンポ変速　終わらないタイプ
+	 * Tempo change: the type that doesn't end
 	 */
 	@Test
 	public void testPlayingLong2() throws Exception {
@@ -130,9 +130,9 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * テンポ変速 途中で切れるタイプのMML補正
+	 * Tempo change: MML correction for the type that gets cut off partway
 	 */
-	@Ignore // 2017/01/07: MusicQアップデートでtailFix不要.
+	@Ignore // 2017/01/07: tailFix not needed since the MusicQ update.
 	@Test
 	public void testPlayingShortMML() throws Exception {
 		String mml       = "MML@t90cccccccccccct150cccc,eeeeeeeeeeeeeeeedddd,;";
@@ -143,9 +143,9 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * テンポ変速　終わらないタイプのMML補正
+	 * Tempo change: MML correction for the type that doesn't end
 	 */
-	@Ignore // 2017/01/07: MusicQアップデートでtailFix不要.
+	@Ignore // 2017/01/07: tailFix not needed since the MusicQ update.
 	@Test
 	public void testPlayingLongMML() throws Exception {
 		String mml =       "MML@t150cccccccccccct90cccc,eeeeeeeeeeeeeeee,;";
@@ -156,9 +156,9 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * テンポ変速　終わらないタイプのMML補正
+	 * Tempo change: MML correction for the type that doesn't end
 	 */
-	@Ignore // 2017/01/07: MusicQアップデートでtailFix不要.
+	@Ignore // 2017/01/07: tailFix not needed since the MusicQ update.
 	@Test
 	public void testPlayingLong2MML() throws Exception {
 		String mml =       "MML@t150cccccccccccct90c,eeeeeeeeeeeeeeee;";
@@ -169,11 +169,11 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * テンポを跨ぐ場合の分割Tick-Undefined（最小Tick近似） = Exception
+	 * Split tick across a tempo change is undefined (minimum-tick approximation) = Exception
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
-	@Ignore // 2017/01/07: MusicQアップデートでtailFix不要.
+	@Ignore // 2017/01/07: tailFix not needed since the MusicQ update.
 	@Test
 	public void testGeneric00() throws MMLExceptionList, MMLVerifyException {
 		String mml =       "MML@ggt150gg,rr8r16.a24aa;";
@@ -184,7 +184,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * メロディが短い場合の、後続複数のテンポ指定
+	 * Multiple following tempo commands when the melody is short
 	 */
 	@Test
 	public void testTempo_all0() throws Exception {
@@ -200,7 +200,7 @@ public class MMLTrackTest {
 
 	/**
 	 * tempo tail
-	 * v0c補正と重なっている音は鳴らない場合があります. (mabi)
+	 * Notes that overlap the v0c correction may not sound. (mabi)
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -253,7 +253,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * 不要な終端テンポ（時間計算）.
+	 * Unnecessary trailing tempo (time calculation).
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -360,7 +360,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * 和音にテンポ出力する場合に他のパートと音符が重ならないようにする
+	 * When outputting tempo to a harmony part, keep it from overlapping notes in the other parts
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException 
 	 */
@@ -385,7 +385,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * 休符内テンポ（Tick不足）, 和音へテンポ出力
+	 * Tempo within a rest (too few ticks), tempo output to the harmony
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -401,7 +401,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * 休符内テンポ（Tick不足）, 和音へテンポ出力
+	 * Tempo within a rest (too few ticks), tempo output to the harmony
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -417,7 +417,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * 休符内テンポ（Tick不足）, 和音出力不可, TickLength内テンポなし (例外を期待)
+	 * Tempo within a rest (too few ticks), harmony output not allowed, no tempo within TickLength (exception expected)
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -432,7 +432,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * 休符内テンポ（Tick不足）, 和音出力不可, TickLength内テンポなし
+	 * Tempo within a rest (too few ticks), harmony output not allowed, no tempo within TickLength
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -489,7 +489,7 @@ public class MMLTrackTest {
 		Arrays.asList(0, 1, 2, 3).forEach(t -> 
 		assertEquals(0, track.getMMLEventAtIndex(t).getMMLNoteEventList().get(0).getTickOffset()));
 
-		// スタートオフセットの設定で全体のノート移動をチェックする
+		// Check that setting the start offset moves all the notes
 		track.setStartOffset(96, null);
 		Arrays.asList(0, 1, 2, 3).forEach(t -> 
 		assertEquals(96, track.getMMLEventAtIndex(t).getMMLNoteEventList().get(0).getTickOffset()));
@@ -499,11 +499,11 @@ public class MMLTrackTest {
 	public void test_startOffset_02() {
 		var track = new MMLTrack(96, 0, 0).setMML("MML@a,b,c,d;");
 
-		// 最初からスタートオフセットを設定している場合のチェック
+		// Check when the start offset is set from the beginning
 		Arrays.asList(0, 1, 2, 3).forEach(t -> 
 		assertEquals(96, track.getMMLEventAtIndex(t).getMMLNoteEventList().get(0).getTickOffset()));
 
-		// 個別スタート位置の場合はノート移動しない
+		// Notes don't move for an individual start position
 		track.setStartDelta(-48);
 		track.setStartSongDelta(-48);
 		Arrays.asList(0, 1, 2).forEach(t -> 
@@ -511,7 +511,7 @@ public class MMLTrackTest {
 		Arrays.asList(3).forEach(t -> 
 		assertEquals(96, track.getMMLEventAtIndex(t).getMMLNoteEventList().get(0).getTickOffset()));
 
-		// 再設定
+		// Set again
 		track.setStartDelta(-96);
 		track.setStartSongDelta(-96);
 		Arrays.asList(0, 1, 2).forEach(t -> 
@@ -524,11 +524,11 @@ public class MMLTrackTest {
 	public void test_startOffset_04() {
 		var track = new MMLTrack(96, 0, 0).setMML("MML@ra,rb,rc,rd;");
 
-		// 最初からスタートオフセットを設定している場合のチェック
+		// Check when the start offset is set from the beginning
 		Arrays.asList(0, 1, 2, 3).forEach(t -> 
 		assertEquals(192, track.getMMLEventAtIndex(t).getMMLNoteEventList().get(0).getTickOffset()));
 
-		// 個別スタート位置の場合はノート移動しない
+		// Notes don't move for an individual start position
 		track.setStartDelta(48);
 		track.setStartSongDelta(48);
 		Arrays.asList(0, 1, 2).forEach(t -> 
@@ -536,7 +536,7 @@ public class MMLTrackTest {
 		Arrays.asList(3).forEach(t -> 
 		assertEquals(192, track.getMMLEventAtIndex(t).getMMLNoteEventList().get(0).getTickOffset()));
 
-		// 再設定
+		// Set again
 		track.setStartDelta(96);
 		track.setStartSongDelta(96);
 		Arrays.asList(0, 1, 2).forEach(t -> 
@@ -549,7 +549,7 @@ public class MMLTrackTest {
 	public void test_startOffset_03() {
 		var track = new MMLTrack(96, 0, 0).setMML("MML@a,b,c,d;");
 
-		// マイナスオフセットは反映しない.
+		// A negative offset is not applied.
 		track.setStartDelta(-97);
 	}
 
@@ -578,7 +578,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * アタック遅延補正のテスト
+	 * Attack delay correction test
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -598,7 +598,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * アタック遅延補正のテスト
+	 * Attack delay correction test
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -630,7 +630,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * 64bit-mabi 合奏ズレ補正
+	 * 64-bit mabi ensemble gap correction
 	 * @throws MMLExceptionList
 	 * @throws MMLVerifyException
 	 */
@@ -651,19 +651,19 @@ public class MMLTrackTest {
 		track.getGlobalTempoList().remove(0);
 		assertEquals("MML@l1at60aat120,,;", track.generate().getMabiMML());
 
-		// 初期テンポと終了位置が同じ
+		// The tempo at the start and at the end is the same
 		track.setMML("MML@a1");
 		assertEquals("MML@a1,,;", track.generate().getMabiMML());
 
-		// 歌パート
+		// Song part
 		track.setMML("MML@,,,a1");
 		assertEquals("MML@,,,a1;", track.generate().getMabiMML());
 
-		// 和音パートへの出力
+		// Output to the harmony parts
 		track.setMML("MML@a1a1a1,,r1r1r1r1c1,a1a1a1a1;");
 		assertEquals("MML@l1at60aa,,l1r.r.rct120,l1at60aaat120;", track.generate().getMabiMML());
 
-		// 歌パート
+		// Song part
 		track.setMML("MML@,,,a1");
 		assertEquals("MML@,,,a1;", track.generate().getMabiMML());
 	}
@@ -678,13 +678,13 @@ public class MMLTrackTest {
 		track.getGlobalTempoList().add(new MMLTempoEvent(60, 384));
 		track.getGlobalTempoList().add(new MMLTempoEvent(240, 3840));
 
-		// 和音へのテンポ出力有効のパターン
+		// Pattern with tempo output to the harmonies enabled
 		track.setMML("MML@,c2,,a1");
 		assertEquals("MML@,t130c2,,t130a1;", track.generate().getMabiMML());
 		track.setMML("MML@,c1c1,,a1a1");
 		assertEquals("MML@,t130l1ct60ct130,,t130l1at60at130;", track.generate().getMabiMML());
 
-		// 和音へのテンポ出力無効のパターン (ズレ補正用のテンポは和音パートへの許可する)
+		// Pattern with tempo output to the harmonies disabled (the tempo for gap correction is still allowed in the harmony parts)
 		track.setOptTempoOnlyMelody(true);
 		assertEquals("MML@t130r1t60,l1cct130,,t130l1at60at130;", track.generate().getMabiMML());
 		track.setMML("MML@,c2,b2.,a1");
@@ -697,13 +697,13 @@ public class MMLTrackTest {
 		String mml2 = "MML@o7cccn3cccc,,;";
 		var track = new MMLTrack().setMML("MML@o7ccco0d+o7cccc");
 
-		// 旧Algo, N有効
+		// Old algorithm, N enabled
 		MMLStringOptimizer.setOptimizeLevel(MMLStringOptimizer.GEN1);
 		track.setDisableNopt(false);
 		track.generate();
 		assertEquals(mml2, track.getMabiMML());
 
-		// 旧Algo, N無効
+		// Old algorithm, N disabled
 		track.setDisableNopt(true);
 		track.generate();
 		assertEquals(mml1, track.getMabiMML());
@@ -712,15 +712,15 @@ public class MMLTrackTest {
 		track.generate();
 		assertEquals(mml1, track.getMabiMML());
 
-		// 新Algo, N無効
+		// New algorithm, N disabled
 		MMLStringOptimizer.setOptimizeLevel(MMLStringOptimizer.GEN2);
 		track.generate();
 		assertEquals(mml1, track.getMabiMML());
 
-		// 内部データ向けはNコマンド有効
+		// The N command is enabled for internal data
 		assertEquals(mml2, track.getOriginalMML());
 
-		// 新Algo, N有効
+		// New algorithm, N enabled
 		track.setDisableNopt(false);
 		track.generate();
 		assertEquals(mml2, track.getMabiMML());
@@ -801,7 +801,7 @@ public class MMLTrackTest {
 	}
 
 	/**
-	 * 時間によって置換済の場合, テンポ前の置換は不要.
+	 * If already replaced because of the length, no replacement is needed before the tempo.
 	 */
 	@Test
 	public void testPercussionMotionFix_8t2() throws MMLExceptionList, MMLVerifyException {
@@ -813,7 +813,7 @@ public class MMLTrackTest {
 
 	@Test
 	public void testPercussionMotionFix_parts() throws MMLExceptionList, MMLVerifyException {
-		// メロディパートにのみ適用
+		// Applies to the melody part only
 		MMLBuilder.setMMLVZeroTempo(false);
 		String input  = "MML@r1r1t55r1r1g8g8g8g8l1.rrrrrrrrl8dddd,r1r1t55r1r1g8g8g8g8l1.rrrrrrrrl8dddd,r1r1t55r1r1g8g8g8g8l1.rrrrrrrrl8dddd,r1r1t55r1r1g8g8g8g8l1.rrrrrrrrl8dddd;";
 		String expect = "MML@l1rv0ct55rrv8l8ggggl1.rrrrrrv0crv8l8dddd,l1.rrr1g8g8g8g8rrrrrrrrl8dddd,l1.rrr1g8g8g8g8rrrrrrrrl8dddd,l1rrt55rrl8ggggl1.rrrrrrrrl8dddd;";

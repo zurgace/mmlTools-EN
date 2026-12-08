@@ -45,7 +45,7 @@ public final class MMLTempoEditorTest extends UseLoadingDLS {
 
 	@Test
 	public void test_tempoConvert_03() {
-		// 連続する同じテンポを変換ありで削除する
+		// Delete consecutive identical tempos, with conversion
 		MMLTrack track1 = new MMLTrack().setMML("MML@r7r16l64cv0c16.t85rv8cr4r9cr9cr4r16c+r4v0c8.t85r16v8<g+r4r16g+r16g+r4r16.ar19.ar8v0c16.t85r8r9v8a,,;");
 		mmlManager.addMMLTrack(track1);
 		List<MMLTempoEvent> list = new ArrayList<>(mmlManager.getMMLScore().getTempoEventList());

@@ -14,7 +14,7 @@ import jp.fourthline.UseLoadingDLS;
 import jp.fourthline.mmlTools.MMLTrack;
 
 public class MMLOutputPanelTest extends UseLoadingDLS {
-	/** Rank表示のテスト */
+	/** Test of the rank display */
 	@Test
 	public void testMMLOutputPanelFrameListOfMMLTrack() {
 		ArrayList<MMLTrack> list = new ArrayList<>();
@@ -34,7 +34,7 @@ public class MMLOutputPanelTest extends UseLoadingDLS {
 		assertEquals("9", panel.table.getRank(5).getRank());
 	}
 
-	/** 楽譜集分割のテスト */
+	/** Test of splitting into an MML collection */
 	@Test
 	public void testMMLOutputPanelSplit_01() {
 		ArrayList<MMLTrack> list = new ArrayList<>();
@@ -51,7 +51,7 @@ public class MMLOutputPanelTest extends UseLoadingDLS {
 		assertEquals(e3.getMabiMML(), panel2.outputTextList.get(2));
 	}
 
-	/** 楽譜集分割のテスト, 歌パート除外オプション */
+	/** Test of splitting into an MML collection, with the exclude-song-part option */
 	@Test
 	public void testMMLOutputPanelSplit_02() {
 		ArrayList<MMLTrack> list = new ArrayList<>();

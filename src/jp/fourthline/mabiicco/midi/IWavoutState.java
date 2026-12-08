@@ -1,6 +1,6 @@
 /*
-　* Copyright (C) 2017-2025 たんらる
-　*/
+ * Copyright (C) 2017-2025 たんらる
+ */
 
 package jp.fourthline.mabiicco.midi;
 

@@ -14,10 +14,10 @@ import jp.fourthline.mmlTools.core.MMLException;
 public final class TimeSignature extends MMLEvent {
 	private static final long serialVersionUID = 8326662121191415432L;
 
-	/** 拍子の分子 */
+	/** Time signature numerators */
 	public static final String[] TIME_COUNT_LIST;
 
-	/** 拍子の分母 */
+	/** Time signature denominators */
 	public static final String[] TIME_BASE_LIST = { "1", "2", "4", "8", "16", "32", "64" };
 
 	static {
@@ -31,7 +31,7 @@ public final class TimeSignature extends MMLEvent {
 
 	private int numTime;
 	private int baseTick;
-	private int measureOffset;      // 小節で設定する
+	private int measureOffset;      // set in measures
 
 	public TimeSignature(MMLScore score, int tickOffset, int numTime, int baseTime) throws MMLException {
 		super(tickOffset);
@@ -46,11 +46,11 @@ public final class TimeSignature extends MMLEvent {
 
 	@Override
 	public void setTickOffset(int tickOffset) {
-		// 小節単位に固定するため、個別の設定は不可
+		// Fixed to measure units, so it can't be set individually
 	}
 
 	/**
-	 * 表示用TickOffsetの設定（内部用）
+	 * Sets the TickOffset used for display (internal use)
 	 * @param tickOffset
 	 */
 	private void setViewTickOffset(int tickOffset) {
@@ -58,7 +58,7 @@ public final class TimeSignature extends MMLEvent {
 	}
 
 	/**
-	 * TimeSignatureリストのOffset情報を再計算する
+	 * Recalculates the offset info of the TimeSignature list
 	 * @param score
 	 */
 	static void recalcTimeSignatureList(MMLScore score) {
@@ -71,7 +71,7 @@ public final class TimeSignature extends MMLEvent {
 	}
 
 	/**
-	 * tickを小節番号へ変換する
+	 * Converts a tick to a measure number
 	 * @param score
 	 * @param tick
 	 * @return
@@ -140,7 +140,7 @@ public final class TimeSignature extends MMLEvent {
 	}
 
 	/**
-	 * 1小節追加における拍子記号処理
+	 * Time signature handling when a measure is added
 	 * @param score
 	 * @param measurePosition
 	 */
@@ -157,7 +157,7 @@ public final class TimeSignature extends MMLEvent {
 	}
 
 	/**
-	 * 1小節削除における拍子記号処理
+	 * Time signature handling when a measure is removed
 	 * @param score
 	 * @param measurePosition
 	 */

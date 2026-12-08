@@ -90,7 +90,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 		markerEditor.add( new BarLineEditor(parentFrame, mmlManager, this) );
 		markerEditor.add( new StartOffsetEditor(parentFrame, mmlManager, editAlign, this) );
 
-		// popupMenu に各MenuItemを登録する.
+		// Register each MenuItem with popupMenu.
 		markerEditor.forEach(t -> t.getMenuItems().forEach(popupMenu::add));
 
 		popupMenu.addPopupMenuListener(new PopupMenuListener() {
@@ -107,7 +107,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 			public void popupMenuCanceled(PopupMenuEvent e) {}
 		});
 
-		// laf変更反映対応
+		// Reflect LAF changes
 		ActionDispatcher.getInstance().addUpdateUIComponent(popupMenu);
 	}
 
@@ -153,7 +153,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 			dash, 
 			0.0f);
 	/**
-	 * スタート位置未満の背景
+	 * Background before the start position
 	 */
 	private void paintStartOffset(Graphics2D g) {
 		int width = getWidth();
@@ -174,7 +174,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 	}
 
 	/**
-	 * エラー箇所の表示
+	 * Shows error locations
 	 */
 	private void paintErr(Graphics2D g) {
 		var errList = mmlManager.getMMLScore().getMMLErr();
@@ -187,7 +187,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 	}
 
 	/**
-	 * 警告の表示
+	 * Shows warnings
 	 */
 	private void paintWarn(Graphics2D g) {
 		g.setColor(WARN_COLOR.get());
@@ -200,7 +200,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 	}
 
 	/**
-	 * ルーラを表示します。
+	 * Draws the ruler.
 	 */
 	private void paintRuler(Graphics2D g) {
 		MMLScore score = mmlManager.getMMLScore();
@@ -238,7 +238,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 	}
 
 	/**
-	 * テンポを表示します.
+	 * Draws the tempos.
 	 */
 	private void paintTempoEvents(Graphics2D g) {
 		if (appProperties.enableViewTempo.get()) {
@@ -333,7 +333,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 			pianoRollView.repaint();
 		} else {
 			long tick = pianoRollView.convertXtoTick(x);
-			// 移動先のテンポに設定する.
+			// Set to the tempo at the destination.
 			int tempo = mmlManager.getMMLScore().getTempoOnTick(tick);
 			sequencer.setTickPosition(tick);
 			sequencer.setTempoInBPM(tempo);
@@ -370,7 +370,7 @@ public final class ColumnPanel extends JPanel implements MouseListener, MouseMot
 		int targetTick = (int)pianoRollView.convertXtoTick(x);
 		int delta = (int)pianoRollView.convertXtoTick(6);
 
-		// クリックした位置に、テンポ/マーカー イベントがあれば削除モードになります.
+		// If there is a tempo/marker event at the clicked position, switch to delete mode.
 		markerEditor.forEach(t -> t.activateEditMenuItem(targetTick, delta));
 
 		popupMenu.show(component, x, y);

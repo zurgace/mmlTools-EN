@@ -166,7 +166,7 @@ public class MabiDLSTest extends UseLoadingDLS {
 			score.getTrack(0).setAttackDelayCorrect(0);
 			score.getTrack(0).setAttackSongDelayCorrect(0);
 			Sequence seq = func.get();
-			// 遅延補正なし
+			// No delay correction
 			assertEquals(3, seq.getTracks().length);
 			assertEquals(192, seq.getTracks()[1].ticks());
 			assertEquals(1, seq.getTracks()[1].get(1).getTick());
@@ -179,7 +179,7 @@ public class MabiDLSTest extends UseLoadingDLS {
 			assertEquals(97, seq.getTracks()[2].get(3).getTick());
 			assertEquals(192, seq.getTracks()[2].get(4).getTick());
 
-			// 遅延補正あり
+			// With delay correction
 			score.getTrack(0).setAttackDelayCorrect(-6);
 			score.getTrack(0).setAttackSongDelayCorrect(-12);
 			seq = func.get();
@@ -266,7 +266,7 @@ public class MabiDLSTest extends UseLoadingDLS {
 		assertEquals(insts1.get(1), dls.getInstByProgram(1));
 		assertEquals(insts1.get(2), dls.getInstByProgram(2));
 		assertEquals(insts2.get(0), dls.getInstByProgram(0x20_0000));
-		assertEquals(insts1.get(1), dls.getInstByProgram(0x20_0001)); // bank2の楽器指定だが、代替でbank0のInstClassが取得できる
+		assertEquals(insts1.get(1), dls.getInstByProgram(0x20_0001)); // a bank2 instrument is requested, but the bank0 InstClass is returned as a fallback
 		assertEquals(insts2.get(1), dls.getInstByProgram(0x20_0002));
 		dls.getAllInst().clear();
 
@@ -275,16 +275,16 @@ public class MabiDLSTest extends UseLoadingDLS {
 		assertEquals(insts1.get(0), dls.getInstByProgram(0));
 		assertEquals(insts1.get(1), dls.getInstByProgram(1));
 		assertEquals(insts1.get(2), dls.getInstByProgram(2));
-		assertEquals(insts1.get(0), dls.getInstByProgram(0x20_0000)); // bank2の楽器指定だが、代替でbank0のInstClassが取得できる
-		assertEquals(insts1.get(1), dls.getInstByProgram(0x20_0001)); // bank2の楽器指定だが、代替でbank0のInstClassが取得できる
-		assertEquals(insts1.get(2), dls.getInstByProgram(0x20_0002)); // bank2の楽器指定だが、代替でbank0のInstClassが取得できる
+		assertEquals(insts1.get(0), dls.getInstByProgram(0x20_0000)); // a bank2 instrument is requested, but the bank0 InstClass is returned as a fallback
+		assertEquals(insts1.get(1), dls.getInstByProgram(0x20_0001)); // a bank2 instrument is requested, but the bank0 InstClass is returned as a fallback
+		assertEquals(insts1.get(2), dls.getInstByProgram(0x20_0002)); // a bank2 instrument is requested, but the bank0 InstClass is returned as a fallback
 		dls.getAllInst().clear();
 
 		// only bank:2
 		dls.getAllInst().addAll(insts2);
-		assertEquals(insts2.get(0), dls.getInstByProgram(0));         // bank0の楽器指定だが、代替でbank2のInstClassが取得できる
+		assertEquals(insts2.get(0), dls.getInstByProgram(0));         // a bank0 instrument is requested, but the bank2 InstClass is returned as a fallback
 		assertEquals(null, dls.getInstByProgram(1));
-		assertEquals(insts2.get(1), dls.getInstByProgram(2));         // bank0の楽器指定だが、代替でbank2のInstClassが取得できる
+		assertEquals(insts2.get(1), dls.getInstByProgram(2));         // a bank0 instrument is requested, but the bank2 InstClass is returned as a fallback
 		assertEquals(insts2.get(0), dls.getInstByProgram(0x20_0000));
 		assertEquals(null, dls.getInstByProgram(0x20_0001));
 		assertEquals(insts2.get(1), dls.getInstByProgram(0x20_0002));

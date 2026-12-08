@@ -75,7 +75,7 @@ public final class StartOffsetEditor extends AbstractColumnEditor {
 				return;
 			}
 		} catch (IllegalArgumentException e) {
-			// エラーメッセージの表示.
+			// Show the error message.
 			JOptionPane.showMessageDialog(parentFrame, AppResource.appText("error.startOffset"), AppResource.getAppTitle(), JOptionPane.WARNING_MESSAGE);
 		}
 

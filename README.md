@@ -1,30 +1,30 @@
 mmlTools
 =======
 
-### 最新版のダウンロード
+### Download the latest version
 
 * https://fourthline.jp/mabiicco/
-* Windowsのみです.
+* Windows only.
 
 
-### なにをしたいの？
+### What is it for?
 
-* マビノギ内で演奏してもズレないMMLを作りたい。
+* To make MML that stays in sync when it is played in Mabinogi.
 
 
-### このプログラムは？
+### What is this program?
 
-* mmlToolsは、マビノギMMLを扱うためのツール群です。
-* MabiIccoは、mmlToolsを使用したマビノギMMLのエディタです。
-* Java 17が必要です。
-* Javaなので、JREとDLSファイルがあればWinさん以外でも起動はします。
+* mmlTools is a set of tools for working with Mabinogi MML.
+* MabiIcco is a Mabinogi MML editor built on mmlTools.
+* Requires Java 17.
+* Because it is Java, it also starts on systems other than Windows, as long as you have a JRE and the DLS files.
 
 
 ### MabiIcco
 
-* ピアノ世代対応。（オクターブ０も）
-* 歌パート対応。
-* テンポ指定がスコア単位なので、各パートにそれぞれテンポ指定は不要です。
-* MMLの調整を行う機能をもっています。（演奏時間補正など）
-* 作成した楽譜（MML文字列ではなく）をマビノギ演奏に最も近づける！（マビノギにもっていってはじめておかしい！と気づくようなことをなくしたい）
-* 24トラック対応
+* Supports the piano update. (including octave 0)
+* Supports the song part.
+* Tempo is set per score, so you don't need to set a tempo in each part.
+* Has functions for adjusting the MML. (playing time correction, etc.)
+* Makes the score you write (not the MML string) play as close as possible to how Mabinogi plays it! (The goal: never finding out something is wrong only after taking it into Mabinogi.)
+* Supports 24 tracks

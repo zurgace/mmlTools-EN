@@ -59,7 +59,7 @@ public final class EditorAction {
 	}
 
 	public void splitAction(Point p) {
-		// 中間位置でとる
+		// Take the midpoint
 		p.x += pianoRollView.convertTicktoX(mmlEditor.getEditAlign()) >> 1;
 		if (prepare(p)) {
 			MMLNoteEvent prevNote = editEventList.searchOnTickOffset(tickOffset);
@@ -88,7 +88,7 @@ public final class EditorAction {
 	}
 
 	/**
-	 * 複数ノートの長さ編集
+	 * Edits the length of multiple notes
 	 * @param start
 	 * @param p
 	 * @param alignment
@@ -109,16 +109,16 @@ public final class EditorAction {
 					newTickOffset = tickAlignFunc.apply(newTickOffset);
 				}
 				int newTick = (int)newTickOffset - note1.getTickOffset();
-				// 最小Tick
+				// Minimum tick
 				newTick = Math.max(newTick, MMLTicks.minimumTick());
-				// 後続のTickOffsetを超えない
+				// Don't go past the following TickOffset
 				var nextNote = editEventList.searchOnTickOffsetNextNote(note1.getTickOffset());
 				if (nextNote != null) {
 					newTick = Math.min(newTick, nextNote.getTickOffset() - note1.getTickOffset());
 				}
 				note2.setTick(newTick);
 				if ( (note1.getTickOffset() <= startTick) && (note1.getEndTick() > startTick) ) {
-					// ノート情報表示
+					// Show the note info
 					pianoRollView.setPaintNoteInfo(!alignment ? note2 : null);
 					notePlayer.playNote(note1.getNote(), note1.getVelocity());
 				}

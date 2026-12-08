@@ -16,7 +16,7 @@ import jp.fourthline.mmlTools.core.MMLRestTicks;
 public final class MMLBuilder {
 	private static final int STRING_BUILDER_SIZE = 2048;
 
-	/** VZero Tempo: "休符+テンポ" -> "V0音符+テンポ" に変換する. 64bit化Mabi以前向けの補正機能. */
+	/** VZero Tempo: converts "rest + tempo" -> "V0 note + tempo". A correction for Mabinogi before the 64-bit client. */
 	private static boolean globalVZeroTempo = true;
 	public static void setMMLVZeroTempo(boolean b) {
 		globalVZeroTempo = b;
@@ -69,16 +69,16 @@ public final class MMLBuilder {
 	}
 
 	/**
-	 * テンポ補正に使う文字を決定する.
-	 * @param relationPart     関連するパートの情報
-	 * @param noteEvent        判定するtickのノートイベント
-	 * @param currentOctave    現在のオクターブ
-	 * @return                 テンポ補正に使う文字
+	 * Determines the character to use for tempo correction.
+	 * @param relationPart     information on the related parts
+	 * @param noteEvent        note event at the tick being checked
+	 * @param currentOctave    current octave
+	 * @return                 character to use for tempo correction
 	 * @throws MMLException
 	 */
 	private char makeTempoChar(List<MMLEventList> relationPart, MMLNoteEvent noteEvent, int currentOctave) throws MMLException {
 		boolean[] f = { true, true, true, true, true, true, true };
-		// relationのパートのオフセット位置の情報をつかって、使用するabcdefg のどれを使うかを決める。
+		// Use the offset positions of the related parts to decide which of abcdefg to use.
 		if (relationPart != null) {
 			for (var offset : List.of(noteEvent.getTickOffset(), noteEvent.getEndTick())) {
 				for (MMLEventList t : relationPart) {
@@ -105,7 +105,7 @@ public final class MMLBuilder {
 	}
 
 	/**
-	 * 前のノートからの休符MMLを作成する
+	 * Creates the rest MML from the previous note
 	 * @param sb
 	 * @param prevNoteEvent
 	 * @param currentTempo
@@ -141,8 +141,8 @@ public final class MMLBuilder {
 				errList.add(new MMLExceptionList.Entry(eventList, prevNoteEvent, e));
 			}
 			if (mabiTempo && (globalVZeroTempo || percussionMotionFix)) {
-				// 最後の1つのrだけを補正文字に置換する.
-				// 休符時間によって直前に休符挿入されていた場合は置換する必要なし.
+				// Replace only the last 'r' with the correction character.
+				// No replacement needed if a rest was already inserted just before because of the rest length.
 				if ( (rest != null) && (!rest.isLastReplaced()) ) {
 					int lastIndex = sb.lastIndexOf("r");
 					sb.replace(lastIndex, lastIndex+1, "c");
@@ -167,7 +167,7 @@ public final class MMLBuilder {
 			boolean withTempo, boolean mabiTempo) throws MMLExceptionList {
 		MMLNoteEvent divNoteEvent = noteEvent.clone();
 
-		// endTickOffsetがTempoを跨いでいたら、'&'でつなげる. (withTempoのみ)
+		// If endTickOffset crosses a tempo change, join with '&'. (withTempo only)
 		while ( withTempo && (!localTempoList.isEmpty()) &&
 				(divNoteEvent.getTickOffset() < localTempoList.getFirst().getTickOffset()) &&
 				(localTempoList.getFirst().getTickOffset() < divNoteEvent.getEndTick()) ) {
@@ -221,7 +221,7 @@ public final class MMLBuilder {
 	}
 
 	private LinkedList<MMLTempoEvent> makeLocalTempoList(long totalTick) {
-		//　テンポ, startOffset に伴って 使う先頭のあたまがかわる
+		// The starting point used changes with the tempo and startOffset
 		LinkedList<MMLTempoEvent> localTempoList = new LinkedList<>(eventList.getGlobalTempoList());
 		while (localTempoList.size() > 1) {
 			if (localTempoList.get(1).getTickOffset() <= startOffset) {
@@ -236,11 +236,11 @@ public final class MMLBuilder {
 	}
 
 	/**
-	 * テンポ出力を行うかどうかを指定してMML文字列を作成する.
-	 * TODO: 長いなぁ。
-	 * @param withTempo    trueを指定すると、tempo指定を含むMMLを返します.
+	 * Creates the MML string, specifying whether to output tempo.
+	 * TODO: this is long...
+	 * @param withTempo    if true, returns MML that includes tempo commands.
 	 * @param mabiTempo    MML for mabi
-	 * @param relationPart テンポ補正時に参照する関連するパートの情報
+	 * @param relationPart information on the related parts referenced during tempo correction
 	 * @return
 	 * @throws MMLExceptionList
 	 */
@@ -252,10 +252,10 @@ public final class MMLBuilder {
 		// initial note: octave 4, tick 0, offset 0, velocity 8
 		MMLNoteEvent prevNoteEvent = new MMLNoteEvent(12*initOct, 0, startOffset, MMLNoteEvent.INIT_VOL);
 		for (MMLNoteEvent noteEvent : eventList.getMMLNoteEventList()) {
-			// テンポのMML挿入判定
+			// Decide whether to insert tempo MML
 			while ( (!localTempoList.isEmpty()) && (localTempoList.getFirst().getTickOffset() <= noteEvent.getTickOffset()) ) {
 				if (withTempo) {
-					// tempo挿入 (rrrT***N の処理)
+					// Insert tempo (handles rrrT***N)
 					prevNoteEvent = insertTempoMML(sb, prevNoteEvent, localTempoList.getFirst(), mabiTempo, relationPart);
 				}
 				currentTempo = localTempoList.getFirst().getTempo();
@@ -266,15 +266,15 @@ public final class MMLBuilder {
 			prevNoteEvent = noteEvent;
 		}
 
-		// テンポがまだ残っていれば、その分をつなげる.
+		// If tempos remain, append them.
 		while (!localTempoList.isEmpty()) {
 			MMLTempoEvent tempo = localTempoList.getFirst();
 			if (mabiTempo && (tempo.getTickOffset() >= totalTick)) {
-				// mabi-MMLであれば, 不要な終端テンポは付けない.
+				// For mabi-MML, don't add an unnecessary trailing tempo.
 				break;
 			}
 			if (withTempo) {
-				// tempo挿入 (rrrT***N の処理)
+				// Insert tempo (handles rrrT***N)
 				prevNoteEvent = insertTempoMML(sb, prevNoteEvent, tempo, mabiTempo, relationPart);
 			}
 			currentTempo = localTempoList.getFirst().getTempo();
@@ -292,16 +292,16 @@ public final class MMLBuilder {
 		MMLNoteEvent divNoteEvent = noteEvent.clone();
 		int index = tempoIndex;
 
-		// endTickOffsetがTempoを跨いでいたら、他のパートで挿入できるか判定する
+		// If endTickOffset crosses a tempo change, check whether it can be inserted in another part
 		while ( (localTempoList.size() > index) ) {
 			MMLTempoEvent tempoEvent = localTempoList.get(index);
 			long tickOffset = tempoEvent.getTickOffset();
 			if ( (divNoteEvent.getTickOffset() >= tickOffset) || 
 					(tickOffset >= divNoteEvent.getEndTick()) ) {
-				// テンポを跨がないので分割しない
+				// Doesn't cross a tempo change, so don't split
 				break;
 			}
-			// 他の関連パート中に適切な挿入位置があるかどうかを探す.
+			// Search the other related parts for a suitable insertion point.
 			if (searchRelationPartCanInsertTempo(relationPart, tickOffset)) {
 				index++;
 				continue;
@@ -345,7 +345,7 @@ public final class MMLBuilder {
 	}
 
 	/**
-	 * 関連パートにテンポ挿入できる箇所があるかどうかを判定する
+	 * Checks whether a related part has a spot where the tempo can be inserted
 	 * @param relationPart
 	 * @param tickOffset
 	 * @return
@@ -363,7 +363,7 @@ public final class MMLBuilder {
 		return false;
 	}
 	/**
-	 * 関連パートに接触ノートがあるかどうかを判定する
+	 * Checks whether a related part has a note touching this tick
 	 * @param relationPart
 	 * @param tickOffset
 	 * @return
@@ -384,7 +384,7 @@ public final class MMLBuilder {
 	}
 
 	/**
-	 * 関連するパートと合わせたTick長を算出する
+	 * Calculates the tick length combined with the related parts
 	 * @param relationPart
 	 * @return
 	 */
@@ -415,9 +415,9 @@ public final class MMLBuilder {
 	}
 
 	/**
-	 * テンポ出力を行うかどうかを指定してMML文字列を作成する. MusicQ以降用. 関連パートにテンポを入れられる場合はいれない.
-	 * @param localTempoList テンポリスト
-	 * @param relationPart   テンポ補正時に参照する関連するパートの情報
+	 * Creates the MML string, specifying whether to output tempo. For MusicQ and later. Doesn't insert the tempo if it can go in a related part.
+	 * @param localTempoList tempo list
+	 * @param relationPart   information on the related parts referenced during tempo correction
 	 * @return
 	 * @throws MMLExceptionList 
 	 */
@@ -440,13 +440,13 @@ public final class MMLBuilder {
 		// initial note: octave 4, tick 0, offset 0, velocity 8
 		MMLNoteEvent prevNoteEvent = new MMLNoteEvent(12*initOct, 0, startOffset, MMLNoteEvent.INIT_VOL);
 		for (MMLNoteEvent noteEvent : eventList.getMMLNoteEventList()) {
-			// テンポのMML挿入判定
+			// Decide whether to insert tempo MML
 			while ( (localTempoList.size() > tempoIndex) ) {
 				var tempoEvent = localTempoList.get(tempoIndex);
 				int delta = noteEvent.getTickOffset() - tempoEvent.getTickOffset();
 				int prevDelta = tempoEvent.getTickOffset() - prevNoteEvent.getEndTick();
 				if ( (delta >= 0) ) {
-					// 休符中のテンポとの距離を判定
+					// Check the distance to the tempo within the rest
 					if (!checkDelta || (tickDeltaCheck(delta) && tickDeltaCheck(prevDelta))) {
 						prevNoteEvent = insertTempoMML(sb, prevNoteEvent, tempoEvent, true, relationPart);
 						currentTempo = localTempoList.get(tempoIndex).getTempo();
@@ -463,14 +463,14 @@ public final class MMLBuilder {
 			prevNoteEvent = noteEvent;
 		}
 
-		// テンポがまだ残っていれば、その分をつなげる.
+		// If tempos remain, append them.
 		while (localTempoList.size() > tempoIndex) {
 			long tempoTick = localTempoList.get(tempoIndex).getTickOffset();
 			if (tempoTick >= totalTick) {
-				// 不要な終端テンポは付けない.
+				// Don't add an unnecessary trailing tempo.
 				break;
 			}
-			// 関連パートに接触ノートがある場合は自パートにテンポ挿入しない
+			// If a related part has a note touching this tick, don't insert the tempo into this part
 			if (!searchRelationPartOnTick(relationPart, tempoTick)) {
 				prevNoteEvent = insertTempoMML(sb, prevNoteEvent, localTempoList.get(tempoIndex), true, relationPart);
 				currentTempo = localTempoList.get(tempoIndex).getTempo();
@@ -487,7 +487,7 @@ public final class MMLBuilder {
 	}
 
 	/**
-	 * テンポをまたぐノートの連結にV0連結しなくする。単純にタイ連結となる。
+	 * Don't use V0 joining for notes that span a tempo change; they are simply tied.
 	 */
 	public MMLBuilder setNoTempoVZeroCombine() {
 		this.tempoVZeroCombine = false;

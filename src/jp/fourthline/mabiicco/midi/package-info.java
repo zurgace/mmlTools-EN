@@ -1,4 +1,4 @@
 /**
- * MIDI系を扱います.
+ * Handles MIDI.
  */
 package jp.fourthline.mabiicco.midi;

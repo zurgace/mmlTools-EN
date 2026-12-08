@@ -10,7 +10,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 /**
- * MabiIccoのExecutorを管理する.
+ * Manages MabiIcco's Executor.
  */
 public final class MabiIccoExecutor {
 	private static final MabiIccoExecutor instance = new MabiIccoExecutor();

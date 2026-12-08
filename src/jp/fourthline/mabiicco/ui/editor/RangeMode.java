@@ -45,7 +45,7 @@ public enum RangeMode implements SettingButtonGroupItem {
 			}
 		}
 
-		// Active Track & Active Part以外
+		// Other than the active track & active part
 		if (curTrack) {
 			if (mmlManager.getMMLScore().getTrack(trackIndex).isVisible()) {
 				for (int i = 0; i < partCount; i++) {

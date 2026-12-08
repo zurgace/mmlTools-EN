@@ -13,7 +13,7 @@ import jp.fourthline.mmlTools.MMLScore;
 import jp.fourthline.mmlTools.MMLScoreSerializer;
 
 /**
- * MMLファイルのparser
+ * Parser for MML files
  */
 public interface IMMLFileParser {
 	MMLScore parse(InputStream istream) throws MMLParseException;

@@ -36,7 +36,7 @@ import jp.fourthline.mmlTools.core.MMLException;
 
 
 /**
- * ピアノロール表示を行うためのビューです.
+ * View that displays the piano roll.
  */
 public final class PianoRollView extends JPanel {
 	private static final long serialVersionUID = -7229093886476553295L;
@@ -44,7 +44,7 @@ public final class PianoRollView extends JPanel {
 	public static final int OCTNUM = 9;
 
 	/**
-	 * ノートの表示高さ
+	 * Note display height
 	 */
 	public enum NoteHeight implements SettingButtonGroupItem {
 		H6(6), H8(8), H10(10), H12(12), H14(14);
@@ -71,7 +71,7 @@ public final class PianoRollView extends JPanel {
 		return (12*OCTNUM*noteHeight.h)+noteHeight.h;
 	}
 
-	private double wideScale = 6; // ピアノロールの拡大/縮小率 (1~6)
+	private double wideScale = 6; // piano roll zoom ratio (1-6)
 
 	private JViewport viewport;
 	private IMMLManager mmlManager;
@@ -79,23 +79,23 @@ public final class PianoRollView extends JPanel {
 	private long sequencePosition = 0;
 	private long runningSequencePosition = 0;
 
-	// 描画位置判定用 (tick base)
+	// For checking the drawing position (tick based)
 	private long startViewTick;
 	private long endViewTick;
 
-	// 選択中のノートイベント
+	// Selected note events
 	private List<MMLNoteEvent> selectNoteList;
 
-	// ノート情報表示オプション
+	// Note info display option
 	private MMLNoteEvent paintNoteInfo = null;
 
-	// 選択用の枠
+	// Selection rectangle
 	private Rectangle selectingRect;
 
 	// draw valid range
 	private InstClass relativeInst;
 
-	// スケール表示の色
+	// Scale display color
 	private ScaleColor scaleColor = ScaleColor.C_MAJOR;
 
 	// pitch range border
@@ -156,8 +156,8 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * ピアノロール上で編集を行うためのマウス入力のイベントリスナーを登録します.
-	 * @param listener  編集時処理を行うMMLEditor.
+	 * Registers the mouse input listener used for editing on the piano roll.
+	 * @param listener  the MMLEditor that handles editing.
 	 */
 	public void addMouseInputListener(MouseInputListener listener) {
 		this.addMouseListener(listener);
@@ -187,14 +187,14 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * 現在のトラックの内容に合わせた幅に設定します.
+	 * Sets the width to fit the contents of the current track.
 	 */
 	private void updateViewWidthTrackLength() {
 		MMLScore mmlScore = mmlManager.getMMLScore();
 		long tickLength = mmlScore.getTotalTickLengthWithAll();
 		long userTickLength = TimeSignature.measureToTick(mmlScore, mmlScore.getUserViewMeasure());
 		try {
-			// 最後に12小節分のマージンを作成します.
+			// Add a 12-measure margin at the end.
 			int t1 = MMLTicks.getTick("1");
 			tickLength += t1*12;
 			tickLength -= tickLength % t1;
@@ -217,21 +217,21 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * ピアノロールの横方向の拡大/縮小スケールを設定します.
+	 * Sets the horizontal zoom scale of the piano roll.
 	 * @param scale
 	 */
 	public void setWideScale(double scale) {
 		if ( (scale > 6.0) || (scale < 0.1) ) {
 			return;
 		}
-		// 拡大/縮小したときの表示幅を調整します.
+		// Adjust the display width after zooming.
 		this.wideScale = scale;
 		updateViewWidthTrackLength();
 	}
 
 	/**
-	 * pointが表示領域になければ、Viewportをスクロールする.
-	 * pointの位置は表示領域内に補正される.
+	 * Scrolls the viewport if point is outside the visible area.
+	 * point is clamped to the visible area.
 	 * @param point
 	 */
 	public void onViewScrollPoint(Point point) {
@@ -278,7 +278,7 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * Panel上のy座標をnote番号に変換します.
+	 * Converts a y coordinate on the panel to a note number.
 	 * @param y
 	 * @return
 	 */
@@ -291,7 +291,7 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * note番号をPanel上のy座標に変換します.
+	 * Converts a note number to a y coordinate on the panel.
 	 * @param note
 	 * @return
 	 */
@@ -332,7 +332,7 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * 現在の描画位置 tick値を更新します.
+	 * Updates the tick value of the current drawing position.
 	 */
 	private void updateViewTick() {
 		double x = viewport.getViewPosition().getX();
@@ -344,8 +344,8 @@ public final class PianoRollView extends JPanel {
 	private boolean showAllVelocity = false;
 
 	/**
-	 * 1オクターブ 12 x 6
-	 * 9オクターブ分つくると、648
+	 * 1 octave = 12 x 6
+	 * 9 octaves = 648
 	 */
 	@Override
 	public void paintComponent(Graphics g) {
@@ -354,7 +354,7 @@ public final class PianoRollView extends JPanel {
 		updateViewTick();
 		int height = getTotalHeight();
 
-		// FIXME: しぼったほうがいいかも？
+		// FIXME: maybe this should be narrowed down?
 		updateViewWidthTrackLength();
 		int startOffsetX = convertTicktoX(mmlManager.getActiveMMLPartStartOffset());
 
@@ -374,7 +374,7 @@ public final class PianoRollView extends JPanel {
 		paintSelectingArea(g2);
 		paintSequenceLine(g2, height);
 
-		// 残りの領域があれば塗りつぶす
+		// Fill any remaining area
 		if (height < getHeight()) {
 			g2.setColor(Color.LIGHT_GRAY);
 			g2.fillRect(0, height+1, getWidth(), getHeight() - height);
@@ -388,7 +388,7 @@ public final class PianoRollView extends JPanel {
 		int octave = OCTNUM - pos - 1;
 		int yLimit = getTotalHeight();
 
-		// グリッド
+		// Grid
 		int width = getWidth();
 		for (int i = 0; i < 12; i++) {
 			int y = startY + i*noteHeight.h;
@@ -396,7 +396,7 @@ public final class PianoRollView extends JPanel {
 			int line = octave*12 + (11-i);
 			Color fillColor = scaleColor.getColor(i);
 			if (!properties.enableEdit.get()) {
-				// 編集モード時は境界表示しない
+				// Don't show the boundary in edit mode
 			} else if (properties.viewRange.get() && !relativeInst.checkPitchRange(line)) {
 				fillColor = outRangeColor.get();
 			} else if ( (properties.instAttr.get()) && (!relativeInst.isValid(line)) ) {
@@ -419,7 +419,7 @@ public final class PianoRollView extends JPanel {
 
 	private void paintPitchRangeBorder(Graphics2D g) {
 		if (!properties.enableEdit.get()) {
-			// 編集モード時は境界表示しない
+			// Don't show the boundary in edit mode
 		} else if (properties.viewRange.get()) {
 			int width = getWidth();
 			int y1 = convertNote2Y(relativeInst.getLowerNote()-1);
@@ -438,7 +438,7 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * 補助線の描画.
+	 * Draws the guide lines.
 	 */
 	private static final float[] dash = { 2.0f, 4.0f };
 	private static final BasicStroke dashStroke = new BasicStroke(1.0f, 
@@ -495,7 +495,7 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * メジャーを表示します。
+	 * Draws the measure lines.
 	 */
 	private void paintMeasure(Graphics2D g) {
 		MMLScore score = mmlManager.getMMLScore();
@@ -549,7 +549,7 @@ public final class PianoRollView extends JPanel {
 		UIUtils.drawRect(g, rectColor, fillColor, x, y, width, height);
 
 		if (drawOption) {
-			// velocityの描画.
+			// Draw the velocity.
 			int velocity = noteEvent.getVelocity();
 			if ( showAllVelocity || (prevNote == null) || (prevNote.getVelocity() != velocity) ) {
 				String s = "V" + velocity;
@@ -560,9 +560,9 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * ノートイベントが現在の表示範囲内であるかどうかを判定する.
+	 * Checks whether the note event is within the current view range.
 	 * @param noteEvent
-	 * @return  0: 表示範囲内, -1: 表示範囲より前, +1: 表示範囲より後
+	 * @return  0: within the view range, -1: before it, +1: after it
 	 */
 	public int isValidDrawNote(MMLNoteEvent noteEvent) {
 		if ( (noteEvent.getEndTick() < startViewTick) && (noteEvent.getTickOffset() < startViewTick - DRAW_START_MARGIN) ) {
@@ -575,7 +575,7 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * MMLEventリストのロールを表示します。
+	 * Draws the roll for an MMLEvent list.
 	 * @param g
 	 * @param mmlPart
 	 */
@@ -583,7 +583,7 @@ public final class PianoRollView extends JPanel {
 		MMLNoteEvent prevNote = new MMLNoteEvent(0, 0, 0, MMLNoteEvent.INIT_VOL);
 		Color tempMuteColor = ColorManager.defaultColor().getUnusedFillColor();
 
-		// 現在のView範囲のみを描画する.
+		// Draw only the current view range.
 		for (MMLNoteEvent noteEvent : mmlPart) {
 			int t = isValidDrawNote(noteEvent);
 			if (t < 0) {
@@ -599,9 +599,9 @@ public final class PianoRollView extends JPanel {
 	}
 
 	/**
-	 * 1トラック分のロールを表示します。（アクティブトラックは表示しない）
+	 * Draws the roll for one track. (The active track is not drawn)
 	 * @param g
-	 * @param index トラックindex
+	 * @param index track index
 	 */
 	private void paintMMLTrack(Graphics2D g, int index, MMLTrack track) {
 		if (!track.isVisible()) {
@@ -685,7 +685,7 @@ public final class PianoRollView extends JPanel {
 	}
 
 	private void paintSelectedNote(Graphics2D g) {
-		// 選択中ノートの表示
+		// Draw the selected notes
 		if (selectNoteList != null) {
 			paintMMLPart(g, selectNoteList, Color.YELLOW, Color.YELLOW, false);
 		}

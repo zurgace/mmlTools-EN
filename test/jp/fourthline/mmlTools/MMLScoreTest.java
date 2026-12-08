@@ -48,9 +48,9 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * testLocalMMLParseでみているローカルのファイルに対して上書きします.
-	 * 最適化向上した際の更新用です.
-	 * 更新するばあい trueに設定.
+	 * Overwrites the local files checked by testLocalMMLParse.
+	 * Used to update them when the optimization improves.
+	 * Set to true to update.
 	 */
 	private static final boolean overwriteToLocalMMLOption = false;
 
@@ -190,7 +190,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 		String[] mml = {
 				"MML@l1r>f+t120v0f+v8,,;",
 				"MML@l1rv0ct120v8a+,,;",
-				"MML@d1,,;" // 後方にあるテンポは出力しない.
+				"MML@d1,,;" // a trailing tempo is not output.
 		};
 
 		checkMMLFileOutput(score.generateAll(), "format_r1_tom.mmi", mml);
@@ -216,7 +216,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 		String[] mml = {
 				"MML@l1r>f+&f+,l1rv0ct120,;",
 				"MML@l1rv0ct120v8a+,,;",
-				"MML@d1,,;" // 後方にあるテンポは出力しない.
+				"MML@d1,,;" // a trailing tempo is not output.
 		};
 
 		checkMMLFileOutput(score.generateAll(), "format_r1.mmi", mml);
@@ -285,7 +285,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * ファイルをparseして, 出力文字が増加していないか確認する.
+	 * Parses the file and checks that the output didn't get longer.
 	 * @param filename
 	 */
 	private void mmlFileParse(String filename, boolean updateOption) {
@@ -373,11 +373,11 @@ public class MMLScoreTest extends UseLoadingDLS {
 		}
 	}
 
-	private final MMLOptimizerPerfoｒmanceCounter optNormal = new MMLOptimizerPerfoｒmanceCounter("Normal", t -> t.optimize(true));
-	private final MMLOptimizerPerfoｒmanceCounter optGen2   = new MMLOptimizerPerfoｒmanceCounter("Gen2  ", t -> t.optimizeGen2());
-	private final MMLOptimizerPerfoｒmanceCounter optGen3   = new MMLOptimizerPerfoｒmanceCounter("Gen3  ", t -> t.optimizeGen3());
+	private final MMLOptimizerPerformanceCounter optNormal = new MMLOptimizerPerformanceCounter("Normal", t -> t.optimize(true));
+	private final MMLOptimizerPerformanceCounter optGen2   = new MMLOptimizerPerformanceCounter("Gen2  ", t -> t.optimizeGen2());
+	private final MMLOptimizerPerformanceCounter optGen3   = new MMLOptimizerPerformanceCounter("Gen3  ", t -> t.optimizeGen3());
 	/**
-	 * ローカルのファイルを読み取って, MML最適化に劣化がないかどうかを確認するテスト.
+	 * Reads local files and checks that the MML optimization hasn't regressed.
 	 */
 	@Test
 	public void testLocalMMLParse() {
@@ -401,7 +401,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 指定Tickにあるノートをすべて取得する.
+	 * Gets all notes at the given tick.
 	 */
 	@Test
 	public void test_getNoteListOnTickOffset() {
@@ -444,7 +444,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp1() throws MMLExceptionList, MMLVerifyException {
-		/* 他のパートに d がある場合のテンポ補正 */
+		/* Tempo correction when another part has a d */
 		checkGenerateAll(
 				"MML@l2drt130rv8g,l1rd,;",
 				"MML@l2dv0ct130rv8g,l1rd,;",
@@ -453,7 +453,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp2() throws MMLExceptionList, MMLVerifyException {
-		/* 他のパートに c がある場合のテンポ補正 */
+		/* Tempo correction when another part has a c */
 		checkGenerateAll(
 				"MML@l2drt130rv8g,l2rc,;",
 				"MML@l2dv0dt130rv8g,l2rc,;",
@@ -462,7 +462,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp3() throws MMLExceptionList, MMLVerifyException {
-		/* 他のパートに c, d がある場合のテンポ補正 */
+		/* Tempo correction when another part has c, d */
 		checkGenerateAll(
 				"MML@l2drt130rv8g,l2rc,l2rd;",
 				"MML@l2dv0et130rv8g,l2rc,l2rd;",
@@ -471,7 +471,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp4() throws MMLExceptionList, MMLVerifyException {
-		/* 他のパートに c, d がある場合のテンポ補正 */
+		/* Tempo correction when another part has c, d */
 		checkGenerateAll(
 				"MML@l2drt130rv8g,l2rd,l2rc;",
 				"MML@l2dv0et130rv8g,l2rd,l2rc;",
@@ -480,7 +480,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp5() throws MMLExceptionList, MMLVerifyException {
-		/* 他のパートに b, c がある場合のテンポ補正 */
+		/* Tempo correction when another part has b, c */
 		checkGenerateAll(
 				"MML@l2drt130rv8g,l2rb,l2rc;",
 				"MML@l2dv0dt130rv8g,l2rb,l2rc;",
@@ -489,7 +489,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp6() throws MMLExceptionList, MMLVerifyException {
-		/* 他のパートに g, a がある場合のテンポ補正 */
+		/* Tempo correction when another part has g, a */
 		checkGenerateAll(
 				"MML@l2drt130rv8g,l2rg,l2ra;",
 				"MML@l2dv0ct130rv8g,l2rg,l2ra;",
@@ -498,7 +498,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp7() throws MMLExceptionList, MMLVerifyException {
-		/* 長い休符の場合最後のみ */
+		/* For a long rest, only at the end */
 		checkGenerateAll(
 				"MML@l1r.r.rrt130,,l1r.r.rrc;",
 				"MML@l1r.r.rv0dt130,,l1r.r.rrc;",
@@ -507,7 +507,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp8() throws MMLExceptionList, MMLVerifyException {
-		/* とちゅうで切る場合 */
+		/* When cut partway */
 		checkGenerateAll(
 				"MML@l1r.r.rt240,v12ccccdd2deeec2fffggggaaaabbbb>c1,d1d1.d1.;",
 				"MML@l1r.r.v0et240,v12ccccdd2deeec2fffggggaaaabbbbb+1,l1dd.d.;",
@@ -516,7 +516,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp9() throws MMLExceptionList, MMLVerifyException {
-		/* 他のパートに c, d がある場合のテンポ補正, 和音1にテンポ */
+		/* Tempo correction when another part has c, d; tempo in Harmony 1 */
 		checkGenerateAll(
 				"MML@l2rd,l2drt130rv8g,l2rc;",
 				"MML@l2rd,l2dv0et130rv8g,l2rc;",
@@ -525,7 +525,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_v0ct_temp10() throws MMLExceptionList, MMLVerifyException {
-		/* 和音2にテンポをつくる */
+		/* Create the tempo in Harmony 2 */
 		checkGenerateAll(
 				"MML@l2rd,l2rc,l2drt130rv8g;",
 				"MML@l2rd,l2rc,l2dv0et130rv8g;",
@@ -534,7 +534,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 
 	@Test
 	public void test_tempo_q01() throws MMLExceptionList, MMLVerifyException {
-		/* メロディ以外 */
+		/* Other than the melody */
 		checkGenerateAll(
 				"MML@l1>c&c&c,ggggt180gggggggg,;",
 				"MML@l1.>c&c,ggggt180gggggggg,;",
@@ -559,14 +559,14 @@ public class MMLScoreTest extends UseLoadingDLS {
 		assertEquals(2000, score.getTotalTickLengthWithAll());
 	}
 
-	public static class MMLOptimizerPerfoｒmanceCounter implements Function<MMLStringOptimizer, String> {
+	public static class MMLOptimizerPerformanceCounter implements Function<MMLStringOptimizer, String> {
 		private long output = 0;
 		private long time = 0;
 		private long cachedTime = 0;
 		private final String name;
 		private final Function<MMLStringOptimizer, String> f;
 
-		public MMLOptimizerPerfoｒmanceCounter(String name, Function<MMLStringOptimizer, String> func) {
+		public MMLOptimizerPerformanceCounter(String name, Function<MMLStringOptimizer, String> func) {
 			this.name = name;
 			this.f = func;
 		}
@@ -584,7 +584,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 			this.time += time.us();
 			output += ret.length();
 
-			// 同じ処理をしたときのキャッシュ効果を測定する.
+			// Measure the cache effect of running the same processing again.
 			NanoTime ctime = NanoTime.start();
 			String ret2 = f.apply(t);
 			if (!ret.equals(ret2)) {
@@ -597,7 +597,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * Delta設定済みでStartOffsetを設定するテスト
+	 * Test of setting StartOffset with Delta already set
 	 */
 	@Test
 	public void test_setStartOffsetAll_0() {
@@ -608,7 +608,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * Delta設定済みでStartOffsetを設定するテスト (エラー)
+	 * Test of setting StartOffset with Delta already set (error)
 	 */
 	@Test(expected=IllegalArgumentException.class)
 	public void test_setStartOffsetAll_0i() {
@@ -617,7 +617,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * Delta設定済みでマイナス方向に振り切るテスト
+	 * Test of going all the way negative with Delta already set
 	 */
 	@Test
 	public void test_setStartOffsetAll_1() {
@@ -629,7 +629,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * SongDelta設定済みでStartOffsetを設定するテスト
+	 * Test of setting StartOffset with SongDelta already set
 	 */
 	@Test
 	public void test_setStartOffsetAll_2() {
@@ -640,7 +640,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * SongDelta設定済みでStartOffsetを設定するテスト (エラー)
+	 * Test of setting StartOffset with SongDelta already set (error)
 	 */
 	@Test(expected=IllegalArgumentException.class)
 	public void test_setStartOffsetAll_2i() {
@@ -650,7 +650,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * SongDelta設定済みでマイナス方向に振り切るテスト
+	 * Test of going all the way negative with SongDelta already set
 	 */
 	@Test
 	public void test_setStartOffsetAll_3() {
@@ -662,7 +662,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * t120テスト
+	 * t120 test
 	 * @throws MMLException 
 	 */
 	@Test
@@ -678,7 +678,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 	@Test
 	public void testAddRemoveTick() throws MMLException, MMLExceptionList, MMLVerifyException {
 		score.addTrack(new MMLTrack().setMML("MML@,c1c1c1,,;"));
-		score.addTrack(new MMLTrack().setMML("MML@,c2c1c1,c2.c1.,;"));  // 区間またぎ
+		score.addTrack(new MMLTrack().setMML("MML@,c2c1c1,c2.c1.,;"));  // spans the range
 		score.addTimeSignature(new TimeSignature(score, 384, 6, 8));
 		score.getMarkerList().add(new Marker("A", 384-96));
 		score.getMarkerList().add(new Marker("B", 384));
@@ -691,17 +691,17 @@ public class MMLScoreTest extends UseLoadingDLS {
 		assertEquals("[288T50, 384T60, 480T70]", score.getTempoEventList().toString());
 		assertEquals("[384=6/8]", score.getTimeSignatureList().toString());
 
-		// １小節挿入
+		// Insert one measure
 		score.addTicks(384, true);
 		score.generateAll();
 
 		assertEquals("[288=A, 672=B, 768=C]", score.getMarkerList().toString());
 		assertEquals("[288T50, 672T60, 768T70]", score.getTempoEventList().toString());
-		assertEquals("[384=6/8]", score.getTimeSignatureList().toString());  // 拍子は移動しない
+		assertEquals("[384=6/8]", score.getTimeSignatureList().toString());  // the time signature doesn't move
 		assertEquals("MML@r2.t50r1t60rt70,l1cr2.cc,;", score.getTrack(0).getOriginalMML());
 		assertEquals("MML@r2.t50r1t60rt70,c2cl1&c.c,l2.cc1.&c;", score.getTrack(1).getOriginalMML());
 
-		// もとにもどした
+		// Restored
 		score.removeTicks(384, true);
 		score.generateAll();
 
@@ -711,7 +711,7 @@ public class MMLScoreTest extends UseLoadingDLS {
 		assertEquals("MML@r2.t50rt60rt70,l1ccc,;", score.getTrack(0).getOriginalMML());
 		assertEquals("MML@r2.t50rt60rt70,c2l1cc,c2.c1.;", score.getTrack(1).getOriginalMML());
 
-		// １小節削除
+		// Remove one measure
 		score.removeTicks(384, true);
 		score.generateAll();
 
@@ -816,16 +816,16 @@ public class MMLScoreTest extends UseLoadingDLS {
 		score.addTrack(track);
 
 		score.generateAll();
-		// (2023/03/12 無条件でfix64有効に変更)
+		// (2023/03/12 changed so that fix64 is always enabled)
 		assertEquals(1, score.getTrackCount());
 		assertEquals(true, track.getFix64());
 
-		// 楽器パート部のみのMML (2023/03/12 無条件でfix64有効に変更)
+		// MML with only the instrument parts (2023/03/12 changed so that fix64 is always enabled)
 		track.setMML("MML@cccc,cccc,cccc,;");
 		score.generateAll();
 		assertEquals(true, track.getFix64());
 
-		// 楽器パートと歌パート部のMML
+		// MML with the instrument parts and the song part
 		track.setMML("MML@cccc,cccc,cccc,cccc;");
 		score.generateAll();
 		assertEquals(true, track.getFix64());
@@ -842,12 +842,12 @@ public class MMLScoreTest extends UseLoadingDLS {
 		score.generateAll();
 		assertEquals(true, track.getFix64());
 
-		// 歌パート部のみのMML (2023/03/12 無条件でfix64有効に変更)
+		// MML with only the song part (2023/03/12 changed so that fix64 is always enabled)
 		track.setMML("MML@,,,cccc;");
 		score.generateAll();
 		assertEquals(true, track.getFix64());
 
-		// 複数トラック
+		// Multiple tracks
 		score.addTrack(new MMLTrack());
 		score.generateAll();
 		assertEquals(true, track.getFix64());

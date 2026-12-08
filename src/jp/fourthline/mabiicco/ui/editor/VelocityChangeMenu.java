@@ -18,7 +18,7 @@ import javax.swing.JSlider;
 
 
 /**
- * ポップアップメニューで音量を変更する.
+ * Changes the velocity from a popup menu.
  */
 public final class VelocityChangeMenu {
 
@@ -29,9 +29,9 @@ public final class VelocityChangeMenu {
 	private final JButton selectedApplyButton = new JButton(appText("edit.selected_apply"));
 
 	/**
-	 * @param parent メニューを登録する親
-	 * @param getter デフォルト値取得時のgetter
-	 * @param setter 値反映時のsetter
+	 * @param parent parent to register the menu with
+	 * @param getter getter for the default value
+	 * @param setter setter for applying the value
 	 */
 	public VelocityChangeMenu(JPopupMenu parent, Supplier<Integer> getter, Consumer<Integer> setter, Consumer<Integer> selectedSetter) {
 		slider.setSnapToTicks(true);

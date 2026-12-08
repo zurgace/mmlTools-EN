@@ -13,12 +13,12 @@ import jp.fourthline.mmlTools.MMLEventList;
 import jp.fourthline.mmlTools.core.MMLTokenizer;
 
 /**
- * MMLEventListで出力したMMLに対して最適化を行う.
+ * Optimizes MML that was output by MMLEventList.
  */
 public final class MMLStringOptimizer {
 
 	/**
-	 * デバッグオプション
+	 * Debug option
 	 */
 	private static boolean debug = false;
 
@@ -26,13 +26,13 @@ public final class MMLStringOptimizer {
 	public static final int GEN2 = 2;
 	public static final int GEN3 = 3;
 	/**
-	 * Gen2最適化を使うオプション
+	 * Option to use Gen2 optimization
 	 */
 	private static int optLevel = 1;
 
 	/**
-	 * キャッシュ
-	 *   undo, redoでも使えるようにstaticとする.
+	 * Cache
+	 *   static so it can also be used for undo/redo.
 	 */
 	private static final Map<String, String> mmlCache = Collections.synchronizedMap(new CacheMap<>(256));
 
@@ -68,7 +68,7 @@ public final class MMLStringOptimizer {
 	private boolean disableNopt = false;
 
 	/**
-	 * @param mml   MMLEventListで出力したMML文字列.
+	 * @param mml   MML string output by MMLEventList.
 	 */
 	public MMLStringOptimizer(String mml) {
 		this.originalMML = mml;
@@ -80,7 +80,7 @@ public final class MMLStringOptimizer {
 	}
 
 	/**
-	 * 設定によってGen2/Normalを切り替える, Gen2の場合は出力結果を再Parseして検査する.
+	 * Switches between Gen2/Normal by setting; for Gen2, re-parses the output to verify it.
 	 */
 	public String preciseOptimize() {
 		return cachedOptimize(optLevel, disableNopt);
@@ -108,7 +108,7 @@ public final class MMLStringOptimizer {
 	}
 
 	/**
-	 * MML最適化 Gen2
+	 * MML optimization Gen2
 	 */
 	public String optimizeGen2() {
 		Optimizer[] optimizerList = {
@@ -119,7 +119,7 @@ public final class MMLStringOptimizer {
 	}
 
 	/**
-	 * MML最適化 Gen3
+	 * MML optimization Gen3
 	 */
 	public String optimizeGen3() {
 		Optimizer[] optimizerList = {
@@ -131,7 +131,7 @@ public final class MMLStringOptimizer {
 	}
 
 	/**
-	 * テキストエディタ用
+	 * For the text editor
 	 */
 	public String optimizeForTextEditor() {
 		Optimizer[] optimizerList = {
@@ -141,7 +141,7 @@ public final class MMLStringOptimizer {
 	}
 
 	/**
-	 * MML最適化 Normal
+	 * MML optimization Normal
 	 */
 	public String optimize(boolean opt) {
 		return optimize(!opt ? new Optimizer[] {

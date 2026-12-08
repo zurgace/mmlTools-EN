@@ -74,7 +74,7 @@ public class PartListTableTest extends UseLoadingDLS {
 		}
 		assertEquals(List.of(track1.getMMLEventAtIndex(0)), o.getCheckedEventList());
 
-		// チェックボックスを最大数チェックしている場合
+		// When the maximum number of checkboxes are checked
 		o.setValueAt(true, 5, 0);
 		for (int i = 0; i < checkBoxExpected1.length; i++) {
 			assertEquals(checkBoxExpected2[i], o.isCellEditable(i, 0));
@@ -141,7 +141,7 @@ public class PartListTableTest extends UseLoadingDLS {
 		}
 		assertEquals(List.of(track1.getMMLEventAtIndex(3)), o.getCheckedEventList());
 
-		// チェックボックスを最大数チェックしている場合
+		// When the maximum number of checkboxes are checked
 		o.setValueAt(true, 4, 0);
 		for (int i = 0; i < checkBoxExpected1.length; i++) {
 			assertEquals(checkBoxExpected2[i], o.isCellEditable(i, 0));

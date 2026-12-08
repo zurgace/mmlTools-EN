@@ -11,7 +11,7 @@ import java.util.Map;
 
 
 /**
- * MML命令の分割
+ * Splits MML commands
  * @author たんらる
  */
 public final class MMLTokenizer implements Iterator<String> {
@@ -56,8 +56,8 @@ public final class MMLTokenizer implements Iterator<String> {
 	}
 
 	/**
-	 * 解析位置の取得
-	 * @return 解析位置
+	 * Gets the parse position
+	 * @return the parse position
 	 */
 	public int[] getIndex() {
 		return new int[] { startIndex, endIndex };

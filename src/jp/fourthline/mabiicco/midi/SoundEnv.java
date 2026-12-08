@@ -16,13 +16,13 @@ public enum SoundEnv implements SettingButtonGroupItem {
 	private final String name;
 	private final boolean useDLS;
 
-	/** 楽器情報のファイル接頭名称 */
+	/** File name prefix for the instrument info */
 	private final String instrumentName;
 
-	/** ピアノロール表示のオクターブ変化量 */
+	/** Octave shift for the piano roll display */
 	private final int octDelta;
 
-	/** デフォルトのサウンドバンクロード時に楽器の名前変換を行うかどうか */
+	/** Whether to convert instrument names when loading the default sound bank */
 	private final boolean nameConvertForDefaultSoundBank;
 
 	SoundEnv(String name, boolean useDLS, String instrumentName, int octDelta, boolean nameConvertForDefaultSoundBank) {

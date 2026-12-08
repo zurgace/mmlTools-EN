@@ -24,7 +24,7 @@ public final class MMLEventParser implements Iterator<MMLEvent> {
 	}
 
 	/**
-	 * 開始オフセットを指定してパーサーを生成する
+	 * Creates a parser with the given start offset
 	 * @param mml
 	 * @param startOffset
 	 */
@@ -49,7 +49,7 @@ public final class MMLEventParser implements Iterator<MMLEvent> {
 
 	private MMLEvent nextItem = null;
 
-	// MMLパース用
+	// For MML parsing
 	private boolean hasTie = false;
 	private int totalTick = 0;
 	private final int startOffset;
@@ -59,7 +59,7 @@ public final class MMLEventParser implements Iterator<MMLEvent> {
 	private int tuningTiedCount = 0;
 
 	/**
-	 * @return すべてMMLパースが終っているときは、nullを返す.
+	 * @return null when all of the MML has been parsed.
 	 */
 	private MMLEvent parseNextEvent() {
 		while (tokenizer.hasNext()) {
@@ -93,7 +93,7 @@ public final class MMLEventParser implements Iterator<MMLEvent> {
 			try {
 				int tick = parser.noteGT(token);
 				if (MMLTokenizer.isNote(firstC)) {
-					/* tie でかつ、同じノートであれば、前のNoteEventにTickを加算する */
+					/* If tied and the same note, add the ticks to the previous NoteEvent */
 					if ( (hasTie) && (prevNoteEvent != null) && (prevNoteEvent.getNote() == parser.getNoteNumber())) {
 						int prevTick = prevNoteEvent.getTick();
 						if (tuningTiedCount == 0) {
@@ -101,7 +101,7 @@ public final class MMLEventParser implements Iterator<MMLEvent> {
 						}
 						if ( (tuningFirstTick == tick) && (TuningBase.getInstance(tick) != null) ) {
 							if (++tuningTiedCount >= 3) {
-								// 同一4連以上場合調律符として扱う.
+								// Four or more identical notes in a row are treated as a tuning note.
 								prevNoteEvent.setTuningNote(TuningBase.getInstance(tick));
 							}
 						}

@@ -65,7 +65,7 @@ public final class UIUtils {
 	private UIUtils() {}
 
 	/**
-	 * JSpinnerにフォーカス設定する
+	 * Sets the focus on a JSpinner
 	 * @param spinner
 	 */
 	public static void setDefaultFocus(JSpinner spinner) {
@@ -73,7 +73,7 @@ public final class UIUtils {
 	}
 
 	/**
-	 * JTextFieldにフォーカス設定する
+	 * Sets the focus on a JTextField
 	 * @param textField
 	 */
 	public static void setDefaultFocus(JTextField textField) {
@@ -111,7 +111,7 @@ public final class UIUtils {
 	}
 
 	/**
-	 * 2個のJScrollPaneのViewportの位置を同じように動かす.
+	 * Moves the viewports of two JScrollPanes together.
 	 * @param sc1
 	 * @param sc2
 	 */
@@ -136,7 +136,7 @@ public final class UIUtils {
 	}
 
 	/**
-	 * ラジオボタンのメニューグループを作成する
+	 * Creates a menu group of radio buttons
 	 * @param settingMenu
 	 * @param menuName
 	 * @param prop
@@ -152,7 +152,7 @@ public final class UIUtils {
 			var buttonName = item.getButtonName();
 			String name = appText(buttonName);
 			if (name.equals(buttonName)) {
-				// <menuName>.<buttonName> の形式でさがす
+				// Look up in the form <menuName>.<buttonName>
 				var altName = menuName + "." + buttonName;
 				var str = appText(altName);
 				if (!str.equals(altName)) {
@@ -266,7 +266,7 @@ public final class UIUtils {
 	}
 
 	/**
-	 * lafを切り替えたときに移動できてしまうようになってしまうことがあるので、その対策をしたツールバー.
+	 * Toolbar with a workaround for becoming movable after switching the LAF.
 	 */
 	private static final class MToolBar extends JToolBar {
 		private static final long serialVersionUID = 3018958172538601500L;
@@ -328,8 +328,8 @@ public final class UIUtils {
 	}
 
 	/**
-	 *  表示位置が正しい値になっていない場合がある問題の対策.
-	 *    大本からの全体を invokeLaterで実行しても効かない.
+	 *  Workaround for the view position sometimes being wrong.
+	 *    Running the whole thing from the top with invokeLater doesn't help.
 	 * @param viewport
 	 * @param p
 	 */
@@ -365,7 +365,7 @@ public final class UIUtils {
 	}
 
 	/**
-	 * テキストアンチエイリアスの既定値を有効にするため, デフォルト値を取得して設定する.
+	 * Gets and sets the default values so the default text antialiasing takes effect.
 	 * @param g
 	 */
 	public static void setRenderingHint(Graphics2D g) {

@@ -16,8 +16,8 @@ import javax.swing.JTable;
 import sun.swing.FilePane;
 
 /**
- * Detail表示をデフォルトにするファイルChooser
- *   - UI変更した場合はオブジェクト生成からやり直すこと.
+ * File chooser that defaults to the Details view
+ *   - If the UI changes, recreate the object from scratch.
  */
 public final class FixFileChooser extends JFileChooser implements PropertyChangeListener {
 	private static final long serialVersionUID = -346484285443111970L;
@@ -32,7 +32,7 @@ public final class FixFileChooser extends JFileChooser implements PropertyChange
 		viewDetails();
 		detailsTable = findChildComponent(this, JTable.class);
 
-		// リスト表示から詳細表示に変更した場合にも名前列の幅修正を行う.
+		// Also fix the name column width when switching from List view to Details view.
 		addViewTypeAction();
 	}
 
@@ -64,12 +64,12 @@ public final class FixFileChooser extends JFileChooser implements PropertyChange
 	}
 
 	/**
-	 * ディレクトリ移動で、Name列の幅が小さくなってしまう問題の対策.
+	 * Workaround for the Name column becoming narrow after changing directory.
 	 */
 	private void fixNameColumnWidth() {
 		if (detailsTable != null) {
 			if (detailsTable.getParent().getParent() instanceof JScrollPane sc) {
-				// リストが少ないときにスクロールバー表示/非表示の確定タイミングが違ってViewPortの幅が古い値になっているので, 常時表示する.
+				// With few entries, the scrollbar show/hide is decided at a different time and the viewport width is stale, so always show it.
 				sc.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
 			}
 			int viewWidth = detailsTable.getParent().getSize().width;
@@ -90,7 +90,7 @@ public final class FixFileChooser extends JFileChooser implements PropertyChange
 
 	@Override
 	public void propertyChange(PropertyChangeEvent evt) {
-		// リスト -> 詳細 変更時にも幅調整を行う.
+		// Also adjust the width when switching List -> Details.
 		if (evt.getNewValue().equals(FilePane.VIEWTYPE_DETAILS)) {
 			fixNameColumnWidth();
 		}
