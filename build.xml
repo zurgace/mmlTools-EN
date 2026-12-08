@@ -120,6 +120,10 @@
 	<target name="jar"
 		description="jar"
 		depends="compile,resources">
+		<!-- The manifest Class-Path must be space-separated; class.path uses Ant's ';' path syntax. -->
+		<manifestclasspath property="jar.class.path" jarfile="${jardest}/${app.id}.jar">
+			<classpath path="${class.path}" />
+		</manifestclasspath>
 		<jar jarfile="${jardest}/${app.id}.jar">
 			<fileset dir="${dest}" />
 			<manifest>
@@ -127,7 +131,9 @@
 				<attribute name="Implementation-Vendor" value="${app.vendor}" />
 				<attribute name="Implementation-Title" value="${app.name}" />
 				<attribute name="MabiIcco-Version" value="${app.version}" />
-				<attribute name="Class-Path" value="${class.path}" />
+				<attribute name="Class-Path" value="${jar.class.path}" />
+				<!-- Lets `java -jar` use the JDK-internal APIs the compile step exports, on any OS. -->
+				<attribute name="Add-Exports" value="java.desktop/com.sun.media.sound java.desktop/sun.swing" />
 			</manifest>
 		</jar>
 	</target>

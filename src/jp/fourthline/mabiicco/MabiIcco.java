@@ -124,14 +124,10 @@ public final class MabiIcco {
 
 	private void startOpen(ActionDispatcher dispatcher, String s) {
 		File f = new File(s);
-		if (!f.exists()) {
-			String[] arg = LauncherSupport.getCommandLineArgs(args.length);
-			if ( (arg == null) || (arg.length == 0) ) {
-				return;
-			}
-			f = new File(arg[0]);
+		// Upstream falls back to a LauncherSupport class (Windows exe launcher) that is not in the public source.
+		if (f.exists()) {
+			dispatcher.checkAndOpenMMLFile(f);
 		}
-		dispatcher.checkAndOpenMMLFile(f);
 	}
 
 	private void loadingDLS() {
