@@ -1,7 +1,7 @@
 mmlTools
 =======
-
-### Download the latest version
+(JP audience: please use the main repo mmltools the following I left to show as credit to Fourthline){
+### Download the latest version (JP)
 
 * https://fourthline.jp/mabiicco/
 * Windows only.
@@ -18,8 +18,8 @@ mmlTools
 * MabiIcco is a Mabinogi MML editor built on mmlTools.
 * Requires Java 17.
 * Because it is Java, it also starts on systems other than Windows, as long as you have a JRE and the DLS files.
-
-
+}
+(EN audience)
 ### Building and running on Linux
 
 Needs a JDK (17 or newer) and Apache Ant. On Debian/Ubuntu:
