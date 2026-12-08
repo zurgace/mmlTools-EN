@@ -3,6 +3,8 @@ mmlTools-EN
 
 An English version of **MabiIcco**, the Mabinogi MML editor, that also installs and runs on Linux.
 
+This fork is in beta: its releases are numbered separately from MabiIcco's, starting at v0.1.
+
 
 ## Credit
 
@@ -106,7 +108,7 @@ To uninstall:
 
 ## Install on Windows
 
-1. Open the [Releases page](https://github.com/zurgace/mmlTools-EN/releases) and download `MabiIcco-windows.zip` from the newest release.
+1. Open the [Releases page](https://github.com/zurgace/mmlTools-EN/releases) and download `MabiIcco-windows.zip` from the newest release (while in beta, releases are marked **Pre-release**).
 2. Right-click the zip, choose **Extract All...**, and extract it to a folder you own, such as `Documents` (not `Program Files`, where MabiIcco can't save its crash-recovery file).
 3. Open the extracted `MabiIcco` folder and double-click `MabiIcco.exe`. You don't need to install Java: MabiIcco comes with its own.
 4. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. This appears because the exe isn't code-signed.
@@ -132,4 +134,4 @@ Needs a JDK (17 or newer) and Apache Ant.
 * `ant jar` builds `MabiIcco.jar` in the repository root. Start it with `java -jar MabiIcco.jar`; it loads `lib/` from next to the jar.
 * `ant test` runs the tests.
 * `ant app-image` builds `dist/MabiIcco`, a copy of MabiIcco with its own Java runtime, for the system you run it on. On Windows that is `dist\MabiIcco\MabiIcco.exe`.
-* Pushing a tag such as `v1.5.12` makes GitHub Actions build the Windows zip and publish it as a release. The **Windows build** workflow can also be started by hand from the Actions tab, which builds the zip without a release.
+* Pushing a tag such as `v0.1` makes GitHub Actions build the Windows zip and publish it as a release. The **Windows build** workflow can also be started by hand from the Actions tab, which builds the zip without a release.
