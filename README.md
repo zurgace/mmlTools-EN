@@ -19,7 +19,8 @@ mmlTools
 * Requires Java 17.
 * Because it is Java, it also starts on systems other than Windows, as long as you have a JRE and the DLS files.
 }
-(EN audience)
+
+(EN audience please follow below)
 ### Building and running on Linux
 
 Needs a JDK (17 or newer) and Apache Ant. On Debian/Ubuntu:
