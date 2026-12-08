@@ -43,7 +43,7 @@ public final class TimeSignatureEditor extends AbstractMarkerEditor<TimeSignatur
 	private TimeSignature showTimeSignatureInputDialog(String title) {
 		JComboBox<String> timeCount = new JComboBox<>(TimeSignature.TIME_COUNT_LIST);
 		JComboBox<String> timeBase = new JComboBox<>(TimeSignature.TIME_BASE_LIST);
-		timeBase.setMaximumRowCount(2);   // JComboBoxの性能劣化対策
+		timeBase.setMaximumRowCount(2);   // workaround for JComboBox performance degradation
 		JLabel sepLabel = new JLabel("/");
 
 		JPanel panel = new JPanel();

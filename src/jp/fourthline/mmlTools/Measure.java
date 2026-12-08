@@ -9,7 +9,7 @@ import jp.fourthline.mmlTools.core.MMLException;
 
 
 /**
- * 小節表示計算
+ * Measure display calculation
  */
 public final class Measure {
 	private final int measure;
@@ -20,7 +20,7 @@ public final class Measure {
 	private final int measuredTick;
 
 	/**
-	 * tickからその小節の先頭tickを算出する
+	 * Calculates the first tick of the measure that contains the tick
 	 * @param score
 	 * @param tick
 	 * @return
@@ -30,7 +30,7 @@ public final class Measure {
 	}
 
 	/**
-	 * tickから小節番号を算出する
+	 * Calculates the measure number from a tick
 	 * @param score
 	 * @param tick
 	 * @return

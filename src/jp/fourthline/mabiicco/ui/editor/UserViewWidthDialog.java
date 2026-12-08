@@ -16,7 +16,7 @@ public final class UserViewWidthDialog extends AbstractNumberDialogAction {
 	private final IMMLManager mmlManager;
 
 	/**
-	 * MMLScoreの幅指定ダイアログを作成する.
+	 * Creates the dialog for setting the MMLScore display width.
 	 * @param parentFrame
 	 * @param mmlManager
 	 */

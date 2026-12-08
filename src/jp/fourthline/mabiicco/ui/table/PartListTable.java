@@ -156,7 +156,7 @@ public final class PartListTable extends JTable {
 		}
 	}
 
-	// 参考: JTable$BooleanRenderer
+	// Reference: JTable$BooleanRenderer
 	private static class CheckBoxCellRenderer extends JCheckBox implements TableCellRenderer, UIResource {
 		private static final long serialVersionUID = 530480365007196131L;
 		private static final Border noFocusBorder = new EmptyBorder(1, 1, 1, 1);
@@ -186,7 +186,7 @@ public final class PartListTable extends JTable {
 			}
 
 			if (table instanceof PartListTable pt) {
-				// チェックカウントを超えていた場合、非選択のチェックボックスを無効化する
+				// If the check count is exceeded, disable the unselected checkboxes
 				var enable = (pt.checkTableModel.getCheckCount() < pt.checkTableModel.maxCount) || isSelected();
 				setEnabled(enable);
 			}
@@ -198,9 +198,9 @@ public final class PartListTable extends JTable {
 	private final InCheckTableModel checkTableModel;
 
 	/**
-	 * MMLTrackのJTableを作成します.
+	 * Creates a JTable of MMLTracks.
 	 * @param trackList
-	 * @param checkBox trueであれば, 最初の列にチェックボックスを作成します.
+	 * @param checkBox if true, creates a checkbox in the first column.
 	 */
 	public PartListTable(List<MMLTrack> trackList, boolean checkBox, int maxCount) {
 		super();

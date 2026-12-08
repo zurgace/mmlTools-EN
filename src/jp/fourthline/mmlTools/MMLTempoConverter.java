@@ -44,7 +44,7 @@ public final class MMLTempoConverter {
 		List<MMLTempoEvent> tempoList = score.getTempoEventList();
 		var converter = new MMLTempoConverter(tempoList, newTempoList);
 
-		// 変換する
+		// Convert
 		score.getTrackList().parallelStream().forEach(track -> {
 			for (var eventList : track.getMMLEventList()) {
 				for (var noteEvent : eventList.getMMLNoteEventList()) {
@@ -56,10 +56,10 @@ public final class MMLTempoConverter {
 			}
 		});
 
-		// マーカーの変換
+		// Convert the markers
 		score.getMarkerList().forEach(t -> t.setTickOffset(converter.convertEvent(t.getTickOffset(), true)));
 
-		// テンポリスト更新
+		// Update the tempo list
 		tempoList.clear();
 		tempoList.addAll(converter.newTempoList);
 
@@ -71,10 +71,10 @@ public final class MMLTempoConverter {
 	}
 
 	/**
-	 * 指定したtickオフセット位置の先頭からの時間を返します.
+	 * Returns the time from the start at the given tick offset.
 	 * @param tempoList
 	 * @param tickOffset
-	 * @return 先頭からの時間（ms）
+	 * @return time from the start (ms)
 	 */
 	public static double getTimeOnTickOffset(List<MMLTempoEvent> tempoList, int tickOffset) {
 		double totalTime = 0L;
@@ -101,10 +101,10 @@ public final class MMLTempoConverter {
 	}
 
 	/**
-	 * 指定した時間からtickオフセットを返します.
+	 * Returns the tick offset for the given time.
 	 * @param tempoList
 	 * @param time
-	 * @return tickオフセット
+	 * @return tick offset
 	 */
 	public static double getTickOffsetOnTime(List<MMLTempoEvent> tempoList, double time) {
 		int tempo = MMLTempoEvent.INITIAL_TEMPO;

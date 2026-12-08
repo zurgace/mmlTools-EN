@@ -51,7 +51,7 @@ import jp.fourthline.mmlTools.parser.MMLFile;
 
 
 /**
- * MMLテキストエディタ
+ * MML text editor
  */
 public final class MMLTextEditor implements DocumentListener, CaretListener {
 	private final JDialog dialog;
@@ -77,13 +77,13 @@ public final class MMLTextEditor implements DocumentListener, CaretListener {
 		return attr;
 	}
 
-	// コメント文解析用
+	// For parsing comments
 	private final List<Pattern> commentPatterns = List.of(Pattern.compile("/\\*/?([^/]|[^*]/)*\\*/"), Pattern.compile("//.*\n"));
 
-	// もとのMMLイベントリスト: キャンセル時に使う
+	// The original MML event list: used on cancel
 	private final MMLEventList originalList;
 
-	// もとのテンポリスト: 入力時のテンポとマージして使う
+	// The original tempo list: merged with the tempos from the input
 	private final List<MMLTempoEvent> originalTempoList;
 
 	private final IMMLManager mmlManager;
@@ -117,7 +117,7 @@ public final class MMLTextEditor implements DocumentListener, CaretListener {
 		int index = mmlManager.getActiveMMLPartIndex();
 		int startOffset = mmlManager.getActiveTrack().getStartOffset(index);
 		var mmlBuilder = MMLBuilder.create(mmlManager.getActiveMMLPart(), startOffset);
-		// テンポありの汎用出力.
+		// Generic output with tempo.
 		String text = new MMLStringOptimizer(mmlBuilder.toMMLString(true, false)).optimizeForTextEditor();
 		textPane.setText(text);
 		applyStyle();
@@ -166,7 +166,7 @@ public final class MMLTextEditor implements DocumentListener, CaretListener {
 				doc.setCharacterAttributes(i[0], 1, style, true);
 			}
 
-			// コメントのスタイル設定
+			// Comment style settings
 			commentPatterns.forEach(ptn -> {
 				Matcher m = ptn.matcher(text + '\n');
 				for (int i = 0; m.find(i); i = m.end()) {
@@ -188,7 +188,7 @@ public final class MMLTextEditor implements DocumentListener, CaretListener {
 		boolean allow = true;
 		int index = mmlManager.getActiveMMLPartIndex();
 		int startOffset = mmlManager.getActiveTrack().getStartOffset(index);
-		var eventList = new MMLEventList(text, null, startOffset); // グローバルテンポリストから切り離す
+		var eventList = new MMLEventList(text, null, startOffset); // detach from the global tempo list
 		try {
 			eventList.getInternalMMLString();
 		} catch (MMLExceptionList e) {
@@ -219,7 +219,7 @@ public final class MMLTextEditor implements DocumentListener, CaretListener {
 
 	public void applyAction() {
 		int index = mmlManager.getActiveMMLPartIndex();
-		// グローバルテンポリストに設定する
+		// Set the global tempo list
 		mmlManager.getActiveTrack().getMMLEventList().get(index).setGlobalTempoList(originalList.getGlobalTempoList());
 		mmlManager.updateActivePart(true);
 		if (pianoRollView != null) {
@@ -251,7 +251,7 @@ public final class MMLTextEditor implements DocumentListener, CaretListener {
 	@Override
 	public void caretUpdate(CaretEvent e) {
 		try {
-			// 休符も含めたTick長を求める
+			// Get the tick length including rests
 			String text = doc.getText(0, doc.getLength());
 			long tick = tickMMLPosition(text, e.getDot());
 			if (pianoRollView != null) {
@@ -265,7 +265,7 @@ public final class MMLTextEditor implements DocumentListener, CaretListener {
 	}
 
 	/**
-	 * MML文字列の位置に対するTickを取得する
+	 * Gets the tick for a position in the MML string
 	 * @param mml
 	 * @param pos
 	 * @return

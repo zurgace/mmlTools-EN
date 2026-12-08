@@ -40,11 +40,11 @@ public final class MMLImportPanel extends JPanel {
 	private final Dimension prefSize = new Dimension(460, 300);
 
 	/**
-	 * インポートパネルを生成する
+	 * Creates the import panel
 	 * @param parentFrame
 	 * @param score
 	 * @param mmlManager
-	 * @param newImport     新規のファイルとしてインポートする. インポート時に既存トラックは削除される.
+	 * @param newImport     import as a new file; the existing tracks are removed on import.
 	 */
 	public MMLImportPanel(Frame parentFrame, MMLScore score, IMMLManager mmlManager, boolean newImport) {
 		this.dialog = new JDialog(parentFrame, AppResource.appText("mml.input.import"), true);
@@ -135,7 +135,7 @@ public final class MMLImportPanel extends JPanel {
 	}
 
 	/**
-	 * ダイアログを表示する.
+	 * Shows the dialog.
 	 */
 	public void showDialog() {
 		dialog.getContentPane().add(this);

@@ -9,27 +9,27 @@ import jp.fourthline.mmlTools.core.MMLException;
 
 
 /**
- * 通常のMMLからシロフォン用のMMLに変換する
+ * Converts normal MML to MML for the xylophone
  * @author たんらる
  *
  */
 public class XylophoneMML {
 	/**
-	 * falseのとき、通常→シロフォン変換
-	 * trueのとき、シロフォン→通常変換
+	 * false: convert normal -> xylophone
+	 * true: convert xylophone -> normal
 	 */
 	private boolean backMode = false;
 
 
 	/**
-	 * @return 変換後のMML
+	 * @return the converted MML
 	 */
 	public String conv(String mml) throws MMLException {
 		return this.conv(mml, false);
 	}
 
 	/**
-	 * @return 変換後のMML
+	 * @return the converted MML
 	 */
 	public String conv(String mml, boolean backMode) throws MMLException {
 		MMLTokenizer mt = new MMLTokenizer(mml);
@@ -37,7 +37,7 @@ public class XylophoneMML {
 
 		StringBuilder sb = new StringBuilder();
 
-		boolean toHighOct = false; // a, a+, b-, b, c- の領域時にtrue
+		boolean toHighOct = false; // true while in the a, a+, b-, b, c- range
 
 		while (mt.hasNext()) {
 			String token = mt.next();
@@ -85,7 +85,7 @@ public class XylophoneMML {
 
 
 	/**
-	 * n, N 絶対値の変換
+	 * Converts n, N absolute values
 	 * @param token
 	 * @return
 	 */

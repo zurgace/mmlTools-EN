@@ -8,7 +8,7 @@ import jp.fourthline.mmlTools.core.MMLTokenizer;
 
 
 /**
- * {@code "<c> -> b+"} と {@code ">b< -> c-"} を使った最適化を行います.
+ * Optimizes using {@code "<c> -> b+"} and {@code ">b< -> c-"}.
  */
 public final class BpCmOptimizer implements MMLStringOptimizer.Optimizer {
 

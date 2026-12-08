@@ -112,19 +112,19 @@ public final class MMLErrView {
 			var v = new Vector<Object>();
 			v.add(getTrackIndex()+1);
 			v.add(track.getTrackName());
-			// パート
+			// Part
 			if (partIndex >= 0) {
 				v.add(MMLTrackView.MMLPART_NAME[ partIndex ]);
 			} else {
 				v.add("-");
 			}
-			// 位置
+			// Position
 			if (tick >= 0) {
 				v.add(new Measure(score, tick).toString());
 			} else {
 				v.add("-");
 			}
-			// 区分
+			// Category
 			v.add(type.text);
 			v.add(msg);
 			return v;
@@ -132,7 +132,7 @@ public final class MMLErrView {
 	}
 
 	/**
-	 * 表示するデータを作成する.
+	 * Creates the data to display.
 	 */
 	private Vector<Vector<Object>> makeList(MMLScore score) {
 		var vErrList = score.getVerifyErr();
@@ -179,10 +179,10 @@ public final class MMLErrView {
 
 		var buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-		// 項目数表示
+		// Show the item count
 		buttonPanel.add(new JLabel(""+dataList.size()));
 
-		// コピーボタン
+		// Copy button
 		JButton tableListInfoButton = new JButton(AppResource.getImageIcon("/img/list.png"));
 		tableListInfoButton.setToolTipText(AppResource.appText("mml.output.tableListInfoButton"));
 		tableListInfoButton.setMargin(new Insets(5, 10, 5, 10));

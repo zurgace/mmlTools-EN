@@ -13,8 +13,8 @@ import java.util.List;
 import javax.swing.TransferHandler;
 
 /**
- * ファイルドロップ: 開く
- * Ctrl+ファイルドロップ: インポート
+ * File drop: open
+ * Ctrl + file drop: import
  */
 public final class FileTransferHandler extends TransferHandler {
 	private static final long serialVersionUID = 7618330769836269887L;

@@ -50,8 +50,8 @@ public enum Laf implements SettingButtonGroupItem {
 	}
 
 	/**
-	 * フォント設定の行う.
-	 * laf変更時は設定維持されているので更新不要.
+	 * Sets the fonts.
+	 * The setting is kept when the LAF changes, so no update is needed.
 	 */
 	private static void setUIFont() {
 		String fontName = AppResource.appText("ui.font");

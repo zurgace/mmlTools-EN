@@ -74,7 +74,7 @@ public final class MultiTracksVelocityChangeEditorTest extends UseLoadingDLS {
 		assertEquals("MML@bbb,,;", mmlScore.getTrack(1).getMabiMML());
 		assertEquals("MML@ccc,,;", mmlScore.getTrack(2).getMabiMML());
 
-		// 単一
+		// Single
 		table.getCheckList()[1] = true;
 		spinner.setValue(5);
 		obj.apply();
@@ -82,7 +82,7 @@ public final class MultiTracksVelocityChangeEditorTest extends UseLoadingDLS {
 		assertEquals("MML@v13bbb,,;", mmlScore.getTrack(1).getMabiMML());
 		assertEquals("MML@ccc,,;", mmlScore.getTrack(2).getMabiMML());
 
-		// 複数
+		// Multiple
 		table.getCheckList()[0] = true;
 		table.getCheckList()[1] = false;
 		table.getCheckList()[2] = true;

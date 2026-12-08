@@ -17,7 +17,7 @@ import jp.fourthline.mmlTools.core.MMLTokenizer;
 import jp.fourthline.mmlTools.optimizer.MMLStringOptimizer.Optimizer;
 
 /**
- * 代替パターンも使用する最適化.
+ * Optimization that also uses alternative patterns.
  */
 public final class OxLxFixedAltOptimizer extends OxLxFixedOptimizer {
 
@@ -43,7 +43,7 @@ public final class OxLxFixedAltOptimizer extends OxLxFixedOptimizer {
 	private final OptimizerMap altPatternMap = new OptimizerMap();
 
 	/**
-	 * 置換パターン
+	 * Replacement patterns
 	 */
 	private static final List<FixPattern> pattern = List.of(
 			new FixPattern("64", "42", "."),
@@ -96,15 +96,15 @@ public final class OxLxFixedAltOptimizer extends OxLxFixedOptimizer {
 		while ((startIndex > 0) && !MMLTokenizer.isNote(builder.charAt(--startIndex)));
 		var note1 = MMLTokenizer.noteNames(builder.substring(startIndex, lastIndex));
 
-		// &連結で同じはずだが, 違った場合は中断する.
+		// Should be the same with & joining, but abort if they differ.
 		if (!note1[0].equals(note2[0]))
 			return;
 
-		// n記号は処理しない.
+		// Don't handle the n command.
 		if (note1[0].equals("n") || note2[0].equals("n")) 
 			return;
 
-		// 休符の場合は &連結不要.
+		// No & joining needed for rests.
 		final String amp = !note1[0].equals("r") ? "&" : "";
 
 		try {
@@ -113,19 +113,19 @@ public final class OxLxFixedAltOptimizer extends OxLxFixedOptimizer {
 				var str = builder.substring(0, startIndex);
 				var m = s1.stream().filter(t -> t.getLStr().isEmpty()).map(t -> note1[0] + (t.getNeedDot() ? "."+amp : amp ) + note2[0] + t.getAltPattern()).min(Comparator.naturalOrder());
 
-				// 代替Lを使って更新.
+				// Update using the alternative L.
 				if (m.isPresent()) {
 					// L16 .... a.&a8
 					builder.delete(startIndex, lastIndex2);
 					builder.append(m.get());
 				}
 
-				// 代替LでLパターンを新規につくる.
+				// Create a new L pattern with the alternative L.
 				for (var item : s1) {
 					var pt = item.getAltPattern();
 					var altStr = item.getLStr();
 					if (altStr.isPresent()) {
-						// a4.&a4 -> l4a.a の新規
+						// New a4.&a4 -> l4a.a
 						newBuilderMap.updateMapMinLength(altStr.get(), new StringBuilder(str + "l" + altStr.get() + note1[0] + pt + amp + note2[0]));
 					} else if (!item.getNeedDot()) {
 						if (pt.endsWith(".")) {

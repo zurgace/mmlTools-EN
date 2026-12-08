@@ -9,11 +9,11 @@ import java.util.*;
 import jp.fourthline.mmlTools.core.ResourceLoader;
 
 /**
- * 作曲ランク.
+ * Composing rank.
  */
 public final class ComposeRank {
 	final private static String RESOURCE_NAME = "rank";
-	/** 作曲不可ランク */
+	/** Rank meaning the MML cannot be composed */
 	final private static ComposeRank RANK_0 = new ComposeRank(0, 0, 0, "-");
 
 	final private static ArrayList<ComposeRank> rankList = new ArrayList<>();
@@ -57,12 +57,12 @@ public final class ComposeRank {
 	private String rank = "-";
 
 	/**
-	 * MMLのランクを計算します。
-	 * @param melody MMLのメロディ
-	 * @param chord1 MMLの和音1
-	 * @param chord2 MMLの和音2
-	 * @param songEx MMLの歌
-	 * @return ランクの文字
+	 * Calculates the rank of the MML.
+	 * @param melody melody of the MML
+	 * @param chord1 harmony 1 of the MML
+	 * @param chord2 harmony 2 of the MML
+	 * @param songEx song of the MML
+	 * @return the rank text
 	 */
 	public static ComposeRank mmlRank(String melody, String chord1, String chord2, String songEx) {
 		return mmlRank( melody.length(), chord1.length(), chord2.length(), songEx.length() );

@@ -85,7 +85,7 @@ public final class PianoRollScalerTest extends UseLoadingDLS {
 		var e1 = createMouseWheelEvent(0, 0, 0, -1);
 		var e2 = createMouseWheelEvent(0, 0, 0, 1);
 
-		// 縦スクロール
+		// Vertical scroll
 		for (int i= 404; i >= 0; i -= 32) {
 			p = mouseWheelMoved(e1);
 			assertEquals(0, p.x);
@@ -119,7 +119,7 @@ public final class PianoRollScalerTest extends UseLoadingDLS {
 		obj.repaint();
 		Thread.sleep(1000);
 
-		// 横スクロール
+		// Horizontal scroll
 		assertEquals(6.0, pianoRollScaler.getScale(), 0.1);
 		for (int i = 64; i < 745; i += 64) {
 			p = mouseWheelMoved(e2);
@@ -179,7 +179,7 @@ public final class PianoRollScalerTest extends UseLoadingDLS {
 			assertEquals(i, p.x);
 		}
 
-		// 拍単位
+		// Beat units
 		pianoRollScaler.expandPianoViewWide();
 		assertEquals(1.0, pianoRollScaler.getScale(), 0.1);
 		for (int i = 96; i < 7144; i += 96) {
@@ -193,7 +193,7 @@ public final class PianoRollScalerTest extends UseLoadingDLS {
 			assertEquals(i, p.x);
 		}
 
-		// 最小単位 (6px)
+		// Minimum unit (6px)
 		pianoRollScaler.expandPianoViewWide();
 		pianoRollScaler.expandPianoViewWide();
 		assertEquals(0.5, pianoRollScaler.getScale(), 0.1);

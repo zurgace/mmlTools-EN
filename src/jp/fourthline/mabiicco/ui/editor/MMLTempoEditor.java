@@ -90,7 +90,7 @@ public final class MMLTempoEditor extends AbstractMarkerEditor<MMLTempoEvent> {
 		if (!MabiIccoProperties.getInstance().enableTempoDeleteWithConvert.get()) {
 			getEventList().remove(targetEvent);
 		} else {
-			// テンポ削除時にもTick変換のダイアログ表示をする
+			// Show the tick conversion dialog when deleting a tempo too
 			boolean ret = true;
 			int tempo = targetEvent.getTempo();
 			var dialog = new TempoInputDialog(parentFrame, tempo, false);
@@ -108,12 +108,12 @@ public final class MMLTempoEditor extends AbstractMarkerEditor<MMLTempoEvent> {
 	}
 
 	/**
-	 * テンポリストの更新を行う
-	 * @param newTempoList  新しいテンポリスト
-	 * @param targetTick    ターゲットTick
-	 * @param confirm       確認ダイアログ表示オプション
-	 * @param convertTick   tick変換オプション
-	 * @param deleteSubseq  targetTick以降のテンポを削除するオプション
+	 * Updates the tempo list
+	 * @param newTempoList  the new tempo list
+	 * @param targetTick    target tick
+	 * @param confirm       option to show a confirmation dialog
+	 * @param convertTick   tick conversion option
+	 * @param deleteSubseq  option to delete the tempos from targetTick onward
 	 */
 	boolean updateTempoList(List<MMLTempoEvent> newTempoList, int targetTick, boolean confirm, boolean convertTick, boolean deleteSubseq) {
 		List<MMLTempoEvent> list = new ArrayList<>(newTempoList);
@@ -127,7 +127,7 @@ public final class MMLTempoEditor extends AbstractMarkerEditor<MMLTempoEvent> {
 			return true;
 		}
 
-		// 複製データに対して変換実施.
+		// Convert a copy of the data.
 		int ret = JOptionPane.OK_OPTION;
 		if (confirm) {
 			var preScore = mmlManager.getMMLScore().clone();
@@ -144,7 +144,7 @@ public final class MMLTempoEditor extends AbstractMarkerEditor<MMLTempoEvent> {
 			ret = JOptionPane.showConfirmDialog(parentFrame, message, title, JOptionPane.OK_CANCEL_OPTION);
 		}
 		if (ret == JOptionPane.OK_OPTION) {
-			// 実際のデータに対して変換実施.
+			// Convert the actual data.
 			MMLTempoConverter.convert(mmlManager.getMMLScore(), list);
 			return true;
 		}
@@ -152,7 +152,7 @@ public final class MMLTempoEditor extends AbstractMarkerEditor<MMLTempoEvent> {
 	}
 
 	/**
-	 * テンポ入力用ダイアログ
+	 * Tempo input dialog
 	 */
 	private static class TempoInputDialog {
 		private final Frame parentFrame;

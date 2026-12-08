@@ -14,8 +14,8 @@ import javax.sound.midi.Receiver;
 
 
 /**
- * MIDIチャネルを拡張したメッセージ.
- * っていうか, SoftShortMessage っていうのがあるのだが。
+ * Message with an extended MIDI channel.
+ * Though there is actually something called SoftShortMessage.
  */
 public final class ExtendMessage extends ShortMessage {
 	static public boolean debug = false;
@@ -33,7 +33,7 @@ public final class ExtendMessage extends ShortMessage {
 	}
 
 	/**
-	 * ExtendMessage以外を使わないようにするレシーバのラッパ.
+	 * Receiver wrapper that ensures only ExtendMessage is used.
 	 */
 	public static final class ExtendReceiver implements Receiver {
 		private final Receiver target;
@@ -51,8 +51,8 @@ public final class ExtendMessage extends ShortMessage {
 		}
 
 		/**
-		 * 停止動作エミュレート
-		 * Note ON キャッシュより、ON = 0 送信する
+		 * Emulates stopping
+		 * Sends ON = 0 based on the Note ON cache
 		 */
 		private void allStop(int ch) {
 			for (int i = 0; i < cache.length; i++) {
@@ -108,7 +108,7 @@ public final class ExtendMessage extends ShortMessage {
 				int ch = e.getChannel();
 				int d = e.getData1();
 				if ( (cmd == ShortMessage.CONTROL_CHANGE) && (ch >= 0) && (d == 123) ) { // ch=0, all notes off
-					// シーケンサーの停止が遅い場合があるため、ch0へのallnoteOffで全chノートOFFする.
+					// The sequencer can be slow to stop, so turn off the notes on all channels with an all-notes-off to ch0.
 					allStop(ch);
 				}
 			}

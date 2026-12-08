@@ -28,13 +28,13 @@ import jp.fourthline.mmlTools.parser.MidiFile;
 import static jp.fourthline.mabiicco.AppResource.appText;
 
 /**
- * MabiIccoアプリケーションクラス (Main).
+ * MabiIcco application class (Main).
  * 
- * MMLの処理は MMLTools を使用し, DLSを読み込んで音を鳴らす部分はMIDIを使用します.
+ * MML processing uses MMLTools; loading the DLS and playing sound uses MIDI.
  * <pre>
- * 1. Midi初期化.
- * 2. DLSファイルの音源情報を読み込む. (Waveは読み込まない)
- * 3. DLSファイルがない場合は, ファイル選択のダイアログを表示する.
+ * 1. Initialize MIDI.
+ * 2. Load the instrument info from the DLS files. (The waves are not loaded)
+ * 3. If there are no DLS files, show a file selection dialog.
  * </pre>
  */
 public final class MabiIcco {
@@ -80,7 +80,7 @@ public final class MabiIcco {
 	}
 
 	private void initialize() throws Exception {
-		// 並列実行
+		// Run in parallel
 		CompletableFuture.runAsync(() -> MMLTickTable.getInstance());
 		ActionDispatcher dispatcher = ActionDispatcher.getInstance();
 
@@ -98,7 +98,7 @@ public final class MabiIcco {
 		}
 
 		if (!appProperties.useDefaultSoundBank.get()) {
-			// 内蔵音源を使わないときはMIDファイル読み込み時のProgram変換を有効にする
+			// When not using the built-in sound source, enable program conversion when reading MIDI files
 			MidiFile.enableInstPatch();
 		}
 
@@ -149,21 +149,21 @@ public final class MabiIcco {
 		boolean st = doLoadDLS.getAsBoolean();
 		while (!st) {
 			if (st == false) {
-				// DLS読み込み失敗
+				// Failed to load the DLS
 				Object args[] = { appText("start.selectDLS"), appText("start.useInternal"), appText("start.exit") };
 				var ret = JOptionPane.showOptionDialog(null, appText("start.message"), appText("start.title"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, args, args[0]);
 				if (ret == 0) {
 					if (new DLSSetupDialog(null).showDialog()) {
-						// DLSが選択されたらロードしなおす
+						// If a DLS was selected, load again
 						st = doLoadDLS.getAsBoolean();
 					}
 				} else if (ret == 1) {
-					// 内蔵音源モードに切り替える
+					// Switch to built-in sound source mode
 					appProperties.useDefaultSoundBank.set(true);
 					dls.loadingDefaultSound();
 					st = true;
 				} else if (ret == 2) {
-					// 終了する
+					// Exit
 					System.exit(0);
 				}
 			}
@@ -172,8 +172,8 @@ public final class MabiIcco {
 	}
 
 	/**
-	 * DLSファイルのロードを試みます.
-	 * @return 1つ以上のInstrumentをロードできれば true.
+	 * Tries to load the DLS files.
+	 * @return true if at least one instrument was loaded.
 	 * @throws InvalidMidiDataException
 	 * @throws IOException
 	 */
@@ -206,7 +206,7 @@ public final class MabiIcco {
 
 			properties.laf.get().update();
 
-			// MMLエラーのローカライズ設定.
+			// Set up localization of MML errors.
 			MMLException.setLocalizeFunc(t -> appText(t));
 
 			new MabiIcco(args).start();

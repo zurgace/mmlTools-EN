@@ -12,11 +12,11 @@ import java.util.Map;
 import jp.fourthline.mmlTools.core.MMLTokenizer;
 
 /**
- * OxLx機能拡張
+ * OxLx extension
  */
 public class OxLxFixedOptimizer extends OxLxOptimizer {
 	/**
-	 * 置換パターン用レコード
+	 * Record for replacement patterns
 	 */
 	protected static final class FixPattern {
 		private final String lStr;
@@ -48,7 +48,7 @@ public class OxLxFixedOptimizer extends OxLxOptimizer {
 	}
 
 	/**
-	 * 置換パターン
+	 * Replacement patterns
 	 */
 	private static final List<FixPattern> pattern = List.of(
 			new FixPattern("32", "r16.", "rrr"),
@@ -60,7 +60,7 @@ public class OxLxFixedOptimizer extends OxLxOptimizer {
 	}
 
 	/**
-	 * l2c&c4. -> l2c.l8c のパターンをつくる
+	 * Creates the l2c&c4. -> l2c.l8c pattern
 	 */
 	@Override
 	protected void extendPatternBuilder(Map<String, StringBuilder> newBuilderMap, String minString, String noteName, String lenString, int insertBack) {

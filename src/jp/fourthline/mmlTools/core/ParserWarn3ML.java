@@ -6,7 +6,7 @@ package jp.fourthline.mmlTools.core;
 
 
 /**
- * MML for Mabinogi 解析注意報
+ * MML for Mabinogi parse warning
  * @author たんらる
  */
 public final class ParserWarn3ML extends Exception {

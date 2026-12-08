@@ -14,7 +14,7 @@ import javax.swing.SwingUtilities;
 import jp.fourthline.mabiicco.MabiIccoProperties;
 
 /**
- * MMLEditorの編集状態と振る舞い.
+ * Edit states and behavior of the MMLEditor.
  */
 enum EditMode {
 	SELECT {
@@ -35,7 +35,7 @@ enum EditMode {
 				boolean partSwitch = MabiIccoProperties.getInstance().activePartSwitch.get();
 				EditMode next = INSERT;
 				if (context.onExistNote(startPoint)) {
-					// ノート上であれば、ノートを選択状態にする. 複数選択判定も.
+					// If on a note, select it. Also handles multiple selection.
 					if (context.selectNoteByPoint(startPoint, e.getModifiersEx())) {
 						if (context.isEditLengthPosition(startPoint)) {
 							next = LENGTH;
@@ -46,7 +46,7 @@ enum EditMode {
 						next = SELECT;
 					}
 				} else if (partSwitch && context.selectTrackOnExistNote(startPoint)) {
-					// アクティブパートを変更したときには単一選択のみ.
+					// When the active part has changed, single selection only.
 					context.selectNoteByPoint(startPoint, 0);
 					next = SELECT;
 				}
@@ -74,7 +74,7 @@ enum EditMode {
 	INSERT {
 		@Override
 		public void pressEvent(IEditContext context, MouseEvent e) {
-			// 右クリックで、編集キャンセル
+			// Right-click cancels the edit
 			if (SwingUtilities.isRightMouseButton(e)) {
 				context.selectNoteByPoint(null, 0);
 				context.changeState(SELECT).executeEvent(context, e);
@@ -82,24 +82,24 @@ enum EditMode {
 		}
 		@Override
 		public void enter(IEditContext context) {
-			// 新規ノート, 作成したノートを選択.
+			// New note; select the created note.
 			context.newMMLNoteAndSelected(startPoint);
 		}
 		@Override
 		public void executeEvent(IEditContext context, MouseEvent e) {
-			// 選択中のNote、Note長を更新.
+			// Update the selected note and its length.
 			context.updateSelectedNoteAndTick(e.getPoint(), true, !e.isControlDown());
 		}
 		@Override
 		public void exit(IEditContext context) {
-			// ノート選択を解除.
+			// Clear the note selection.
 			context.applyEditNote(false);
 		}
 	},
 	MOVE {
 		@Override
 		public void pressEvent(IEditContext context, MouseEvent e) {
-			// 右クリックで、編集キャンセル
+			// Right-click cancels the edit
 			if (SwingUtilities.isRightMouseButton(e)) {
 				context.cancelEdit();
 				context.changeState(SELECT).executeEvent(context, e);
@@ -107,26 +107,26 @@ enum EditMode {
 		}
 		@Override
 		public void enter(IEditContext context) {
-			// 移動前の選択ノートリストをdetachする.
+			// Detach the selected notes before moving.
 			context.detachSelectedMMLNote();
 		}
 		@Override
 		public void executeEvent(IEditContext context, MouseEvent e) {
-			// 選択中のNoteを移動
+			// Move the selected notes
 			boolean shiftOption = e.isShiftDown();
 			boolean ctrlOption = e.isControlDown();
 			context.moveSelectedMMLNote(startPoint, e.getPoint(), shiftOption, !ctrlOption, ctrlOption, !shiftOption && ctrlOption);
 		}
 		@Override
 		public void exit(IEditContext context) {
-			// 編集後のノートを登録する.（選択状態維持）
+			// Commit the edited notes. (keeps the selection)
 			context.applyEditNote(true);
 		}
 	},
 	LENGTH {
 		@Override
 		public void pressEvent(IEditContext context, MouseEvent e) {
-			// 右クリックで、編集キャンセル
+			// Right-click cancels the edit
 			if (SwingUtilities.isRightMouseButton(e)) {
 				context.cancelEdit();
 				context.changeState(SELECT).executeEvent(context, e);
@@ -134,21 +134,21 @@ enum EditMode {
 		}
 		@Override
 		public void enter(IEditContext context) {
-			// 単音選択
+			// Single note selection
 //			context.selectNoteByPoint(null, 0);
 //			context.selectNoteByPoint(startPoint, 0);
-			// 編集前の選択ノートリストをdetachする.
+			// Detach the selected notes before editing.
 			context.detachSelectedMMLNote();
 		}
 		@Override
 		public void executeEvent(IEditContext context, MouseEvent e) {
-			// 選択中のNote長を更新.（Noteは更新しない）
+			// Update the length of the selected notes. (The notes themselves are not updated)
 //			context.updateSelectedNoteAndTick(e.getPoint(), false, !e.isControlDown());
 			context.editLengthSelectedMMLNote(startPoint, e.getPoint(), !e.isControlDown());
 		}
 		@Override
 		public void exit(IEditContext context) {
-			// ノート選択を解除.
+			// Clear the note selection.
 			context.applyEditNote(false);
 		}
 	},
@@ -169,12 +169,12 @@ enum EditMode {
 					context.detachSelectedMMLNote();
 				}
 			}
-			// 範囲選択.
+			// Area selection.
 			context.areaSelectingAction(startPoint, e.getPoint());
 		}
 		@Override
 		public void exit(IEditContext context) {
-			// 範囲選択反映.
+			// Apply the area selection.
 			context.applyAreaSelect();
 		}
 	},

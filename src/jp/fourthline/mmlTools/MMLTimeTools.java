@@ -12,7 +12,7 @@ import jp.fourthline.mmlTools.core.MMLException;
 
 
 /**
- * マビノギでの演奏時間
+ * Playing time in Mabinogi
  * @author たんらる
  *
  */
@@ -20,17 +20,17 @@ public class MMLTimeTools extends MMLTools {
 	public final static int CHECK_RANGE_N = 5;
 
 	/**
-	 * 音域チェックテーブル
-	 * リュート
-	 * O1e～O7e  　(16 @ 88)
-	 * フルート
-	 * O4c～O6b  (48 @ 83)
-	 * ホイッスル
-	 * O5c～O7e  (60 @ 88)
-	 * シャリュモー
-	 * O2c～O4b  (24 @ 59)
-	 * チューバ
-	 * O1c～O4b  (12 @ 59)
+	 * Pitch range check table
+	 * Lute
+	 * O1e-O7e    (16 @ 88)
+	 * Flute
+	 * O4c-O6b  (48 @ 83)
+	 * Whistle
+	 * O5c-O7e  (60 @ 88)
+	 * Chalumeau
+	 * O2c-O4b  (24 @ 59)
+	 * Tuba
+	 * O1c-O4b  (12 @ 59)
 	 */
 	final private int[] minTable = {
 			16, 48, 60, 24, 12
@@ -57,9 +57,9 @@ public class MMLTimeTools extends MMLTools {
 			result[i] = true;
 		}
 
-		// 楽器ごとの音域チェック
+		// Pitch range check for each instrument
 		for (int tableIndex = 0; tableIndex < minTable.length; tableIndex++) {
-			// パートごとの音域チェック
+			// Pitch range check for each part
 			for (int i = 0; i < parser.length; i++) {
 				int min = parser[i].getMinNote();
 				int max = parser[i].getMaxNote();

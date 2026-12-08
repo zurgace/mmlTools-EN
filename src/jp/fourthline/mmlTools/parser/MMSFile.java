@@ -16,12 +16,12 @@ import jp.fourthline.mmlTools.Marker;
 import jp.fourthline.mmlTools.core.ResourceLoader;
 
 /**
- * まきまびしーくさんのファイルフォーマットを扱います.
+ * Handles the Maki-MabiSeq file format.
  */
 public final class MMSFile extends AbstractMMLParser {
 	private static final String PATCH_NAME = "mms_instPatch";
 
-	/* MMS->programへの変換テーブル */
+	/* MMS -> program conversion table */
 	private static final int[] mmsInstTable = {
 		0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 
 		10, 11, 12, 13, 14, 15, 16, 17, 65, 66, 
@@ -33,7 +33,7 @@ public final class MMSFile extends AbstractMMLParser {
 		try {
 			ResourceBundle instPatch = ResourceBundle.getBundle(PATCH_NAME, new ResourceLoader());
 
-			// パッチファイルがある場合は、変換テーブルを更新します.
+			// If there is a patch file, update the conversion table.
 			for (String key : instPatch.keySet()) {
 				String newInst = instPatch.getString(key).replaceAll("#.*", "");
 				int keyInt = Integer.parseInt(key.trim());
@@ -61,7 +61,7 @@ public final class MMSFile extends AbstractMMLParser {
 			String sectionName = section.getName();
 
 			if ( sectionName.matches("\\[part[0-9]+\\]") ) {
-				/* MMLパート */
+				/* MML part */
 				System.out.println("part");
 				MMLTrack track = parseMMSPart(section.getContents());
 				System.out.println(track.getOriginalMML());
@@ -78,9 +78,9 @@ public final class MMSFile extends AbstractMMLParser {
 	}
 
 	/**
-	 * mmsファイルのinstrument値は、DLSのものではないので変換を行います.
+	 * The instrument values in mms files aren't DLS values, so they are converted.
 	 * @param mmsInst
-	 * @return DLSのprogram値
+	 * @return the DLS program value
 	 */
 	private int convertInstProgram(int mmsInst) {
 		return mmsInstTable[mmsInst];

@@ -77,19 +77,19 @@ public final class ActionDispatcherTest extends UseLoadingDLS {
 	public void test_changeAction() {
 		obj.setMainFrame(new MainFrame(obj, obj)).initialize();
 
-		// ノート高さ表示変更
+		// Change the note height display
 		assertEquals(PianoRollView.NoteHeight.H8, properties.pianoRollNoteHeight.get());
 		Supplier<PianoRollView.NoteHeight> s1 = () -> PianoRollView.NoteHeight.H12;
 		obj.actionPerformed(new ActionEvent(s1, ActionEvent.ACTION_PERFORMED, ActionDispatcher.CHANGE_ACTION));
 		assertEquals(PianoRollView.NoteHeight.H12, properties.pianoRollNoteHeight.get());
 
-		// 音階表示の変更
+		// Change the scale display
 		assertEquals(ScaleColor.C_MAJOR, properties.scaleColor.get());
 		Supplier<ScaleColor> s2 = () -> ScaleColor.Eb_MAJOR;
 		obj.actionPerformed(new ActionEvent(s2, ActionEvent.ACTION_PERFORMED, ActionDispatcher.CHANGE_ACTION));
 		assertEquals(ScaleColor.Eb_MAJOR, properties.scaleColor.get());
 
-		// 音源環境の変更
+		// Change the sound source environment
 		assertEquals(SoundEnv.MABINOGI, properties.soundEnv.get());
 		Supplier<SoundEnv> s3 = () -> SoundEnv.ARCHEAGE;
 		obj.actionPerformed(new ActionEvent(s3, ActionEvent.ACTION_PERFORMED, ActionDispatcher.CHANGE_ACTION));

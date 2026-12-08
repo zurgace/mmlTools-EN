@@ -64,7 +64,7 @@ public final class PianoRollScaler implements MouseWheelListener {
 	}
 
 	/**
-	 * 再生時は, 再生位置を基準に拡大/縮小する
+	 * During playback, zooms in/out around the playback position
 	 * @param f
 	 */
 	private void scalePlayPosition(IntConsumer f) {
@@ -79,8 +79,8 @@ public final class PianoRollScaler implements MouseWheelListener {
 	}
 
 	/**
-	 * ピアノロールビューの表示を1段階拡大します.
-	 * @param xOffset 拡大基準
+	 * Zooms the piano roll view in by one step.
+	 * @param xOffset zoom anchor
 	 */
 	public void expandPianoViewWide(int xOffset) {
 		if (viewScaleIndex+1 < viewScaleTable.length) {
@@ -90,8 +90,8 @@ public final class PianoRollScaler implements MouseWheelListener {
 	}
 
 	/**
-	 * ピアノロールビューの表示を1段階縮小します.
-	 * @param xOffset 縮小基準
+	 * Zooms the piano roll view out by one step.
+	 * @param xOffset zoom anchor
 	 */
 	public void reducePianoViewWide(int xOffset) {
 		if (viewScaleIndex-1 >= 0) {
@@ -110,16 +110,16 @@ public final class PianoRollScaler implements MouseWheelListener {
 		JViewport viewport = scrollPane.getViewport();
 		Point p = viewport.getViewPosition();
 
-		// 拡大/縮小したときの表示位置を調整します.
+		// Adjust the view position after zooming.
 		p.x = (int)((p.x + xOffset) * scale1 / scale2) - xOffset;
 		parent.repaint();
-		scrollPaneList.forEach(t -> t.getViewport().updateUI());  // ちらつき防止
+		scrollPaneList.forEach(t -> t.getViewport().updateUI());  // prevents flicker
 		viewport.setViewPosition(p);
 
-		// 拡大/縮小したときの位置を通知する
+		// Notify the position after zooming
 		repositionNotify.forEach(c -> c.changeScale(p.x + xOffset));
 
-		// 表示位置が正しい値になっていない場合がある問題の対策.
+		// Workaround for the view position sometimes being wrong.
 		UIUtils.viewportSetPositionWorkaround(viewport, p);
 	}
 
@@ -128,7 +128,7 @@ public final class PianoRollScaler implements MouseWheelListener {
 	}
 
 	/**
-	 * マウスホイール横スクロール量
+	 * Mouse wheel horizontal scroll amount
 	 */
 	public enum MouseScrollWidth implements SettingButtonGroupItem {
 		AUTO {
@@ -180,14 +180,14 @@ public final class PianoRollScaler implements MouseWheelListener {
 		JViewport viewport = scrollPane.getViewport();
 		Point p = viewport.getViewPosition();
 
-		// 横方向の移動
+		// Horizontal movement
 		var score = mmlManager.getMMLScore();
 		int delta = MabiIccoProperties.getInstance().mouseScrollWidth.get().getDelta(score, viewport, pianoRollView);
 		p.x += (rotation > 0) ? delta : -delta;
 		p.x = Math.min(Math.max(0, p.x), pianoRollView.getWidth() - viewport.getWidth());
 		viewport.setViewPosition(p);
 
-		// 表示位置が正しい値になっていない場合がある問題の対策.
+		// Workaround for the view position sometimes being wrong.
 		UIUtils.viewportSetPositionWorkaround(viewport, p);
 
 		parent.repaint();
@@ -197,7 +197,7 @@ public final class PianoRollScaler implements MouseWheelListener {
 		JViewport viewport = scrollPane.getViewport();
 		Point p = viewport.getViewPosition();
 
-		// 縦方向の移動
+		// Vertical movement
 		int delta = pianoRollView.getNoteHeight() * 2;
 		p.y += (rotation > 0) ? delta : -delta;
 		p.y = Math.min(Math.max(0, p.y + ((rotation > 0) ? delta : -delta)), pianoRollView.getHeight() - viewport.getHeight());
@@ -213,20 +213,20 @@ public final class PianoRollScaler implements MouseWheelListener {
 			int x = e.getX() - sc.getViewport().getBounds().x;
 
 			if (e.isAltDown() && !e.isControlDown() && !e.isShiftDown()) {
-				// 編集アクションの実行
+				// Run the edit action
 				editState.notesModifyVelocity(e.getPoint(), rotation < 0);
 			} else if (!e.isAltDown() && e.isControlDown() && !e.isShiftDown()) {
-				// 幅の拡大縮小
+				// Zoom the width
 				if (rotation < 0) {
 					expandPianoViewWide( x );
 				} else {
 					reducePianoViewWide( x );
 				}
 			} else if (!e.isAltDown() && !e.isControlDown() && e.isShiftDown()) {
-				// 横方向の移動
+				// Horizontal movement
 				scrollH(rotation);
 			} else {
-				// 縦方向の移動
+				// Vertical movement
 				scrollV(rotation);
 			}
 		}

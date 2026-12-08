@@ -14,9 +14,9 @@ import jp.fourthline.mabiicco.ui.SettingButtonGroupItem;
 import jp.fourthline.mmlTools.MMLNoteEvent;
 
 /**
- * 複数のMMLNoteEventリストから, MIDIトラック用リストに変換する.
- *   マビノギ内の演奏とは若干ちがうけど！（気にしない
- *   TODO: 再生方式の完全な変更が必要.
+ * Converts multiple MMLNoteEvent lists into a list for a MIDI track.
+ *   It differs slightly from how Mabinogi plays it! (never mind)
+ *   TODO: the playback method needs a complete overhaul.
  */
 public final class MMLMidiTrack {
 	private final InstClass inst;
@@ -51,7 +51,7 @@ public final class MMLMidiTrack {
 		int targetTick = addEvent.getTickOffset();
 		int targetIndex = 0;
 
-		// アタック遅延補正分
+		// Attack delay correction
 		if (attackDelayCorrect != 0) {
 			targetTick += attackDelayCorrect;
 			if (targetTick < 0) {
@@ -119,21 +119,21 @@ public final class MMLMidiTrack {
 
 		int targetTick = addEvent.getTickOffset();
 
-		// 前の音との重複修正
+		// Fix the overlap with the previous note
 		if ( targetIndex > 0 ) {
 			MMLNoteEvent prevEvent = noteEventList.get( targetIndex - 1 );
 			if (addEvent.getNote() == prevEvent.getNote()) {
 				if ( prevEvent.getTickOffset() == targetTick ) {
-					/* 音量はテンポの有無でどちらかのノートの設定になるが対応しない */
+					/* The velocity would come from one note or the other depending on whether there is a tempo, but that isn't handled */
 					if (prevEvent.getTick() >= addEvent.getTick()) {
 						noteEventList.get(targetIndex-1).setTick(addEvent.getTick());
 					}
 					return null;
 
-					// 2021/09/18 テンポを和音出力し、ゲーム内の鳴り方もかわったようなので以下コードは使用しない
-					// 開始位置が同じときには, 後発音で更新する.
-					// 前の音とテンポ指定がある場合は元あったノートのまま.
-					// 後発音が V0 の場合は l64音に更新する.
+					// 2021/09/18 Tempo is now output to the harmonies and the in-game sound seems to have changed, so the code below is no longer used
+					// When the start positions are the same, update with the later note.
+					// If there is a tempo command with the previous note, keep the original note.
+					// If the later note is V0, update it to an l64 note.
 //					if (!MMLTempoEvent.searchEqualsTick(tempoList, targetTick)) {
 //						if (addEvent.getVelocity() == 0) {
 //							prevEvent.setTick(MMLTicks.minimumTick());
@@ -152,7 +152,7 @@ public final class MMLMidiTrack {
 			}
 		}
 
-		// 後ろの音との重複修正
+		// Fix the overlap with the following note
 		if ( targetIndex < noteEventList.size() ) {
 			MMLNoteEvent nextEvent = noteEventList.get( targetIndex );
 			trimOverlapNote(addEvent, nextEvent);

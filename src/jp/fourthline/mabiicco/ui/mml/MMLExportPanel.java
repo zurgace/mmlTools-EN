@@ -59,7 +59,7 @@ public final class MMLExportPanel extends JPanel implements ActionListener {
 	private final JCheckBox allowNopt = new JCheckBox(AppResource.appText("mml.export.options.allowNopt"));
 
 	/**
-	 * エクスポートパネルを生成する
+	 * Creates the export panel
 	 * @param parentFrame
 	 * @param score
 	 * @param mmlManager
@@ -147,7 +147,7 @@ public final class MMLExportPanel extends JPanel implements ActionListener {
 		add(p, BorderLayout.CENTER);
 		add(wP, BorderLayout.NORTH);
 
-		// 初回更新
+		// Initial update
 		updateText();
 	}
 
@@ -204,7 +204,7 @@ public final class MMLExportPanel extends JPanel implements ActionListener {
 
 			parentFrame.repaint();
 
-			// 出力できるものがない場合は出力系ボタンを無効にする
+			// Disable the output buttons if there is nothing to output
 			boolean b = (outputText.length() > 0) && valid;
 			fileExportButton.setEnabled(b);
 			copyButton.setEnabled(b);
@@ -240,7 +240,7 @@ public final class MMLExportPanel extends JPanel implements ActionListener {
 	}
 
 	/**
-	 * ダイアログを表示する.
+	 * Shows the dialog.
 	 */
 	public void showDialog() {
 		dialog.getContentPane().add(this);

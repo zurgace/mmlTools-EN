@@ -16,7 +16,7 @@ import java.util.ResourceBundle;
 import java.util.ResourceBundle.Control;
 
 /**
- * properties/ 配下のリソースファイルをUTF-8で読み取る.
+ * Reads the resource files under properties/ as UTF-8.
  */
 public final class ResourceLoader extends Control {
 	@Override

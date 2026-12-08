@@ -7,7 +7,7 @@ package jp.fourthline.mmlTools.core;
 import jp.fourthline.mmlTools.MMLNoteEvent;
 
 /**
- * 打楽器モーション補正の休符作成用
+ * For creating rests with percussion motion correction
  */
 public class MMLRestTicks extends MMLTicks {
 
@@ -49,7 +49,7 @@ public class MMLRestTicks extends MMLTicks {
 	}
 
 	/**
-	 * 打楽器モーション補正ありで休符のMML文字列を作成する.
+	 * Creates the rest MML string with percussion motion correction.
 	 * @param tempo
 	 * @return
 	 * @throws MMLException
@@ -88,14 +88,14 @@ public class MMLRestTicks extends MMLTicks {
 	}
 
 	/**
-	 * V0置換を行ったかどうか
+	 * Whether V0 replacement was done
 	 */
 	public boolean isReplaced() {
 		return replaced;
 	}
 
 	/**
-	 * 最後の文字に対してV0置換を行ったかどうか。次がテンポ指定ならテンポでのV0置換不要。
+	 * Whether V0 replacement was done on the last character. If a tempo command follows, no V0 replacement is needed for the tempo.
 	 */
 	public boolean isLastReplaced() {
 		return lastReplaced;

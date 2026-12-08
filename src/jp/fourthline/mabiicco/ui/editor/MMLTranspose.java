@@ -24,7 +24,7 @@ import jp.fourthline.mabiicco.ui.UIUtils;
 public final class MMLTranspose extends AbstractNumberDialogAction {
 
 	/**
-	 * 2回目以降も前回の設定値を引き継ぐようにしたいため, staticで作成.
+	 * Static so that the previous setting carries over to later uses.
 	 */
 	private static int selectedIndex = 0;
 	private static final List<RangeMode> modeList;
@@ -32,7 +32,7 @@ public final class MMLTranspose extends AbstractNumberDialogAction {
 	static {
 		List<RangeMode> list = Arrays.asList(RangeMode.values());
 
-		// デフォルトをALL_TRACKにするため, 逆順に.
+		// Reverse the order so that the default is ALL_TRACK.
 		Collections.reverse(list);
 		modeList = list;
 	}
@@ -41,7 +41,7 @@ public final class MMLTranspose extends AbstractNumberDialogAction {
 	private final IMMLManager mmlManager;
 
 	/**
-	 * 移調を行うダイアログを作成する.
+	 * Creates the transpose dialog.
 	 * @param parentFrame
 	 * @param mmlManager
 	 */
@@ -82,7 +82,7 @@ public final class MMLTranspose extends AbstractNumberDialogAction {
 		mode.action(mmlManager, (trackIndex, partIndex) -> {
 			var track = mmlManager.getMMLScore().getTrack(trackIndex);
 
-			// 移調ができる楽器の種類かを確認. 通常の打楽器は不可, シロフォンは可能.
+			// Check whether the instrument type can be transposed. Normal percussion can't; the xylophone can.
 			if (MabiDLS.getInstance().getInstByProgram(track.getProgram()).getType().allowTranspose()) {
 				var part = track.getMMLEventAtIndex(partIndex);
 				part.transpose(v);

@@ -28,13 +28,13 @@ public final class MMLTrack implements Serializable, Cloneable {
 	public static final int NO_CHORUS = -1;
 	public static final int EXCLUDE_SONG = -2;
 
-	/** program番号から和音へのテンポ出力が可能かどうかの判定を行うためのFunction */
+	/** Function that decides from the program number whether tempo can be output to the harmony parts */
 	private static IntFunction<Boolean> tempoAllowChordPartFunction = t -> true;
 	public static void setTempoAllowChordPartFunction(IntFunction<Boolean> f) {
 		tempoAllowChordPartFunction = f;
 	}
 
-	/** program番号から打楽器モーション用の休符処理をするかどうかの判定を行うためのFunction */
+	/** Function that decides from the program number whether to apply the rest handling for percussion motion */
 	public static IntFunction<Boolean> percussionMotionFix = t -> false;
 	public static void setPercussionMotionFixFunction(IntFunction<Boolean> f) {
 		percussionMotionFix = f;
@@ -52,13 +52,13 @@ public final class MMLTrack implements Serializable, Cloneable {
 	private boolean visible = true;
 
 	// start offset function
-	private int commonStartOffset = 0;      // 共通の開始位置
-	private int startDelta = 0;             // 楽器部の開始位置delta
-	private int startSongDelta = 0;         // 歌部の開始位置delta
-	private int attackDelayCorrect = 0;     // 楽器部のアタック遅延補正
-	private int attackSongDelayCorrect = 0; // 歌部のアタック遅延補正
+	private int commonStartOffset = 0;      // common start position
+	private int startDelta = 0;             // start position delta of the instrument section
+	private int startSongDelta = 0;         // start position delta of the song section
+	private int attackDelayCorrect = 0;     // attack delay correction for the instrument section
+	private int attackSongDelayCorrect = 0; // attack delay correction for the song section
 
-	// Nコマンド無効化オプション
+	// Option to disable the N command
 	private boolean disableNopt = false;
 
 	// for MML input
@@ -67,16 +67,16 @@ public final class MMLTrack implements Serializable, Cloneable {
 	// for MML output
 	private final MMLText mabiMML = new MMLText();
 
-	// コーラスオプション (楽器＋歌）
-	private int songProgram = NO_CHORUS;  // コーラスを使用しない.
+	// Chorus option (instrument + song)
+	private int songProgram = NO_CHORUS;  // Don't use chorus.
 
-	// 64bit mabi 合奏ズレ補正
+	// 64-bit mabi ensemble gap correction
 	private boolean fix64Tempo = false;
 
-	// テンポをメロディに限定するオプション (フリースタイルジャム用)
+	// Option to limit tempo to the melody (for freestyle jam)
 	private boolean optTempoOnlyMelody = false;
 
-	// インポートしたデータ: ドラム変換を多重実行したときに変換対象にするデータ.
+	// Imported data: the data to convert when drum conversion is run repeatedly.
 	private String importedData;
 
 	public MMLTrack() {
@@ -107,7 +107,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 
 	public MMLTrack setMML(String mml, boolean delayOption) {
 		if (mml.indexOf('\n') >= 0) {
-			// ゲーム内からコピーされたフォーマットを読む.
+			// Read the format copied from inside the game.
 			String[] parts = mml.split("\n", 8);
 			boolean invalidFormat = false;
 			if (parts.length == 7) {
@@ -176,8 +176,8 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 出力用のMMLランク
-	 * @return　フォーマット済みRank文字列
+	 * MML rank for output
+	 * @return formatted rank string
 	 */
 	public String mmlRankFormat() {
 		mabiMML.setExcludeSongPart(isExcludeSongPart());
@@ -185,8 +185,8 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 出力用のMMLを取得する.
-	 * @return　各パートのMML文字列
+	 * Gets the MML for output.
+	 * @return MML string for each part
 	 */
 	public String[] getMabiMMLArray() {
 		String[] mml = new String[ PART_COUNT ];
@@ -296,13 +296,13 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 64bit mabinogi 環境における合奏ズレを補正する
-	 * 開始テンポと終了テンポが異なる場合に、MML最終位置に開始テンポを追加する. （和音パートへも許可）
+	 * Corrects the ensemble gap in the 64-bit Mabinogi client
+	 * If the start and end tempos differ, appends the start tempo at the end of the MML. (Also allowed for the harmony parts)
 	 * @param mml
 	 * @return
 	 */
 	private String[] fix64Tempo(String mml[]) {
-		// 楽器パート処理.
+		// Instrument part handling.
 		int firstTempo = MMLTempoEvent.searchOnTick(globalTempoList, commonStartOffset + startDelta);
 		int tick = MMLEventList.maxEndTick(mmlParts.subList(0, 3));
 		int endTempo = MMLTempoEvent.searchOnTick(globalTempoList, tick - 1);
@@ -316,7 +316,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 			}
 		}
 
-		// 歌パート処理.
+		// Song part handling.
 		int firstSongTempo = MMLTempoEvent.searchOnTick(globalTempoList, commonStartOffset + startSongDelta);
 		var songLastNote = mmlParts.get(3).getLastNote();
 		if (songLastNote != null) {
@@ -329,7 +329,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * テンポなしでMMLデータを作成する.
+	 * Creates MML data without tempo.
 	 * @return
 	 * @throws MMLExceptionList
 	 */
@@ -372,11 +372,11 @@ public final class MMLTrack implements Serializable, Cloneable {
 
 		logger.setEnable(true);
 		/*
-		 * tailFixはMusicQアップデートで不要になりました. 2017/01/07
+		 * tailFix became unnecessary with the MusicQ update. 2017/01/07
 		 */
 		String[] mmlStrings = (optTempoOnlyMelody) ? getMMLStrings(false, true) : getMMLStringsMusicQ();
 
-		// 64ビットクライアントにより、合奏ズレが発生している向けの補正機能. 2023/02/05
+		// Correction for the ensemble gap caused by the 64-bit client. 2023/02/05
 		if (fix64Tempo) {
 			mmlStrings = fix64Tempo(mmlStrings);
 		}
@@ -393,12 +393,12 @@ public final class MMLTrack implements Serializable, Cloneable {
 		for (int i = 0; i < count; i++) {
 			boolean pix = mabiTempo && percussionMotionFix.apply(program) && (i == 0);
 			int startOffset = mabiTempo ? getStartOffsetforMabiMML(i) : getStartOffset(i);
-			// メロディパートのMML更新（テンポ, tickLengthにあわせる.
+			// Update the melody part MML (match the tempo and tickLength)
 			MMLEventList eventList = mmlParts.get(i);
 			boolean isPrimaryTempoPart = (i == 0) || (i == 3);
 			try {
 				if ( isPrimaryTempoPart ) {
-					// part0 の場合, 1,2のパート情報を渡す
+					// For part0, pass the info of parts 1 and 2
 					List<MMLEventList> relationPart = (i == 0) ? mmlParts.subList(1, 3) : null;
 					mml[i] = MMLBuilder.create(eventList, startOffset, pix).setLogger(logger).toMMLString(true, mabiTempo, relationPart);
 				} else {
@@ -411,14 +411,14 @@ public final class MMLTrack implements Serializable, Cloneable {
 		if (!errList.isEmpty()) {
 			throw new MMLExceptionList(errList);
 		}
-		if (tailFix) { // 終端補正
+		if (tailFix) { // end correction
 			try {
 				mml[0] = tailFix(mml[0], mml[1], mml[2]);
 			} catch (MMLException e) {
 				e.printStackTrace();
 			}
 		}
-		// for mabi MML, メロディ～和音2 までがカラの時にはメロディパートもカラにする.
+		// for mabi MML, when Melody through Harmony 2 are all empty, make the melody part empty too.
 		if ( mabiTempo && mmlParts.get(0).getMMLNoteEventList().isEmpty() && mml[1].equals("") && mml[2].equals("") ) {
 			mml[0] = "";
 		}
@@ -426,7 +426,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 			if (mabiTempo) {
 				mml[i] = mabiMMLOptimizeFunc.apply(new MMLStringOptimizer(mml[i]).setDisableNopt(disableNopt));
 			} else {
-				// 内部データ向けは旧アルゴリズムを使用する.
+				// Use the old algorithm for internal data.
 				mml[i] = new MMLStringOptimizer(mml[i]).toString();
 			}
 		}
@@ -458,9 +458,9 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 最適化前のMML列を取得する.
-	 * TODO: 別クラスでもいいかも？
-	 * @param allowTempoChord   テンポを和音パートに出力許可するか
+	 * Gets the MML strings before optimization.
+	 * TODO: maybe this belongs in a separate class?
+	 * @param allowTempoChord   whether tempo may be output to the harmony parts
 	 * @return
 	 * @throws MMLExceptionList 
 	 */
@@ -473,7 +473,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 
 		for (int i = 0; i < count; i++) {
 			boolean pix = percussionMotionFix.apply(program) && (i == 0);
-			// メロディパートのMML更新（テンポ, tickLengthにあわせる.
+			// Update the melody part MML (match the tempo and tickLength)
 			MMLEventList eventList = mmlParts.get(i);
 			if (i == 3) {
 				localTempoList = new LinkedList<>(globalTempoList);
@@ -490,7 +490,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 			throw new MMLExceptionList(errList);
 		}
 
-		// for mabi MML, メロディ～和音2 までがカラの時にはメロディパートもカラにする.
+		// for mabi MML, when Melody through Harmony 2 are all empty, make the melody part empty too.
 		if ( mmlParts.get(0).getMMLNoteEventList().isEmpty() && mml[1].equals("") && mml[2].equals("") ) {
 			mml[0] = "";
 		}
@@ -498,7 +498,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * MusicQ以降用のMabinogi用MML生成.
+	 * Generates Mabinogi MML for MusicQ and later.
 	 * @return
 	 * @throws MMLExceptionList 
 	 */
@@ -528,10 +528,10 @@ public final class MMLTrack implements Serializable, Cloneable {
 		double mmlTime = partTrack.getMabinogiTime();
 		int tick = (int)(totalTick - new MMLEventList(s).getTickLength());
 		if (playTime > mmlTime) {
-			// スキルが演奏の途中で止まるのを防ぎます.
+			// Prevents the skill from stopping in the middle of the performance.
 			s += new MMLTicks("r", tick, false).toMMLText();
 		} else if (playTime < mmlTime) {
-			// 演奏が終ってスキルが止まらないのを防ぎます.
+			// Prevents the skill from failing to stop after the performance ends.
 			if (tick > 0) {
 				s += new MMLTicks("r", tick, false).toMMLText() + "v0c64";
 			}
@@ -542,8 +542,8 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * MMLの演奏時間を取得する.
-	 * @return 時間（秒）
+	 * Gets the MML playing time.
+	 * @return time (seconds)
 	 */
 	public double getPlayTime() {
 		int totalTick = (int)getMaxTickLength();
@@ -552,9 +552,9 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}	
 
 	/**
-	 * マビノギでの演奏スキル時間を取得する.
-	 * <p>演奏時間  － 0.6秒 ＜ スキル時間 であれば、切れずに演奏される</p>
-	 * @return 時間（秒）
+	 * Gets the performance skill time in Mabinogi.
+	 * <p>If playing time - 0.6 sec &lt; skill time, it plays without being cut off</p>
+	 * @return time (seconds)
 	 */
 	public double getMabinogiTime() {
 		double[] partTime = new double[mmlParts.size()];
@@ -610,11 +610,11 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * 各種オフセット変更にともなうシフト処理を行う.
-	 * 対応するNoteもシフトする
-	 * @param delta   オフセット変更量
-	 * @param inst　　　　楽器部をシフトするかどうか
-	 * @param song     歌部をシフトするかどうか
+	 * Shifts events in response to offset changes.
+	 * The corresponding notes are shifted too
+	 * @param delta   amount of the offset change
+	 * @param inst    whether to shift the instrument section
+	 * @param song     whether to shift the song section
 	 */
 	public void updateStartOffsetNoteEvents(int delta, boolean inst, boolean song) {
 		int size = mmlParts.size();
@@ -622,14 +622,14 @@ public final class MMLTrack implements Serializable, Cloneable {
 			if ( (inst && (i >= 0) && (i <= 2)) || (song && (i == 3)) ) {
 				var part = mmlParts.get(i).getMMLNoteEventList();
 				part.forEach(note -> note.setTickOffset(note.getTickOffset() + delta));
-				// マイナスになったら消す
+				// Remove anything that goes negative
 				part.removeIf(t -> t.getTickOffset() < 0);
 			}
 		}
 	}
 
 	public MMLTrack setStartOffset(int offset, List<MMLTempoEvent> globalTempoList) {
-		// 全体のスタート位置変更の場合はノートも移動する
+		// When the overall start position changes, move the notes too
 		int delta = offset - commonStartOffset;
 		updateStartOffsetNoteEvents(delta, true, true);
 		if (this.globalTempoList != globalTempoList) {
@@ -654,7 +654,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 	public MMLTrack setStartDelta(int delta) {
 		int newStartOffset = commonStartOffset + delta;
 		if ((newStartOffset >= 0) && (checkStartOffset(newStartOffset, mmlParts.subList(0, 3)))) {
-			// ノートの移動を行わない
+			// Don't move the notes
 			startDelta = delta;
 		} else {
 			throw new IllegalArgumentException();
@@ -665,7 +665,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 	public MMLTrack setStartSongDelta(int delta) {
 		int newStartOffset = commonStartOffset + delta;
 		if ((newStartOffset >= 0) && (checkStartOffset(newStartOffset, mmlParts.subList(3, 4)))) {
-			// ノートの移動を行わない
+			// Don't move the notes
 			startSongDelta = delta;
 		} else {
 			throw new IllegalArgumentException();
@@ -683,7 +683,7 @@ public final class MMLTrack implements Serializable, Cloneable {
 	}
 
 	/**
-	 * MabiMML用のstartOffsetを取得する
+	 * Gets the startOffset for MabiMML
 	 * @param index
 	 * @return
 	 */

@@ -20,7 +20,7 @@ public final class MMLExceptionList extends Exception {
 		private final MMLException exception;
 		public Entry(MMLEventList relationPart, MMLNoteEvent event, MMLException exception) {
 			this.relationPart = relationPart;
-			this.event = event;            // テンポによって分割される場合もあるので, relationPartに含まれていないものも許容.
+			this.event = event;            // May be split by tempo, so events not contained in relationPart are allowed too.
 			this.exception = exception;
 		}
 		public MMLEventList getRelationPart() {

@@ -34,7 +34,7 @@ public final class MMLScoreUndoEdit extends AbstractUndoableEdit implements IFil
 	private final Stack<byte[]> redoState = new Stack<>();
 
 	private final IMMLManager mmlManager;
-	private int originalIndex = 0; /** オリジナル位置. undo/redo範囲外になった場合は 負値. 0~size-1 */
+	private int originalIndex = 0; /** Original position. Negative if outside the undo/redo range. 0~size-1 */
 
 	public MMLScoreUndoEdit(IMMLManager mmlManager) {
 		this.mmlManager = mmlManager;

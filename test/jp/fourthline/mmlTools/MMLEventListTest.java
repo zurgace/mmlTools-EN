@@ -66,7 +66,7 @@ public class MMLEventListTest {
 		MMLEventList eventList = new MMLEventList("aaa");
 		MMLEventList expectList = new MMLEventList("ab-a");
 
-		// 2つ目のノートを上書きします.
+		// Overwrite the 2nd note.
 		eventList.addMMLNoteEvent(new MMLNoteEvent(58, t4, t4));
 
 		String expected = expectList.getMMLNoteEventList().toString();
@@ -87,7 +87,7 @@ public class MMLEventListTest {
 		MMLEventList eventList = new MMLEventList("aaa");
 		MMLEventList expectList = new MMLEventList("a8.b-16aa");
 
-		// 1つ目のノートの途中位置に新しく挿入します.
+		// Insert a new note in the middle of the 1st note.
 		eventList.addMMLNoteEvent(new MMLNoteEvent(58, t16, t4 - t16));
 
 		String expected = expectList.getMMLNoteEventList().toString();
@@ -109,7 +109,7 @@ public class MMLEventListTest {
 		MMLEventList eventList = new MMLEventList("aaa");
 		MMLEventList expectList = new MMLEventList("a8.b-16&b-a");
 
-		// 1つ目のノートの途中位置に新しく挿入します. かつ、2つ目のノートを上書きします.
+		// Insert a new note in the middle of the 1st note, overwriting the 2nd note.
 		eventList.addMMLNoteEvent(new MMLNoteEvent(58, t16+t4, t4 - t16));
 
 		String expected = expectList.getMMLNoteEventList().toString();
@@ -132,7 +132,7 @@ public class MMLEventListTest {
 		MMLEventList eventList = new MMLEventList("aaa");
 		MMLEventList expectList = new MMLEventList("a8.b-16&b-8r8a");
 
-		// 1つ目のノートの途中位置に新しく挿入します. かつ、2つ目のノートを上書きしますが、tickが足りないパターンです.
+		// Insert a new note in the middle of the 1st note, overwriting the 2nd note, but with too few ticks.
 		eventList.addMMLNoteEvent(new MMLNoteEvent(58, t16+t8, t4 - t16));
 
 		String expected = expectList.getMMLNoteEventList().toString();
@@ -153,7 +153,7 @@ public class MMLEventListTest {
 		MMLEventList eventList = new MMLEventList("aaa");
 		MMLEventList expectList = new MMLEventList("a8.b-16&b-4&b-4");
 
-		// 1つ目のノートの途中位置に新しく挿入します. かつ、2つ目、3つ目のノートを上書きします.
+		// Insert a new note in the middle of the 1st note, overwriting the 2nd and 3rd notes.
 		eventList.addMMLNoteEvent(new MMLNoteEvent(58, t16+t4+t4, t4 - t16));
 
 		String expected = expectList.getMMLNoteEventList().toString();
@@ -173,7 +173,7 @@ public class MMLEventListTest {
 		MMLEventList eventList = new MMLEventList("rra");
 		MMLEventList expectList = new MMLEventList("rb-a");
 
-		// 休符の位置に挿入します.
+		// Insert at a rest position.
 		eventList.addMMLNoteEvent(new MMLNoteEvent(58, t4, t4));
 
 		String expected = expectList.getMMLNoteEventList().toString();
@@ -245,7 +245,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * オクターブ変化を付けたMMLの双方向変換のテスト.
+	 * Round-trip conversion test of MML with octave changes.
 	 * @throws MMLExceptionList
 	 */
 	@Test
@@ -259,7 +259,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * tieによる連結が必要な音価さん.
+	 * Note lengths that need joining with a tie.
 	 * @throws MMLExceptionList
 	 */
 	@Test
@@ -273,7 +273,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * tempo, velocity を含むMML.
+	 * MML with tempo and velocity.
 	 * @throws MMLExceptionList
 	 */
 	@Test
@@ -287,7 +287,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * tempo, velocity を含むMML. (テンポを跨ぐNoteがある)
+	 * MML with tempo and velocity. (a note spans a tempo change)
 	 * @throws MMLExceptionList 
 	 */
 	@Test
@@ -306,7 +306,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * tempo, velocity を含むMML. (テンポ指定が最終ノートより後方にある)
+	 * MML with tempo and velocity. (a tempo command comes after the last note)
 	 * @throws MMLExceptionList 
 	 */
 	@Test
@@ -324,7 +324,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * tempo, velocity を含むMML. (rTn式)
+	 * MML with tempo and velocity. (rTn style)
 	 * @throws MMLExceptionList
 	 */
 	@Test
@@ -339,7 +339,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * tempo, velocity を含むMML. (r後のv)
+	 * MML with tempo and velocity. (v after r)
 	 * @throws MMLExceptionList
 	 */
 	@Test
@@ -354,7 +354,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * 調律符の判定テスト.
+	 * Tuning note detection test.
 	 * @throws MMLExceptionList
 	 */
 	@Test
@@ -369,7 +369,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * オクターブ上限のテスト.
+	 * Octave upper limit test.
 	 */
 	@Test
 	public void testTopOctave() {
@@ -381,7 +381,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * オクターブ下限のテスト.
+	 * Octave lower limit test.
 	 */
 	@Test
 	public void testBottomOctave() {
@@ -393,7 +393,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * テンポ＋休符のテスト.
+	 * Tempo + rest test.
 	 * @throws MMLExceptionList
 	 */
 	@Test
@@ -408,7 +408,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * list2に1つだけ
+	 * Only one in list2
 	 */
 	@Test
 	public void testAlignmentStartTick0() {
@@ -424,7 +424,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * list1のひとつ前まで.
+	 * Up to just before list1.
 	 */
 	@Test
 	public void testAlignmentStartTick1() {
@@ -440,7 +440,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * 同じoffset
+	 * Same offset
 	 */
 	@Test
 	public void testAlignmentStartTick2() {
@@ -471,7 +471,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * list2に1つだけ
+	 * Only one in list2
 	 */
 	@Test
 	public void testAlignmentEndTick0() {
@@ -487,7 +487,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * list1の1つ後ろまで.
+	 * Up to just after list1.
 	 */
 	@Test
 	public void testAlignmentEndTick1() {
@@ -503,7 +503,7 @@ public class MMLEventListTest {
 	}
 
 	/**
-	 * 同じoffset
+	 * Same offset
 	 */
 	@Test
 	public void testAlignmentEndTick2() {
@@ -756,37 +756,37 @@ public class MMLEventListTest {
 		String mml;
 		MMLEventList eventList;
 
-		// テンポで分割されている場合は調律符ではない.
+		// Not a tuning note if split by a tempo.
 		mml = "l16ft150&f";
 		eventList = new MMLEventList(mml);
 		assertEquals(1, eventList.getMMLNoteEventList().size());
 		assertEquals(false, eventList.getMMLNoteEventList().get(0).isTuningNote());
 
-		// 手動パターン.
+		// Manual pattern.
 		mml = "f64t160&f64&f32";
 		eventList = new MMLEventList(mml);
 		assertEquals(1, eventList.getMMLNoteEventList().size());
 		assertEquals(false, eventList.getMMLNoteEventList().get(0).isTuningNote());
 
-		// 3連結 (調律符として扱わない)
+		// 3 joined (not treated as a tuning note)
 		mml = "f64t160&f64&f64";
 		eventList = new MMLEventList(mml);
 		assertEquals(1, eventList.getMMLNoteEventList().size());
 		assertEquals(false, eventList.getMMLNoteEventList().get(0).isTuningNote());
 
-		// 4連結 (調律符として扱う)
+		// 4 joined (treated as a tuning note)
 		mml = "f64t160&f64&f64&f64";
 		eventList = new MMLEventList(mml);
 		assertEquals(1, eventList.getMMLNoteEventList().size());
 		assertEquals(true, eventList.getMMLNoteEventList().get(0).isTuningNote());
 
-		// 手動パターン3.
+		// Manual pattern 3.
 		mml = "d64t150&d64&d64&d64&d64&d64&d64&d64&d64&d64";
 		eventList = new MMLEventList(mml);
 		assertEquals(1, eventList.getMMLNoteEventList().size());
 		assertEquals(true, eventList.getMMLNoteEventList().get(0).isTuningNote());		
 
-		// 手動パターン4.
+		// Manual pattern 4.
 		mml = "d64&d64&d64&d64&d64&d64&d64&d64&d64t150&d64";
 		eventList = new MMLEventList(mml);
 		assertEquals(1, eventList.getMMLNoteEventList().size());

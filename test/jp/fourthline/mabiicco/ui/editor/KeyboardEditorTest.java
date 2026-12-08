@@ -211,7 +211,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		assertEquals(0, eventList.size());
 		assertEquals(0, pianoRollView.getSequencePosition());
 
-		// 1音目
+		// First note
 		assertTrue(editor.isEmpty());
 		keyTyped('c');
 		assertEquals(1, eventList.size());
@@ -219,14 +219,14 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		assertFalse(editor.isEmpty());
 		assertEquals(48, pianoRollView.getSequencePosition());
 
-		// スペースのばし
+		// Extend with space
 		keyTyped(' ');
 		assertEquals(1, eventList.size());
 		assertEquals(note2, eventList.get(0));
 		assertFalse(editor.isEmpty());
 		assertEquals(96, pianoRollView.getSequencePosition());
 
-		// キーリリース
+		// Key release
 		keyReleased(' ');
 		keyTyped('d');
 		assertEquals(2, eventList.size());
@@ -240,7 +240,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		assertTrue(editor.isEmpty());
 		assertEquals(144, pianoRollView.getSequencePosition());
 
-		// 休符挿入
+		// Insert a rest
 		keyTyped('r');
 		assertTrue(editor.isEmpty());
 		assertEquals(192, pianoRollView.getSequencePosition());
@@ -249,7 +249,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		assertEquals(2, eventList.size());
 		assertEquals(192, pianoRollView.getSequencePosition());
 
-		// オクターブをさげる
+		// Lower the octave
 		keyTyped('<');
 		keyReleased('<');
 		keyTyped('<');
@@ -262,7 +262,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		assertFalse(editor.isEmpty());
 		assertEquals(192+48, pianoRollView.getSequencePosition());
 
-		// オクターブをあげる
+		// Raise the octave
 		keyTyped('>');
 		keyReleased('>');
 		keyTyped('>');
@@ -300,7 +300,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		keyReleased('g');
 		assertTrue(editor.isEmpty());
 
-		// スペースのばし
+		// Extend with space
 		keyTyped('b');
 		keyTyped('+');
 		keyTyped(' ');
@@ -321,7 +321,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		MMLTrack expect1 = new MMLTrack().setMML("MML@v10c8v8c8,,;");
 		MMLTrack expect2 = new MMLTrack().setMML("MML@r8c8,,;");
 
-		// 音量Up
+		// Velocity up
 		keyPressed(KeyEvent.VK_UP);
 		keyReleased(KeyEvent.VK_UP);
 		keyPressed(KeyEvent.VK_UP);
@@ -330,7 +330,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		keyTyped('c');
 		keyReleased('c');
 
-		// 音量Down
+		// Velocity down
 		keyPressed(KeyEvent.VK_DOWN);
 		keyReleased(KeyEvent.VK_DOWN);
 		keyPressed(KeyEvent.VK_DOWN);
@@ -342,20 +342,20 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		assertTrue(editor.isEmpty());
 		assertEquals(expect1.getMabiMML(), mmlManager.getMMLScore().getTrack(0).getMabiMML());
 
-		// 左移動
+		// Move left
 		assertEquals(96, pianoRollView.getSequencePosition());
 		keyPressed(KeyEvent.VK_LEFT);
 		keyReleased(KeyEvent.VK_LEFT);
 		assertEquals(48, pianoRollView.getSequencePosition());
 		assertTrue(editor.isEmpty());
 
-		// バックスペース
+		// Backspace
 		keyTyped((char)KeyEvent.VK_BACK_SPACE);
 		keyReleased((char)KeyEvent.VK_BACK_SPACE);
 		assertTrue(editor.isEmpty());
 		assertEquals(expect2.getMabiMML(), mmlManager.getMMLScore().getTrack(0).getMabiMML());
 
-		// 右移動
+		// Move right
 		assertEquals(0, pianoRollView.getSequencePosition());
 		keyPressed(KeyEvent.VK_RIGHT);
 		keyReleased(KeyEvent.VK_RIGHT);
@@ -364,7 +364,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		assertEquals(96, pianoRollView.getSequencePosition());
 		assertTrue(editor.isEmpty());
 
-		// バックスペース
+		// Backspace
 		keyTyped((char)KeyEvent.VK_BACK_SPACE);
 		keyReleased((char)KeyEvent.VK_BACK_SPACE);
 		assertTrue(editor.isEmpty());
@@ -375,13 +375,13 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 	public void testCharKeyboard_ChangeNoteAlign() {
 		MMLTrack expect = new MMLTrack().setMML("MML@c2c16;");
 
-		// 1番目のalign指定
+		// Select the 1st alignment
 		keyTyped('1');
 		keyReleased('1');
 		keyTyped('c');
 		keyReleased('c');
 
-		// 3番目のalign指定
+		// Select the 3rd alignment
 		keyTyped('3');
 		keyReleased('3');
 		keyTyped('c');
@@ -397,7 +397,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		new Thread(() -> editor.setVisible(true)).start();
 		Thread.sleep(500);
 
-		// 和音入力
+		// Chord input
 		midiNoteOn(48);
 		assertFalse(editor.isEmpty());
 		midiNoteOn(52);
@@ -413,7 +413,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		assertTrue(editor.isEmpty());
 		assertEquals(expect1.getMabiMML(), mmlManager.getMMLScore().getTrack(0).getMabiMML());
 
-		// 途中のスペース入力
+		// Space input in the middle
 		midiNoteOn(48);
 		assertFalse(editor.isEmpty());
 		midiNoteOn(52);
@@ -443,7 +443,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 
 		editor.changeEditor(false);
 
-		// MIDIキーボードの単音入力
+		// Single-note input from the MIDI keyboard
 		midiNoteOn(48);
 		assertFalse(editor.isEmpty());
 		midiNoteOn(52);
@@ -468,7 +468,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		new Thread(() -> editor.setVisible(true)).start();
 		Thread.sleep(500);
 
-		// MIDI入力中の文字入力禁止
+		// No character input during MIDI input
 		midiNoteOn(48);
 		assertFalse(editor.isEmpty());
 		keyTyped('c');
@@ -478,7 +478,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		midiNoteOff(48);
 		assertTrue(editor.isEmpty());
 
-		// 文字入力中のMIDI入力禁止
+		// No MIDI input during character input
 		keyTyped('c');
 		assertFalse(editor.isEmpty());
 		midiNoteOn(48);
@@ -498,7 +498,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		new Thread(() -> editor.setVisible(true)).start();
 		Thread.sleep(500);
 
-		// MIDI入力中のモード切替禁止
+		// No mode switching during MIDI input
 		midiNoteOn(48);
 		assertFalse(editor.isEmpty());
 		editor.changeEditor(false);
@@ -506,7 +506,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		midiNoteOff(48);
 		assertTrue(editor.isEmpty());
 
-		// MIDI入力中のモード切替禁止
+		// No mode switching during MIDI input
 		midiNoteOn(48);
 		assertFalse(editor.isEmpty());
 		editor.changeEditor(true);
@@ -524,7 +524,7 @@ public class KeyboardEditorTest extends UseLoadingDLS {
 		new Thread(() -> editor.setVisible(true)).start();
 		Thread.sleep(500);
 
-		// リリースのみ.
+		// Release only.
 		midiNoteOff(48);
 		assertTrue(editor.isEmpty());
 		keyReleased('c');

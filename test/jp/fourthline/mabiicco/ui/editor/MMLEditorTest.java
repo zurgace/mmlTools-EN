@@ -93,7 +93,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * ノートを挿入して移動する.
+	 * Inserts a note and moves it.
 	 * @throws Exception
 	 */
 	@Test
@@ -112,7 +112,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		MouseEvent mouseEvent1 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, 0, 200, 1, false);
 		MouseEvent mouseEvent2 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, 100, 100, 1, false);
 
-		// マウスクリックによる挿入ノート候補選択状態.
+		// A mouse click puts the note to insert in the selected (candidate) state.
 		assertEquals(EditMode.SELECT, getEditMode());
 		editor.mousePressed(mouseEvent1);
 		assertEquals(EditMode.INSERT, getEditMode());
@@ -120,7 +120,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertEquals(note1, playingNote);
 		assertEquals(0, noteEventList.size());
 
-		// マウスリリースによる挿入確定.
+		// Mouse release confirms the insertion.
 		editor.mouseReleased(mouseEvent1);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(false, editor.hasSelectedNote());
@@ -129,21 +129,21 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertEquals(tickOffset1, noteEventList.get(0).getTickOffset());
 		assertEquals(-1, playingNote);
 
-		// 追加したノートをクリック.
+		// Click the added note.
 		editor.mousePressed(mouseEvent1);
 		assertEquals(EditMode.MOVE, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
 		assertEquals(note1, playingNote);
 		assertEquals(tickOffset1, noteEventList.get(0).getTickOffset());
 
-		// ノート移動.
+		// Move the note.
 		editor.mouseDragged(mouseEvent2);
 		assertEquals(EditMode.MOVE, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
 		assertEquals(note2, playingNote);
 		assertEquals(tickOffset2, noteEventList.get(0).getTickOffset());
 
-		// マウスリリースによる挿入確定.
+		// Mouse release confirms the insertion.
 		editor.mouseReleased(mouseEvent2);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
@@ -154,7 +154,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 複数の非連続ノートを選択して移動する.
+	 * Selects multiple non-consecutive notes and moves them.
 	 * @throws Exception
 	 */
 	@Test
@@ -173,7 +173,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		MouseEvent mouseEvent1 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, x1, y1, 1, false);
 		MouseEvent mouseEvent2 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, x2, y2, 1, false);
 
-		// 選択したノートの移動
+		// Move the selected notes
 		editor.mousePressed(mouseEvent1);
 		editor.mouseDragged(mouseEvent2);
 		editor.mouseReleased(mouseEvent2);
@@ -182,7 +182,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * ノートを挿入, キャンセル.
+	 * Inserts a note, then cancels.
 	 * @throws Exception
 	 */
 	@Test
@@ -197,7 +197,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		MouseEvent mouseEvent1 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, 0, 200, 1, false);
 		MouseEvent mouseEvent3 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK | InputEvent.BUTTON3_DOWN_MASK, 0, 200, 1, false);
 
-		// マウスクリックによる挿入ノート候補選択状態.
+		// A mouse click puts the note to insert in the selected (candidate) state.
 		assertEquals(EditMode.SELECT, getEditMode());
 		editor.mousePressed(mouseEvent1);
 		assertEquals(EditMode.INSERT, getEditMode());
@@ -205,14 +205,14 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertEquals(note1, playingNote);
 		assertEquals(0, noteEventList.size());
 
-		// キャンセル.
+		// Cancel.
 		editor.mousePressed(mouseEvent3);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(false, editor.hasSelectedNote());
 		assertEquals(0, noteEventList.size());
 		assertEquals(-1, playingNote);
 
-		// マウスリリース
+		// Mouse release
 		editor.mouseReleased(mouseEvent3);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(false, editor.hasSelectedNote());
@@ -221,7 +221,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * ノートを移動, キャンセル
+	 * Moves a note, then cancels
 	 * @throws Exception
 	 */
 	@Test
@@ -238,21 +238,21 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		MouseEvent mouseEvent3 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK | InputEvent.BUTTON3_DOWN_MASK, 100, 100, 1, false);
 		noteEventList.add(new MMLNoteEvent(note1, 96, 0));
 
-		// ノート選択
+		// Select the note
 		editor.mousePressed(mouseEvent1);
 		assertEquals(EditMode.MOVE, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
 		assertEquals(note1, playingNote);
 		assertEquals(tickOffset1, noteEventList.get(0).getTickOffset());
 
-		// ノート移動.
+		// Move the note.
 		editor.mouseDragged(mouseEvent2);
 		assertEquals(EditMode.MOVE, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
 		assertEquals(note2, playingNote);
 		assertEquals(tickOffset2, noteEventList.get(0).getTickOffset());
 
-		// キャンセル
+		// Cancel
 		editor.mousePressed(mouseEvent3);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
@@ -261,7 +261,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertEquals(tickOffset1, noteEventList.get(0).getTickOffset());
 		assertEquals(-1, playingNote);
 
-		// マウスリリース
+		// Mouse release
 		editor.mouseReleased(mouseEvent3);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
@@ -272,14 +272,14 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * ノートの端をつまんで tickを変更する.
+	 * Grabs the end of a note and changes its tick.
 	 * @throws Exception
 	 */
 	@Test
 	public void test_lengthModify() throws Exception {
 		List<MMLNoteEvent> noteEventList = mmlManager.getActiveMMLPart().getMMLNoteEventList();
 
-		// 初期ノートをつまんで、1/4 -> 1/2 にする.
+		// Grab the initial note and change it 1/4 -> 1/2.
 		int note = 80;
 		MMLNoteEvent note1 = new MMLNoteEvent(note, 96, 0);
 		MMLNoteEvent note2 = new MMLNoteEvent(note, 96*2, 0);
@@ -291,7 +291,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		MouseEvent mouseEvent1 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, x1, y, 1, false);
 		MouseEvent mouseEvent2 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, x2, y, 1, false);
 
-		// マウスクリックでノートの長さ変更開始.
+		// A mouse click starts the note length change.
 		assertEquals(note1.toString(), noteEventList.get(0).toString());
 		assertEquals(EditMode.SELECT, getEditMode());
 		editor.mousePressed(mouseEvent1);
@@ -300,14 +300,14 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertEquals(note, playingNote);
 		assertEquals(1, noteEventList.size());
 
-		// 変更位置までドラッグ.
+		// Drag to the new position.
 		editor.mouseDragged(mouseEvent2);
 		assertEquals(EditMode.LENGTH, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
 		assertEquals(note, playingNote);
 		assertEquals(1, noteEventList.size());
 
-		// 変更確定.
+		// Confirm the change.
 		editor.mouseReleased(mouseEvent2);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(false, editor.hasSelectedNote());
@@ -317,14 +317,14 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * ノートの端をつまんで tickを変更, キャンセル
+	 * Grabs the end of a note and changes its tick, then cancels
 	 * @throws Exception
 	 */
 	@Test
 	public void test_lengthModifyCancel() throws Exception {
 		List<MMLNoteEvent> noteEventList = mmlManager.getActiveMMLPart().getMMLNoteEventList();
 
-		// 初期ノートをつまんで、1/4 -> 1/2 にする.
+		// Grab the initial note and change it 1/4 -> 1/2.
 		int note = 80;
 		MMLNoteEvent note1 = new MMLNoteEvent(note, 96, 0);
 		noteEventList.add(new MMLNoteEvent(note, 96, 0));
@@ -336,7 +336,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		MouseEvent mouseEvent2 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, x2, y, 1, false);
 		MouseEvent mouseEvent3 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK | InputEvent.BUTTON3_DOWN_MASK, x1, y, 1, false);
 
-		// マウスクリックでノートの長さ変更開始.
+		// A mouse click starts the note length change.
 		assertEquals(note1.toString(), noteEventList.get(0).toString());
 		assertEquals(EditMode.SELECT, getEditMode());
 		editor.mousePressed(mouseEvent1);
@@ -345,14 +345,14 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertEquals(note, playingNote);
 		assertEquals(1, noteEventList.size());
 
-		// 変更位置までドラッグ.
+		// Drag to the new position.
 		editor.mouseDragged(mouseEvent2);
 		assertEquals(EditMode.LENGTH, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
 		assertEquals(note, playingNote);
 		assertEquals(1, noteEventList.size());
 
-		// キャンセル
+		// Cancel
 		editor.mousePressed(mouseEvent3);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(false, editor.hasSelectedNote());
@@ -360,7 +360,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertEquals(1, noteEventList.size());
 		assertEquals(note1.toString(), noteEventList.get(0).toString());
 
-		// マウスリリース
+		// Mouse release
 		editor.mouseReleased(mouseEvent3);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(false, editor.hasSelectedNote());
@@ -402,7 +402,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		editor.mouseReleased(mouseEvent2);
 		assertEquals(">c4.r2r8d4e4", mmlManager.getActiveMMLPart().getInternalMMLString());
 
-		// 重なる場合
+		// When overlapping
 		editor.selectAll();
 		editor.mousePressed(mouseEvent2);
 		assertEquals(EditMode.LENGTH, getEditMode());
@@ -411,7 +411,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		editor.mouseReleased(mouseEvent3);
 		assertEquals(">c2r2d4e4.", mmlManager.getActiveMMLPart().getInternalMMLString());
 
-		// アライメント解除
+		// Without alignment
 		editor.selectAll();
 		editor.mousePressed(mouseEvent3);
 		assertEquals(EditMode.LENGTH, getEditMode());
@@ -420,7 +420,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		editor.mouseReleased(mouseEvent4);
 		assertEquals(">c8&c16.r2.r32d64r8r9e16.", mmlManager.getActiveMMLPart().getInternalMMLString());
 
-		// 最小Tick
+		// Minimum tick
 		editor.selectAll();
 		assertEquals(3, mmlManager.getActiveMMLPart().getMMLNoteEventList().size());
 		editor.mousePressed(mouseEvent5);
@@ -433,13 +433,13 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 範囲選択.
+	 * Area selection.
 	 * @throws Exception
 	 */
 	private void check_areaSelect(int addModifiers, boolean startHasSelectedNote, int startNoteCount) throws Exception {
 		MMLEventList eventList = mmlManager.getActiveMMLPart();
 
-		// note1iのノートだけを範囲選択してカット&ペースト, コピー&ペースト, delete.
+		// Area-select only the note1i notes, then cut & paste, copy & paste, delete.
 		int note1i = 80;
 		int note2i = 40;
 		MMLNoteEvent note1 = new MMLNoteEvent(note1i, 96, 0);
@@ -453,39 +453,39 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		int x1 = pianoRollView.convertTicktoX(30);
 		int x2 = pianoRollView.convertTicktoX(96+96+30);
 
-		// 右クリック指定.
+		// Right-click.
 		MouseEvent mouseEvent1 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON3_DOWN_MASK | addModifiers, x1, y-1, 1, false);
 		MouseEvent mouseEvent2 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON3_DOWN_MASK | addModifiers, x2, y+1, 1, false);
 
-		// エリア右クリックによる選択開始.
+		// Right-clicking the area starts the selection.
 		assertEquals(EditMode.SELECT, getEditMode());
 		editor.mousePressed(mouseEvent1);
 		assertEquals(EditMode.AREA, getEditMode());
 		assertEquals(startHasSelectedNote, editor.hasSelectedNote());
 		assertEquals(startNoteCount, eventList.getMMLNoteEventList().size());
 
-		// ドラッグによるエリア確定.
+		// Dragging sets the area.
 		editor.mouseDragged(mouseEvent2);
 		assertEquals(EditMode.AREA, getEditMode());
-		assertEquals(true, editor.hasSelectedNote()); // 選択状態になる.
+		assertEquals(true, editor.hasSelectedNote()); // becomes selected.
 
-		// マウスリリース.
+		// Mouse release.
 		editor.mouseReleased(mouseEvent2);
 		assertEquals(EditMode.SELECT, getEditMode());
 		assertEquals(true, editor.hasSelectedNote());
 	}
 
 	/**
-	 * 範囲選択後Cutする.
+	 * Cut after area selection.
 	 * @throws Exception
 	 */
 	@Test
 	public void test_areaSelectCut() throws Exception {
 		MMLEventList eventList = mmlManager.getActiveMMLPart();
-		// 範囲選択.
+		// Area selection.
 		check_areaSelect(0, false, 3);
 
-		// カット&ペースト.
+		// Cut & paste.
 		assertEquals(">>g+4<<<e4>>>g+4", MMLBuilder.create(eventList).toMMLString());
 		editor.selectedCut();
 		assertEquals("r4<e4", MMLBuilder.create(eventList).toMMLString());
@@ -494,16 +494,16 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 範囲選択後Copyする.
+	 * Copy after area selection.
 	 * @throws Exception
 	 */
 	@Test
 	public void test_areaSelectCopy() throws Exception {
 		MMLEventList eventList = mmlManager.getActiveMMLPart();
-		// 範囲選択.
+		// Area selection.
 		check_areaSelect(0, false, 3);
 
-		// コピー&ペースト.
+		// Copy & paste.
 		assertEquals(">>g+4<<<e4>>>g+4", MMLBuilder.create(eventList).toMMLString());
 		editor.selectedCopy();
 		assertEquals(">>g+4<<<e4>>>g+4", MMLBuilder.create(eventList).toMMLString());
@@ -512,13 +512,13 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 範囲選択後Deleteする.
+	 * Delete after area selection.
 	 * @throws Exception
 	 */
 	@Test
 	public void test_areaSelectDelete() throws Exception {
 		MMLEventList eventList = mmlManager.getActiveMMLPart();
-		// 範囲選択.
+		// Area selection.
 		check_areaSelect(0, false, 3);
 
 		// delete.
@@ -533,9 +533,9 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		eventList.addMMLNoteEvent(new MMLNoteEvent(55, 48, 384));
 		editor.selectAll();
 
-		// 範囲選択.
+		// Area selection.
 		check_areaSelect(InputEvent.CTRL_DOWN_MASK, true, 4);
-		check_areaSelect(InputEvent.CTRL_DOWN_MASK, true, 4); // 増殖してないことを確認
+		check_areaSelect(InputEvent.CTRL_DOWN_MASK, true, 4); // check that it didn't multiply
 
 		// delete.
 		assertEquals(">>g+4<<<e4>>>g+4r4<<g8", MMLBuilder.create(eventList).toMMLString());
@@ -549,10 +549,10 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		eventList.addMMLNoteEvent(new MMLNoteEvent(55, 48, 384));
 		editor.selectAll();
 
-		// 範囲選択.
+		// Area selection.
 		check_areaSelect(InputEvent.CTRL_DOWN_MASK, true, 4);
-		check_areaSelect(InputEvent.CTRL_DOWN_MASK, true, 4); // 増殖してないことを確認		
-		check_areaSelect(InputEvent.CTRL_DOWN_MASK, true, 4); // 再選択
+		check_areaSelect(InputEvent.CTRL_DOWN_MASK, true, 4); // check that it didn't multiply
+		check_areaSelect(InputEvent.CTRL_DOWN_MASK, true, 4); // reselect
 
 		// delete.
 		assertEquals(">>g+4<<<e4>>>g+4r4<<g8", MMLBuilder.create(eventList).toMMLString());
@@ -561,7 +561,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * すべて選択する. 選択されたことはDeleteして消えたことで判定.
+	 * Selects all. The selection is verified by deleting and checking that the notes are gone.
 	 * @throws MMLException
 	 */
 	@Test
@@ -574,10 +574,10 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * @param mml 入力MML
-	 * @param expect 期待MML
-	 * @param mode Changeするモード
-	 * @param select 選択したノートを使う
+	 * @param mml input MML
+	 * @param expect expected MML
+	 * @param mode change mode
+	 * @param select use the selected notes
 	 * @throws Exception
 	 */
 	private void check_changePart(String mml, String expect, MMLEditor.ChangePartAction mode, boolean select) throws Exception {
@@ -608,7 +608,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * パートごとの交換.
+	 * Swap whole parts.
 	 * @throws Exception
 	 */
 	@Test
@@ -619,7 +619,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * パートごとの移動.
+	 * Move whole parts.
 	 * @throws Exception
 	 */
 	@Test
@@ -630,7 +630,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * パートごとのコピー
+	 * Copy whole parts
 	 * @throws Exception
 	 */
 	@Test
@@ -641,7 +641,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 選択された部分の交換. （選択されたノートの先頭～末尾までの範囲が対象）
+	 * Swap the selected section. (The range from the first to the last selected note)
 	 * @throws Exception
 	 */
 	@Test
@@ -652,7 +652,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 選択された部分の移動. （選択されたノートの先頭～末尾までの範囲が対象）
+	 * Move the selected section. (The range from the first to the last selected note)
 	 * @throws Exception
 	 */
 	@Test
@@ -663,7 +663,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 選択された部分のコピー. （選択されたノートの先頭～末尾までの範囲が対象）
+	 * Copy the selected section. (The range from the first to the last selected note)
 	 * @throws Exception
 	 */
 	@Test
@@ -674,7 +674,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * Shiftで複数選択してDelete.
+	 * Multi-select with Shift, then Delete.
 	 */
 	@Test
 	public void test_shiftSelectAndDelete() {
@@ -701,7 +701,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * クリック時に他のパートを選択する.
+	 * Selects another part on click.
 	 */
 	@Test
 	public void test_selectOtherPartMode() {
@@ -715,22 +715,22 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		int x1 = pianoRollView.convertTicktoX( note1.getTickOffset() );
 		MouseEvent e1 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, x1+1, y1+1, 1, false);
 
-		// メロディーパート.
+		// Melody part.
 		assertTrue(track.getMMLEventAtIndex(0) == mmlManager.getActiveMMLPart());
 
 		editor.mousePressed(e1);
 		editor.mouseReleased(e1);
 
-		// 和音パート.
+		// Harmony part.
 		assertTrue(track.getMMLEventAtIndex(1) == mmlManager.getActiveMMLPart());
 	}
 
 	/**
-	 * 右クリックして, 指定された処理を実行後のMMLをテストする.
+	 * Right-clicks, runs the given action, then tests the resulting MML.
 	 * @param input
 	 * @param expect
-	 * @param selectIndex1 右クリックするノートindex
-	 * @param selectIndex2 index1と違う値であれば範囲選択にする。ただし、Noteの高さは同じであること。
+	 * @param selectIndex1 index of the note to right-click
+	 * @param selectIndex2 if different from index1, an area selection is made. The notes must have the same pitch.
 	 * @param r
 	 */
 	private void checkOneSelectActionButton3(String input, String expect, int selectIndex1, int selectIndex2, Runnable r) {
@@ -780,7 +780,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 
 	@Test
 	public void test_remoteRestsBetweenNotes1() {
-		// 連続音間の休符削除
+		// Remove rests between consecutive notes
 		checkOneSelectActionButton3("MML@arara;", "MML@a2a2a,,;", 0, 2, () -> {
 			boolean b = editor.hasSelectedMultipleConsecutiveNotes();
 			assertEquals(true, b);
@@ -790,7 +790,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 
 	@Test
 	public void test_remoteRestsBetweenNotes2() {
-		// 連続ではない
+		// Not consecutive
 		checkOneSelectActionButton3("MML@ardra;", "MML@ardra,,;", 0, 2, () -> {
 			boolean b = editor.hasSelectedMultipleConsecutiveNotes();
 			assertEquals(false, b);
@@ -800,7 +800,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 
 	@Test
 	public void test_remoteRestsBetweenNotes3() {
-		// 連続音間の休符削除2
+		// Remove rests between consecutive notes 2
 		checkOneSelectActionButton3("MML@reerererereerere,,;", "MML@ree2e2e2e2ee2ere,,;", 1, 7, () -> {
 			boolean b = editor.hasSelectedMultipleConsecutiveNotes();
 			assertEquals(true, b);
@@ -863,7 +863,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 	}
 
 	/**
-	 * 範囲外操作
+	 * Out-of-range operations
 	 * @throws Exception
 	 */
 	@Test
@@ -885,7 +885,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		MouseEvent mouseEvent2 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, 0, y, 1, false);
 		MouseEvent mouseEvent3 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON3_DOWN_MASK, 0, y, 1, false);
 
-		// マウスクリックによる挿入ノート候補選択状態.
+		// A mouse click puts the note to insert in the selected (candidate) state.
 		assertEquals(EditMode.SELECT, getEditMode());
 		editor.mousePressed(mouseEvent1);
 		assertEquals(EditMode.INSERT, getEditMode());
@@ -893,7 +893,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertEquals(note1, playingNote);
 		assertEquals(0, noteEventList.size());
 
-		// 範囲外マウスドラッグと確定
+		// Out-of-range mouse drag and confirm
 		editor.mouseDragged(mouseEvent2);
 		editor.mouseReleased(mouseEvent2);
 		assertEquals(EditMode.SELECT, getEditMode());
@@ -905,7 +905,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		assertTrue(editor.onExistNote(new Point(0, 872)));
 		assertFalse(editor.onExistNote(new Point(0, 873)));
 
-		// 範囲外マウスクリック
+		// Out-of-range mouse click
 		editor.mousePressed(mouseEvent2);
 		assertEquals(EditMode.SELECT, getEditMode());
 		editor.mouseReleased(mouseEvent2);
@@ -934,7 +934,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 
 			MouseEvent e = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, x, y, 1, false);
 			MouseEvent e2 = new MouseEvent(pianoRollView, 0, 0, InputEvent.BUTTON1_DOWN_MASK, x, y2, 1, false);
-			// ノートはずれは変更されない
+			// Clicking off a note changes nothing
 			editor.mousePressed(e2);
 			editor.mouseReleased(e2);
 			assertEquals("r4>v12c1", mmlManager.getActiveMMLPart().getInternalMMLString());
@@ -971,7 +971,7 @@ public final class MMLEditorTest extends UseLoadingDLS {
 		editor.mouseReleased(e);
 		assertEquals("r4>v12c2.&c32r4v7c64v2c64<v4b64>v6c64", mmlManager.getActiveMMLPart().getInternalMMLString());
 
-		// ノートはずれは変更されない
+		// Clicking off a note changes nothing
 		editor.mousePressed(e2);
 		editor.mouseReleased(e2);
 		assertEquals("r4>v12c2.&c32r4v7c64v2c64<v4b64>v6c64", mmlManager.getActiveMMLPart().getInternalMMLString());

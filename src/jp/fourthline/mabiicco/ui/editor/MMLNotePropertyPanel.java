@@ -30,20 +30,20 @@ import javax.swing.JSpinner;
 
 
 /**
- * ノートプロパティを編集するためのダイアログ表示で用いるPanelです.
+ * Panel used in the dialog for editing note properties.
  *
  * onlySelectedNoteOption
- *   TRUE： 選択した音符のみを変更
- * 音量コマンド（onlySelectedNoteOptionがFALSE時のみ）
- *   FALSE：  一つ前の音符と同じ音量に後続の音符も変更する = 音量コマンド削除
- *   TRUE:    後続の音符も変更（音量コマンドを挿入する）
+ *   TRUE:  change only the selected notes
+ * Velocity command (only when onlySelectedNoteOption is FALSE)
+ *   FALSE:   also change the following notes to the same velocity as the previous note = remove the velocity command
+ *   TRUE:    also change the following notes (insert a velocity command)
  */
 public final class MMLNotePropertyPanel extends JPanel implements ActionListener {
 	private static final long serialVersionUID = 646262293010195918L;
 
 	private final JSpinner velocityValueField;
 	private final JSpinner velocityValueField2;
-	private final JCheckBox velocityCheckBox; // 音量コマンド
+	private final JCheckBox velocityCheckBox; // velocity command
 	private final JCheckBox tuningNoteCheckBox;
 	private final JCheckBox onlySelectedNoteOption;
 	private final JCheckBox incDecrVelocityEditOption;
@@ -53,7 +53,7 @@ public final class MMLNotePropertyPanel extends JPanel implements ActionListener
 
 	private final Dimension prefSize = new Dimension(350, 150);
 
-	// 調律属性は指定されたノートの調律属性がすべて同じ場合に編集可能
+	// The tuning attribute is editable only if all the given notes have the same tuning attribute
 	private boolean enableTuningEdit;
 
 	public void showDialog(Frame parentFrame) {
@@ -113,7 +113,7 @@ public final class MMLNotePropertyPanel extends JPanel implements ActionListener
 		tuningBaseList = new JComboBox<>(TuningBase.values());
 		tuningBaseList.setBounds(240, 110, 70, 21);
 		addMousePressEnableAction(tuningBaseList, tuningNoteCheckBox);
-		tuningBaseList.setMaximumRowCount(3);   // JComboBoxの性能劣化対策
+		tuningBaseList.setMaximumRowCount(3);   // workaround for JComboBox performance degradation
 		add(tuningBaseList);
 
 		this.noteEvent = noteEvent;
@@ -123,7 +123,7 @@ public final class MMLNotePropertyPanel extends JPanel implements ActionListener
 	}
 
 	/**
-	 * コンポーネントをクリックしたときに, 関連するチェックボックスが有効にできるならば有効にする.
+	 * When the component is clicked, enables the related checkbox if it can be enabled.
 	 * @param t
 	 * @param checkBox
 	 */
@@ -175,7 +175,7 @@ public final class MMLNotePropertyPanel extends JPanel implements ActionListener
 			return;
 		}
 
-		// 調律音
+		// Tuning note
 		TuningBase first = noteEvent[0].getTuningBase();
 		if (first != null) {
 			tuningNoteCheckBox.setSelected(true);
@@ -198,7 +198,7 @@ public final class MMLNotePropertyPanel extends JPanel implements ActionListener
 	}
 
 	/**
-	 * パネルの情報をノートに反映します.
+	 * Applies the panel's settings to the notes.
 	 */
 	public void applyProperty() {
 		int incDecrValue = ((Integer) velocityValueField2.getValue()).intValue();
@@ -206,14 +206,14 @@ public final class MMLNotePropertyPanel extends JPanel implements ActionListener
 			Integer value = (Integer) velocityValueField.getValue();
 			if (onlySelectedNoteOption.isSelected()) {
 				if (!incDecrVelocityEditOption.isSelected()) {
-					// 選択されたノートのみの音量を変更
+					// Change the velocity of the selected notes only
 					targetNote.setVelocity(value.intValue());
 				} else {
-					// 増減量による音量変更
+					// Change the velocity by the increment/decrement amount
 					targetNote.setVelocity( targetNote.getVelocity() + incDecrValue );
 				}
 			} else {
-				// 音量コマンドにより後続のノートも更新する
+				// Update the following notes too via the velocity command
 				if (velocityCheckBox.isSelected()) {
 					eventList.setVelocityCommand(targetNote, value.intValue());
 				} else {
@@ -221,7 +221,7 @@ public final class MMLNotePropertyPanel extends JPanel implements ActionListener
 				}
 			}
 
-			// 調律設定が有効な場合は、調律属性も更新する.
+			// If the tuning setting is enabled, update the tuning attribute too.
 			if (tuningNoteCheckBox.isEnabled()) {
 				TuningBase base = tuningBaseList.getItemAt(tuningBaseList.getSelectedIndex());
 				targetNote.setTuningNote( tuningNoteCheckBox.isSelected() ? base : null );
@@ -234,19 +234,19 @@ public final class MMLNotePropertyPanel extends JPanel implements ActionListener
 		boolean onlySelect = onlySelectedNoteOption.isSelected();
 		boolean incrDecrValue = incDecrVelocityEditOption.isSelected();
 
-		// 音量コマンドチェックBox
+		// Velocity command checkbox
 		velocityCheckBox.setEnabled( !onlySelect );
 
-		// 音量入力欄
+		// Velocity input field
 		velocityValueField.setEnabled( (velocityCommand && !onlySelect) || (!incrDecrValue && (velocityCommand || onlySelect)) );
 
-		// 増減入力チェックBox
+		// Increment/decrement checkbox
 		incDecrVelocityEditOption.setEnabled( onlySelect );
 
-		// 増減入力欄
+		// Increment/decrement input field
 		velocityValueField2.setEnabled( onlySelect && incrDecrValue );
 
-		// 調律チェックBox
+		// Tuning checkbox
 		tuningNoteCheckBox.setEnabled(enableTuningEdit);
 		tuningBaseList.setEnabled( (enableTuningEdit && tuningNoteCheckBox.isSelected()) );
 	}

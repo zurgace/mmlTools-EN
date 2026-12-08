@@ -22,12 +22,12 @@ public abstract class MMLEvent implements Serializable {
 
 	public static final int MAX_TICK = 3840000;
 
-	// イベントの開始オフセット
+	// Start offset of the event
 	private int tickOffset;
 
 	protected MMLEvent(int tickOffset) {
 		if ( (tickOffset <= -MAX_TICK) || (tickOffset >= MAX_TICK)) {
-			// 負数側はdelayで使用している範囲もある.
+			// Part of the negative range is used by delay.
 			throw new IllegalTickOffsetException(tickOffset);
 		}
 		this.tickOffset = tickOffset;
@@ -49,7 +49,7 @@ public abstract class MMLEvent implements Serializable {
 	public abstract String toMMLString() throws MMLException;
 
 	/**
-	 * 挿入位置に基づいてTick位置を変換する
+	 * Converts a tick position based on the insertion point
 	 */
 	private static int shiftForInsert(int pos, int start, int tick) {
 		if (pos >= start) {
@@ -59,7 +59,7 @@ public abstract class MMLEvent implements Serializable {
 	}
 
 	/**
-	 * 削除区間に基づいてTick位置を変換する
+	 * Converts a tick position based on the removed range
 	 */
 	private static int shiftForRemove(int pos, int start, int end, int tick) {
 		if (pos >= end) {
@@ -71,7 +71,7 @@ public abstract class MMLEvent implements Serializable {
 	}
 
 	/**
-	 * tick長分を挿入する
+	 * Inserts the given tick length
 	 * @param list
 	 * @param startTick
 	 * @param tick
@@ -101,10 +101,10 @@ public abstract class MMLEvent implements Serializable {
 	}
 
 	/**
-	 * tick長の部分を削除して詰めます.
-	 * @param list 削除するMMLEventリスト. MMLEventList以外のList構造も可.
-	 * @param startTick 削除する位置
-	 * @param tick 削除するtick長
+	 * Removes the given tick length and closes the gap.
+	 * @param list list of MMLEvents to remove from. Lists other than MMLEventList are also allowed.
+	 * @param startTick position to remove from
+	 * @param tick tick length to remove
 	 */
 	public static void removeTick(List<? extends MMLEvent> list, int startTick, int tick) {
 		int endTick = startTick + tick;
@@ -141,7 +141,7 @@ public abstract class MMLEvent implements Serializable {
 			}
 		}
 
-		// removeAllだとうまくいかないので注意.
+		// Note: removeAll does not work correctly here.
 		for (MMLEvent event : deleteEvent) {
 			list.remove(event);
 		}

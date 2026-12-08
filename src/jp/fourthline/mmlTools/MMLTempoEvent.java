@@ -51,7 +51,7 @@ public final class MMLTempoEvent extends MMLEvent implements Cloneable {
 	}
 
 	/**
-	 * toString() でつくった文字列からオブジェクトを生成する.
+	 * Creates an object from a string made by toString().
 	 * @param str
 	 */
 	public static MMLTempoEvent fromString(String str) {
@@ -71,7 +71,7 @@ public final class MMLTempoEvent extends MMLEvent implements Cloneable {
 	}
 
 	/**
-	 * 指定されたListにオブジェクトを追加します.
+	 * Adds this object to the given List.
 	 * @param list
 	 */
 	public void appendToListElement(List<MMLTempoEvent> list) {
@@ -88,7 +88,7 @@ public final class MMLTempoEvent extends MMLEvent implements Cloneable {
 			}
 		}
 
-		// 連続で同じテンポであれば追加しない
+		// Don't add it if the tempo is the same as the previous one
 		if ( (index == 0) || (list.get(index-1).getTempo() != this.tempo) || !isFirst ) {
 			list.add(index, this);
 		}
@@ -129,7 +129,7 @@ public final class MMLTempoEvent extends MMLEvent implements Cloneable {
 	}
 
 	/**
-	 * テンポリスト中の最大テンポ値を取得します.
+	 * Gets the highest tempo in the tempo list.
 	 * @param tempoList
 	 * @return
 	 */

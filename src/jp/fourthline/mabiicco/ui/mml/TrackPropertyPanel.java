@@ -38,15 +38,15 @@ public final class TrackPropertyPanel extends JPanel {
 	private final JSlider panpotSlider = new JSlider();
 	private final JSpinner volumeSpinner = NumberSpinner.createSpinner(0, 0, 127, 1);
 
-	// 楽器部のオプション
+	// Options for the instrument section
 	private final MMLOutputOptions instOption;
 
-	// 歌部のオプション
+	// Options for the song section
 	private final MMLOutputOptions songOption;
 
-	// Nコマンド無効化オプション
+	// Option to disable the N command
 	private final JCheckBox disableNoptCheckBox = UIUtils.createCheckBox("track_property.disable_nopt", true);
-	// テンポをメロディに限定するオプション
+	// Option to limit tempo to the melody
 	private final JCheckBox tempoOnlyMelodyCheckBox = UIUtils.createCheckBox("track_property.tempo_only_melody", true);
 
 	private final IMMLManager mmlManager;
@@ -73,14 +73,14 @@ public final class TrackPropertyPanel extends JPanel {
 	private void initialize() {
 		setLayout(null);
 
-		// トラック名
+		// Track name
 		add(newJLabel(AppResource.appText("track_property.trackname"), 20, 3, 100, 14));
 		trackNameField.setBounds(120, 0, 200, 19);
 		trackNameField.setEditable(true);
 		add(trackNameField);
 		trackNameField.setColumns(10);
 
-		// パンポット
+		// Panpot
 		panpotSlider.setSnapToTicks(true);
 		panpotSlider.setPaintTicks(true);
 		panpotSlider.setMinorTickSpacing(4);
@@ -111,12 +111,12 @@ public final class TrackPropertyPanel extends JPanel {
 		add(volumeResetButton);
 		add(newJLabel(AppResource.appText("track_property.volume"), 20, 83, 100, 14));
 
-		// MML出力オプション（楽器部）
+		// MML output options (instrument section)
 		add(instOption.createMMLOptionPanel("track_property.mmlOptions1", 5, 120));
-		// MML出力オプション（歌部）
+		// MML output options (song section)
 		add(songOption.createMMLOptionPanel("track_property.mmlOptions2", 5, 210));
 
-		// N最適化無効オプション
+		// Option to disable N optimization
 		JPanel disableNoptPanel = UIUtils.createTitledPanel("track_property.opt_option");
 		disableNoptPanel.setBounds(5, 300, 340, 70);
 		disableNoptCheckBox.setBounds(20, 20, 240, 20);
@@ -125,7 +125,7 @@ public final class TrackPropertyPanel extends JPanel {
 		disableNoptPanel.add(tempoOnlyMelodyCheckBox);
 		add(disableNoptPanel);
 
-		// 初期値設定
+		// Set the initial values
 		int commonStartOffset = track.getCommonStartOffset();
 		trackNameField.setText(track.getTrackName());
 		panpotSlider.setValue(track.getPanpot());
@@ -156,7 +156,7 @@ public final class TrackPropertyPanel extends JPanel {
 			track.setStartDelta( instOption.getStartOffset() - commonStartOffset);
 			track.setStartSongDelta( songOption.getStartOffset() - commonStartOffset);
 		}  catch (IllegalArgumentException e) {
-			// エラーメッセージの表示.
+			// Show the error message.
 			JOptionPane.showMessageDialog(this, AppResource.appText("error.startOffset"), AppResource.getAppTitle(), JOptionPane.WARNING_MESSAGE);
 			return;
 		}
@@ -189,7 +189,7 @@ public final class TrackPropertyPanel extends JPanel {
 	}
 
 	/**
-	 * MML出力オプション要素
+	 * MML output option elements
 	 */
 	private class MMLOutputOptions {
 		private final JSpinner startOffsetSpinner = NumberSpinner.createSpinner(0, 0, 96*4096, 1);
@@ -208,7 +208,7 @@ public final class TrackPropertyPanel extends JPanel {
 		}
 
 		/**
-		 * MMLオプション系のパネルを生成する
+		 * Creates the MML option panel
 		 * @param title
 		 * @param x
 		 * @param y
@@ -262,7 +262,7 @@ public final class TrackPropertyPanel extends JPanel {
 		}
 
 		/**
-		 * スタートOffsetの表記更新
+		 * Updates the start offset label
 		 * @param o
 		 * @param tick
 		 */
@@ -284,7 +284,7 @@ public final class TrackPropertyPanel extends JPanel {
 		}
 
 		/**
-		 * 遅延補正の表記更新
+		 * Updates the delay correction label
 		 * @param o
 		 * @param tick
 		 * @param partIndex

@@ -68,7 +68,7 @@ public final class DLSLoader implements Comparator<File> {
 
 	private File fixFile(File file) {
 		if (!file.exists()) {
-			// 各Rootディレクトリを探索します.
+			// Search each root directory.
 			for (Path path : FileSystems.getDefault().getRootDirectories()) {
 				File aFile = new File(path.toString() + file.getPath());
 				if (aFile.exists()) {
@@ -82,12 +82,12 @@ public final class DLSLoader implements Comparator<File> {
 
 	private List<List<InstClass>> fileLoad(DoubleConsumer progress) {
 		List<PInputStream> ccList = new ArrayList<>();
-		fileList.forEach(f -> ccList.add(startLoad(f))); // 数は一致させる必要があるので、ccListにはnullが入っている場合もある。
+		fileList.forEach(f -> ccList.add(startLoad(f))); // The counts must match, so ccList may contain nulls.
 		var cfArray = ccList.stream().filter(t -> t != null).map(t -> t.cf).toArray(CompletableFuture[]::new);
 		var allOfFuture = CompletableFuture.allOf( cfArray );
 		int total = PInputStream.sumTotal(ccList);
 
-		// 完了待ちと進捗更新
+		// Wait for completion and update progress
 		while (!allOfFuture.isDone()) {
 			updateProgress(PInputStream.sumCurrent(ccList), total, progress);
 			try {
@@ -121,7 +121,7 @@ public final class DLSLoader implements Comparator<File> {
 	public List<File> load(DoubleConsumer progress, List<InstClass> insts, Map<File, List<InstClass>> instsMap) throws IOException {
 		var ccList = fileLoad(progress);
 
-		// 集計
+		// Aggregate
 		insts.clear();
 		instsMap.clear();
 		int size = fileList.size();

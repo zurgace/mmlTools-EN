@@ -9,7 +9,7 @@ import java.util.Optional;
 
 
 /**
- * 音符の時間変換値
+ * Time conversion values for notes
  * @author たんらる
  */
 public class MMLTicks {
@@ -61,19 +61,19 @@ public class MMLTicks {
 	boolean needTie;
 
 	/**
-	 * tick長をMML文字列に変換します.
-	 * @param noteName ノート名
-	 * @param tick tick長
+	 * Converts a tick length to an MML string.
+	 * @param noteName note name
+	 * @param tick tick length
 	 */
 	public MMLTicks(String noteName, int tick) {
 		this(noteName, tick, true);
 	}
 
 	/**
-	 * tick長をMML文字列に変換します.
-	 * @param noteName ノート名
-	 * @param tick tick長
-	 * @param needTie noteNameを連結するときに tie が必要かどうかを指定します. 休符 or 音量ゼロのときは, falseを指定してください.
+	 * Converts a tick length to an MML string.
+	 * @param noteName note name
+	 * @param tick tick length
+	 * @param needTie whether a tie is needed when joining noteName. Pass false for rests or zero velocity.
 	 */
 	public MMLTicks(String noteName, int tick, boolean needTie) {
 		this.noteName = noteName;
@@ -99,7 +99,7 @@ public class MMLTicks {
 	}
 
 	protected String makeMMLText(StringBuilder sb, int remTick) throws MMLException {
-		// 1~64の分割
+		// Split into 1-64
 		if (remTick > 0) {
 			for (int base = 1; base <= 64; base *= 2) {
 				int baseTick = getTick(""+base);
@@ -129,10 +129,10 @@ public class MMLTicks {
 	}
 
 	/**
-	 * noteNameとtickをMMLの文字列に変換します.
-	 * needTieがtrueのときは、'&amp;' による連結を行います.
-	 * @return MML文字列
-	 * @throws MMLException 変換に失敗した
+	 * Converts noteName and tick to an MML string.
+	 * When needTie is true, joins with '&amp;'.
+	 * @return MML string
+	 * @throws MMLException if the conversion failed
 	 */
 	public String toMMLText() throws MMLException {
 		int remTick = tick;
@@ -150,10 +150,10 @@ public class MMLTicks {
 	}
 
 	/**
-	 * Base長を使って変換します.　（調律用）
-	 * @param base 使用する調律指定
-	 * @return MML文字列
-	 * @throws MMLException 変換に失敗した
+	 * Converts using the base length. (for tuning)
+	 * @param base tuning setting to use
+	 * @return MML string
+	 * @throws MMLException if the conversion failed
 	 */
 	public String toMMLTextByBase(TuningBase base) throws MMLException {
 		int remTick = tick;

@@ -11,9 +11,9 @@ public final class Combination<T> {
 	private final List<List<T>> combinations;
 
 	/**
-	 * 配列データから組み合わせを作成します.
-	 * @param array  データ
-	 * @param r      組み合わせる個数
+	 * Creates combinations from array data.
+	 * @param array  data
+	 * @param r      number of items to combine
 	 */
 	public Combination(T[] array, int r) {
 		combinations = comb(array, 0, r);

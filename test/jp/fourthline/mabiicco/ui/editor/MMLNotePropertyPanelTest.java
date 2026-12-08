@@ -41,11 +41,11 @@ public final class MMLNotePropertyPanelTest {
 	}
 
 	private void assertCheckBoxStatus(String mml,
-			boolean velocityCheckBox,            // 音量コマンドチェックBox
-			boolean velocityValueField,          // 音量入力欄
-			boolean incDecrVelocityEditOption,   // 増減入力チェックBox
-			boolean tuningNoteCheckBox,          // 調律チェックBox
-			boolean tuningBaseList               // 調律設定
+			boolean velocityCheckBox,            // velocity command checkbox
+			boolean velocityValueField,          // velocity input field
+			boolean incDecrVelocityEditOption,   // increment/decrement checkbox
+			boolean tuningNoteCheckBox,          // tuning checkbox
+			boolean tuningBaseList               // tuning setting
 			) {
 		MMLEventList eventList = new MMLEventList(mml);
 		List<MMLNoteEvent> noteList = eventList.getMMLNoteEventList();
@@ -63,39 +63,39 @@ public final class MMLNotePropertyPanelTest {
 	public void test() {
 		assertCheckBoxStatus(
 				"abc",
-				true,    // 音量コマンドチェックBox
-				false,   // 音量入力欄
-				false,   // 増減入力チェックBox
-				true,    // 調律チェックBox
-				false);  // 調律設定
+				true,    // velocity command checkbox
+				false,   // velocity input field
+				false,   // increment/decrement checkbox
+				true,    // tuning checkbox
+				false);  // tuning setting
 		assertCheckBoxStatus(
 				"av5bc",
-				true,    // 音量コマンドチェックBox
-				true,    // 音量入力欄
-				false,   // 増減入力チェックBox
-				true,    // 調律チェックBox
-				false);  // 調律設定
+				true,    // velocity command checkbox
+				true,    // velocity input field
+				false,   // increment/decrement checkbox
+				true,    // tuning checkbox
+				false);  // tuning setting
 		assertCheckBoxStatus(
 				"al64b&b&b&b&b&b&b&bc",
-				true,    // 音量コマンドチェックBox
-				false,   // 音量入力欄
-				false,   // 増減入力チェックBox
-				false,   // 調律チェックBox
-				false);  // 調律設定
+				true,    // velocity command checkbox
+				false,   // velocity input field
+				false,   // increment/decrement checkbox
+				false,   // tuning checkbox
+				false);  // tuning setting
 		assertCheckBoxStatus(
 				"al64b&b&b&b&b&b&b&bc&c&c&c&c&c&c&c",
-				true,    // 音量コマンドチェックBox
-				false,   // 音量入力欄
-				false,   // 増減入力チェックBox
-				true,    // 調律チェックBox
-				true);   // 調律設定
+				true,    // velocity command checkbox
+				false,   // velocity input field
+				false,   // increment/decrement checkbox
+				true,    // tuning checkbox
+				true);   // tuning setting
 		assertCheckBoxStatus(
 				"al64b&b&b&b&b&b&b&bl32c&c&c&c&c&c&c&c",
-				true,    // 音量コマンドチェックBox
-				false,   // 音量入力欄
-				false,   // 増減入力チェックBox
-				false,   // 調律チェックBox
-				false);  // 調律設定
+				true,    // velocity command checkbox
+				false,   // velocity input field
+				false,   // increment/decrement checkbox
+				false,   // tuning checkbox
+				false);  // tuning setting
 	}
 
 	@Test
@@ -105,14 +105,14 @@ public final class MMLNotePropertyPanelTest {
 		MMLNoteEvent[] noteEvent = new MMLNoteEvent[] { noteList.get(1), noteList.get(2) };
 		MMLNotePropertyPanel panel = new MMLNotePropertyPanel(noteEvent, eventList);
 
-		// 音量コマンドが選択されていない状態.
+		// Velocity command not selected.
 		assertNotePropertyEnabled(panel, "velocityCheckBox", true);
 		assertNotePropertyEnabled(panel, "velocityValueField", false);
 		assertNotePropertyEnabled(panel, "onlySelectedNoteOption", true);
 		assertNotePropertyEnabled(panel, "incDecrVelocityEditOption", false);
 		assertNotePropertyEnabled(panel, "velocityValueField2", false);
 
-		// 音量コマンドを選択.
+		// Select the velocity command.
 		setNotePropertySelected(panel, "velocityCheckBox", true);
 		panel.actionPerformed(null);
 		assertNotePropertyEnabled(panel, "velocityCheckBox", true);
@@ -121,7 +121,7 @@ public final class MMLNotePropertyPanelTest {
 		assertNotePropertyEnabled(panel, "incDecrVelocityEditOption", false);
 		assertNotePropertyEnabled(panel, "velocityValueField2", false);
 
-		// 選択したノートだけを変更.
+		// Change only the selected notes.
 		setNotePropertySelected(panel, "onlySelectedNoteOption", true);
 		panel.actionPerformed(null);
 		assertNotePropertyEnabled(panel, "velocityCheckBox", false);
@@ -130,7 +130,7 @@ public final class MMLNotePropertyPanelTest {
 		assertNotePropertyEnabled(panel, "incDecrVelocityEditOption", true);
 		assertNotePropertyEnabled(panel, "velocityValueField2", false);
 
-		// 増減量指定.
+		// Specify the increment/decrement amount.
 		setNotePropertySelected(panel, "incDecrVelocityEditOption", true);
 		panel.actionPerformed(null);
 		assertNotePropertyEnabled(panel, "velocityCheckBox", false);

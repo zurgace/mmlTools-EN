@@ -133,9 +133,9 @@ public final class TrackListTable extends JTable {
 	}
 
 	/**
-	 * MMLTrackのJTableを作成します.
+	 * Creates a JTable of MMLTracks.
 	 * @param trackList
-	 * @param checkBox trueであれば, 最初の列にチェックボックスを作成します.
+	 * @param checkBox if true, creates a checkbox in the first column.
 	 */
 	public TrackListTable(List<MMLTrack> trackList, boolean checkBox) {
 		super();
@@ -169,7 +169,7 @@ public final class TrackListTable extends JTable {
 	}
 
 	/**
-	 * 現在のチェック状態を表す配列を返します.
+	 * Returns an array of the current check states.
 	 * @return
 	 */
 	public boolean[] getCheckList() {
@@ -186,7 +186,7 @@ public final class TrackListTable extends JTable {
 	}
 
 	/**
-	 * count分の項目にチェックをつけます
+	 * Checks the first count items
 	 * @param count
 	 */
 	public void setInitialCheck(int count) {

@@ -67,7 +67,7 @@ public final class TrackTabbedPane extends JTabbedPane implements DragGestureLis
 			return;
 		}
 		if (MabiDLS.getInstance().getSequencer().isRunning()) {
-			// 再生中はドラッグ移動を許可しない
+			// Don't allow drag-moving during playback
 			return;
 		}
 		TrackTabbedPane tabbedPane = (TrackTabbedPane) c;

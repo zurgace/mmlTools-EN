@@ -165,7 +165,7 @@ public final class MMLInputPanel extends JPanel {
 	}
 
 	/**
-	 * トラック名を指定して、ダイアログを表示する.
+	 * Shows the dialog with the given track name.
 	 */
 	public void showDialog() {
 		showDialog(getClipboardString());
@@ -173,7 +173,7 @@ public final class MMLInputPanel extends JPanel {
 
 	public void showDialog(String mml) {
 		track = new MMLTrack().setMML(mml);
-		// 各パートが全て空であれば、ダイアログ表示しない。
+		// If every part is empty, don't show the dialog.
 		if ( track.isEmpty() ) {
 			return;
 		}

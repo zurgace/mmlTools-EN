@@ -50,7 +50,7 @@ import jp.fourthline.mmlTools.parser.MMLEventParser;
 
 
 /**
- * キーボード入力による編集.
+ * Editing by keyboard input.
  */
 public final class KeyboardEditor {
 
@@ -80,7 +80,7 @@ public final class KeyboardEditor {
 	private final CharKeyboard charKeyboard = new CharKeyboard();
 	private final MidiKeyboard midiKeyboard = new MidiKeyboard();
 
-	/** 単音/和音入力は排他 */
+	/** Single-note and chord input are mutually exclusive */
 	private IKeyboardAction currentAction = null;
 
 	private final Frame parentFrame;
@@ -113,7 +113,7 @@ public final class KeyboardEditor {
 		this.parentFrame = parentFrame;
 		dialog = new JDialog(parentFrame, appText("edit.keyboard.input"), true);
 
-		// laf更新反映のため.
+		// To reflect LAF updates.
 		ActionDispatcher.getInstance().addUpdateUIComponent(dialog);
 
 		initializePanel();
@@ -205,7 +205,7 @@ public final class KeyboardEditor {
 			velocityValueField.setValue(prevNote.getVelocity());
 		}
 
-		// 設定値にもっているMIDIデバイスを選択する.
+		// Select the MIDI device stored in the settings.
 		for (int i = 0; i < midiList.getItemCount(); i++) {
 			MidiDevice.Info info = midiList.getItemAt(i);
 			System.out.println("midi search > \""+initialMidiName+"\" \""+info.getName()+"\"");
@@ -234,8 +234,8 @@ public final class KeyboardEditor {
 	}
 
 	/**
-	 * MIDI入力モードを変更する. 入力中のモード変更は禁止する.
-	 * @param chordInput    単音は false, 和音は true.
+	 * Changes the MIDI input mode. Changing the mode while inputting is not allowed.
+	 * @param chordInput    false for single notes, true for chords.
 	 */
 	public void changeEditor(boolean chordInput) {
 		if (currentAction == null) {
@@ -247,7 +247,7 @@ public final class KeyboardEditor {
 	}
 
 	/**
-	 * MIDI入力モードに基づいてボタンの選択状態を設定する.
+	 * Sets the button selection state based on the MIDI input mode.
 	 */
 	private void selectMidiModeButton() {
 		boolean chordInput = MabiIccoProperties.getInstance().midiChordInput.get();
@@ -268,7 +268,7 @@ public final class KeyboardEditor {
 	}
 
 	/**
-	 * キーボード/MIDI: 単音入力
+	 * Keyboard/MIDI: single-note input
 	 */
 	private final class CharKeyboard implements KeyListener, IKeyboardAction {
 		private MMLNoteEvent editNote = null;
@@ -477,7 +477,7 @@ public final class KeyboardEditor {
 					return;
 				}
 				char code = e.getKeyChar();
-				// スペースキーは現在の入力に対して実施する.
+				// The space key applies to the current input.
 				if (code == ' ') {
 					if (currentAction != null) {
 						currentAction.addTick();
@@ -522,7 +522,7 @@ public final class KeyboardEditor {
 	}
 
 	/**
-	 * MIDI: 和音入力
+	 * MIDI: chord input
 	 */
 	private final class MidiKeyboard implements IKeyboardAction {
 		private final ArrayList<MMLNoteEvent> chord = new ArrayList<>();
@@ -619,7 +619,7 @@ public final class KeyboardEditor {
 	}
 
 	/**
-	 * MIDIデバイスからのイベント処理を行います.
+	 * Handles events from the MIDI device.
 	 */
 	private final class MidiEventListener implements Receiver, ActionListener {
 		private MidiDevice midiDevice = null;
@@ -672,7 +672,7 @@ public final class KeyboardEditor {
 					action.pressNote(note);
 					break;
 				}
-				// data2 == 0 は Note Off.
+				// data2 == 0 means Note Off.
 			case ShortMessage.NOTE_OFF:
 				action.releaseNote(note);
 				break;

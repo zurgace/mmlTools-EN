@@ -65,7 +65,7 @@ public final class MMLScorePropertyPanel extends JPanel {
 		timeCount.setBounds(125, 102, 63, 19);
 		timeBase.setBounds(214, 102, 63, 19);
 
-		timeBase.setMaximumRowCount(4);   // JComboBoxの性能劣化対策
+		timeBase.setMaximumRowCount(4);   // workaround for JComboBox performance degradation
 
 		add(timeCount);
 		add(timeBase);
@@ -90,7 +90,7 @@ public final class MMLScorePropertyPanel extends JPanel {
 	}
 
 	/**
-	 * ダイアログを表示する.
+	 * Shows the dialog.
 	 */
 	public void showDialog(JFrame parent, MMLScore score, IFileState fileState) {
 		titleField.setText(score.getTitle());

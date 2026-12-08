@@ -34,7 +34,7 @@ public final class MMLTicksTest {
 	}
 
 	/**
-	 * 不要文字の無視.
+	 * Ignores unneeded characters.
 	 */
 	@Test
 	public void test_getTick9dotAN() throws MMLException {
@@ -44,7 +44,7 @@ public final class MMLTicksTest {
 	}
 
 	/**
-	 * 変換できない.
+	 * Cannot be converted.
 	 */
 	@Test(expected = MMLException.class)
 	public void test_getTick65() throws MMLException {
@@ -52,7 +52,7 @@ public final class MMLTicksTest {
 	}
 
 	/**
-	 * 調律符生成.
+	 * Tuning note generation.
 	 */
 	@Test
 	public void test_toMMLTextByBase() throws MMLException {
@@ -72,7 +72,7 @@ public final class MMLTicksTest {
 	}
 
 	/**
-	 * &の連結なし調律.
+	 * Tuning without & joining.
 	 */
 	@Test
 	public void test_toMMLTextByBaseR() throws MMLException {
@@ -82,7 +82,7 @@ public final class MMLTicksTest {
 	}
 
 	/**
-	 * 数Tickオーバーの調律符1
+	 * Tuning note a few ticks over 1
 	 */
 	@Test
 	public void test_toMMLTextByBaseE1() throws MMLException {
@@ -92,7 +92,7 @@ public final class MMLTicksTest {
 	}
 
 	/**
-	 * 数Tickオーバーの調律符2
+	 * Tuning note a few ticks over 2
 	 */
 	@Test
 	public void test_toMMLTextByBaseE2() throws MMLException {

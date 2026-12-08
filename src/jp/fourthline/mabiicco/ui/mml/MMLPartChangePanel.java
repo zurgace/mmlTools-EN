@@ -36,7 +36,7 @@ import javax.swing.border.LineBorder;
 import java.awt.Color;
 
 /**
- * パート入れ替え
+ * Part swap
  */
 public final class MMLPartChangePanel extends JPanel {
 	private static final long serialVersionUID = 8558159209741558854L;
@@ -93,7 +93,7 @@ public final class MMLPartChangePanel extends JPanel {
 			dialog.setVisible(false);
 		});
 
-		/* 入れ替え元 */
+		/* Source */
 		JPanel applyPanel = new JPanel();
 		applyPanel.setBorder(new TitledBorder(new LineBorder(new Color(128, 128, 128), 1, true), AppResource.appText("part_change.src"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		applyPanel.setBounds(12, 10, 414, 63);
@@ -122,7 +122,7 @@ public final class MMLPartChangePanel extends JPanel {
 			}
 		}
 
-		/* 入れ替え先 */
+		/* Destination */
 		JPanel destSelectPanel = new JPanel();
 		destSelectPanel.setBorder(new TitledBorder(new LineBorder(new Color(128, 128, 128), 1, true), AppResource.appText("part_change.dest"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		destSelectPanel.setBounds(12, 83, 414, 246);
@@ -160,7 +160,7 @@ public final class MMLPartChangePanel extends JPanel {
 			}
 		});
 
-		/* 実行内容 */
+		/* Method */
 		JPanel executePanel = new JPanel();
 		executePanel.setBorder(new TitledBorder(new LineBorder(new Color(128, 128, 128), 1, true), AppResource.appText("part_change.method"), TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		executePanel.setBounds(12, 339, 414, 63);
@@ -213,7 +213,7 @@ public final class MMLPartChangePanel extends JPanel {
 	}
 
 	/**
-	 * 処理先のMMLEventListを取得する.
+	 * Gets the destination MMLEventList.
 	 * @return
 	 */
 	private MMLEventList getToPart() {
@@ -231,7 +231,7 @@ public final class MMLPartChangePanel extends JPanel {
 	}
 
 	/**
-	 * 区間表示の更新
+	 * Updates the range display
 	 */
 	private void updateRange() {
 		String str = "";
@@ -272,7 +272,7 @@ public final class MMLPartChangePanel extends JPanel {
 	}
 
 	/**
-	 * ダイアログを表示する.
+	 * Shows the dialog.
 	 */
 	public void showDialog() {
 		if (mmlManager.getActiveMMLPart() != null) {

@@ -58,7 +58,7 @@ import jp.fourthline.mmlTools.core.ResourceLoader;
 import jp.fourthline.mmlTools.parser.MMLEventParser;
 
 /**
- * ドラム変換 (General MIDI -> Mabi)
+ * Drum conversion (General MIDI -> Mabi)
  */
 public final class DrumConverter {
 	private final Map<KeyMap, KeyMap> defaultMap = new HashMap<>();
@@ -155,14 +155,14 @@ public final class DrumConverter {
 		drumMap.put(null, n);
 		defaultMap.putAll(drumMap);
 
-		// 不足しているMabiMapをここで作ってしまえばよいのでは.
+		// Maybe just build the missing MabiMap here.
 		var key = List.of("C", "C+", "D", "D+", "E", "F", "F+", "G", "G+", "A", "A+", "B");
 		for (int i = 2; i < 7; i++) {
 			for (var t : key) {
 				var m = new KeyMap("O"+i+t, "<UNKNOWN>", inst);
 				if (!mabiMap.containsKey(m.key)) {
 					if (m.name.isPresent()) {
-						// 音データがあるけど名前がわからない.
+						// There is sound data, but the name is unknown.
 						throw new IllegalStateException("unknown: " + key);
 					}
 					mabiMap.put(m.key, m);
@@ -170,12 +170,12 @@ public final class DrumConverter {
 			}
 		}
 
-		// カスタム設定のロード.
+		// Load the custom settings.
 		loadData();
 	}
 
 	/**
-	 * DrumConvertの対象となるドラムタイムの楽器であるかどうかを判定する.
+	 * Checks whether the track's instrument is a drum type that DrumConvert applies to.
 	 * @param track
 	 * @return
 	 */
@@ -201,11 +201,11 @@ public final class DrumConverter {
 	}
 
 	/**
-	 * ドラム変換を行う.
+	 * Performs the drum conversion.
 	 * @param mmlManager
 	 * @param trackIndex
 	 * @param partIndex
-	 * @return  変更した場合はtrueを返す
+	 * @return  true if anything was changed
 	 */
 	private boolean convert(IMMLManager mmlManager, int trackIndex, int partIndex) {
 		boolean update = false;
@@ -226,7 +226,7 @@ public final class DrumConverter {
 				int tickOffset = data.getTickOffset();
 				var noteEvent = eventList.searchOnTickOffset(tickOffset);
 				if ((noteEvent.getTickOffset() == tickOffset) && (noteEvent.getTick() == data.getTick())) {
-					// 同じTickOffsetに同じTickのノートがあれば, インポートしたデータを基準に変換する.
+					// If there is a note with the same tick at the same TickOffset, convert based on the imported data.
 					var key = midMap.get(data.getNote());
 					var item = drumMap.get(key);
 					if (noteEvent.getNote() != item.key) {
@@ -395,7 +395,7 @@ public final class DrumConverter {
 			comboPanel.add(comboButtonPanel, BorderLayout.SOUTH);
 			comboPanel.add(cp4, BorderLayout.CENTER);
 
-			// 変換Map
+			// Conversion map
 			JScrollPane scrollPane = new JScrollPane(table);
 			scrollPane.setPreferredSize(new Dimension(600, 400));
 			JPanel convertMapPanel = UIUtils.createTitledPanel("drum_convert.map", new BorderLayout());
@@ -403,7 +403,7 @@ public final class DrumConverter {
 			JLabel gmDesc = new JLabel(" * GM: General MIDI");
 			convertMapPanel.add(gmDesc, BorderLayout.SOUTH);
 
-			// 実行パネル
+			// Action panel
 			JPanel execPanel = new JPanel(new BorderLayout());
 			JPanel execPanel2 = new JPanel();
 			JPanel execPanel3 = new JPanel();

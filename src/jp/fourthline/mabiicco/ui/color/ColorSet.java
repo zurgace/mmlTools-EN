@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.function.Supplier;
 
 /**
- * ライトカラーとダークカラーのセット
+ * A pair of light and dark colors
  */
 public final class ColorSet implements Supplier<Color> {
 

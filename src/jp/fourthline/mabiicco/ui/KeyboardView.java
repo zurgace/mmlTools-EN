@@ -38,7 +38,7 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 
 	private InstClass relativeInst = null;
 
-	// オクターブ変化量
+	// Octave shift
 	private final int octDelta;
 
 	private final Color borderColor = new Color(0.3f, 0.3f, 0.3f);
@@ -50,8 +50,8 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 
 	/**
 	 * Create the panel.
-	 * @param manager 関連付けるIMMLManager
-	 * @param pianoRollView 関連付けるPianoRollView
+	 * @param manager the IMMLManager to associate
+	 * @param pianoRollView the PianoRollView to associate
 	 */
 	public KeyboardView(IMMLManager manager, final PianoRollView pianoRollView) {
 		this.mmlManager = manager;
@@ -85,8 +85,8 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 	}
 
 	/**
-	 * 1オクターブ 12 x 6
-	 * 9オクターブ分つくると、648
+	 * 1 octave = 12 x 6
+	 * 9 octaves = 648
 	 */
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -105,7 +105,7 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 		paintOverlapRange(g2);
 		paintPlayNote(g2);
 
-		// 残りの領域があれば塗りつぶす
+		// Fill any remaining area
 		if (height < getHeight()) {
 			g2.setColor(backgroundColor.get());
 			g2.fillRect(0, height+1, HEADER_WIDTH, getHeight() - height);
@@ -131,7 +131,7 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 	}
 
 	private void paintPlayNote(Graphics2D g) {
-		int[] yAdd = { -2, -2, -1, -2, 1, -3, -2, -2, -1, 0, 0, 2 }; // 補正値
+		int[] yAdd = { -2, -2, -1, -2, 1, -3, -2, -2, -1, 0, 0, 2 }; // correction values
 		if (playNote == null) {
 			return;
 		}
@@ -153,7 +153,7 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 		int octHeight = pianoRollView.getNoteHeight() * 12;
 		int yLimit = pianoRollView.getTotalHeight();
 
-		// ド～シのしろ鍵盤
+		// White keys C through B
 		g.setColor(borderColor);
 
 		int startY = octHeight * pos;
@@ -164,7 +164,7 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 			g.drawRect(0, (int)(startY+y1), 40, (int)(y2-y1));
 		}
 
-		// 黒鍵盤
+		// Black keys
 		int[] black_posIndex = {
 				1, // A#
 				2, // G#
@@ -185,11 +185,11 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 			g.drawRect(0, y, 20, height);
 		}
 
-		// グリッド
+		// Grid
 		g.setColor(octaveBorderColor);
 		g.drawLine(40, startY, HEADER_WIDTH, startY);
 
-		// オクターブ
+		// Octave
 		int y = startY + octHeight;
 		if (y < yLimit) {
 			char[] o_char = { 'o', posText };
@@ -205,7 +205,7 @@ public final class KeyboardView extends JPanel implements IPlayNote {
 		}
 
 		if (!MabiIccoProperties.getInstance().enableEdit.get()) {
-			// 編集モードでなければ表示しない
+			// Don't show unless in edit mode
 		} else if (MabiIccoProperties.getInstance().instAttr.get()) {
 			int totalHeight = pianoRollView.getTotalHeight();
 			int height = pianoRollView.getNoteHeight();

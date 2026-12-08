@@ -40,67 +40,67 @@ public final class MabiIccoProperties {
 	private final static String CONFIG_FILE = ".mabiicco.config";
 
 
-	/** 最近開いたファイル */
+	/** Recently opened file */
 	private static final String RECENT_FILE = "app.recent_file";
 
-	/** DLSファイル */
+	/** DLS file */
 	private final StringProperty dls_file = new StringProperty("app.dls_file", AppResource.appText("default.dls_file"));
 
-	/** ウィンドウ最大化 */
+	/** Window maximized */
 	public final Property<Boolean> windowMaximize = new BooleanProperty("window.maximize", false);
 
-	/** ウィンドウ位置 x座標 */
+	/** Window position x coordinate */
 	private static final String WINDOW_X = "window.x";
 
-	/** ウィンドウ位置 y座標 */
+	/** Window position y coordinate */
 	private static final String WINDOW_Y = "window.y";
 
-	/** ウィンドウ位置 幅 */
+	/** Window width */
 	private static final String WINDOW_WIDTH = "window.width";
 
-	/** ウィンドウ位置 高さ */
+	/** Window height */
 	private static final String WINDOW_HEIGHT = "window.height";
 
-	/** ピアノロール表示の高さスケール */
+	/** Height scale of the piano roll view */
 	public final EnumProperty<PianoRollView.NoteHeight> pianoRollNoteHeight = new EnumProperty<>("view.pianoRoll.heightScale", PianoRollView.NoteHeight.values(), PianoRollView.NoteHeight.H8);
 
 	/** timeBox Index */
 	public final EnumProperty<TimeBox.Type> timebox = new EnumProperty<>("view.timeBox", TimeBox.Type.values(), TimeBox.Type.MEASURE);
 
-	/** 音源設定 Index */
+	/** Sound source setting index */
 	public final EnumProperty<SoundEnv> soundEnv = new EnumProperty<>("function.sound_env", SoundEnv.values(), SoundEnv.MABINOGI);
 
-	/** クリック再生機能の有効/無効 */
+	/** Enable/disable click play */
 	public final Property<Boolean> enableClickPlay = new BooleanProperty("function.enable_click_play", true);
 
-	/** テンポ表示の有効/無効 */
+	/** Enable/disable the tempo display */
 	public final Property<Boolean> enableViewTempo = new BooleanProperty("function.enable_view_tempo", true);
 
-	/** マーカー表示の有効/無効 */
+	/** Enable/disable the marker display */
 	public final Property<Boolean> enableViewMarker = new BooleanProperty("function.enable_view_marker", true);
 
-	/** 編集モード. 非編集時はアクティブパートなし, MMLのTextPanel非表示. */
+	/** Edit mode. When not editing, there is no active part and the MML TextPanel is hidden. */
 	public final Property<Boolean> enableEdit = new BooleanProperty("function.enable_edit", true);
 
-	/** 音源境界 */
+	/** Range boundary display */
 	public final Property<Boolean> viewRange = new BooleanProperty("view.pianoRoll.range", true);
 
-	/** 音源属性 */
+	/** Instrument attribute display */
 	public final Property<Boolean> instAttr = new BooleanProperty("view.instrument.attribute", true);
 
-	/** すべての音量を表示 */
+	/** Show all velocities */
 	public final Property<Boolean> showAllVelocity = new BooleanProperty("view.pianoRoll.show_all_velocity", false);
 
-	/** 音量線 */
+	/** Velocity line */
 	public final Property<Boolean> viewVelocityLine = new BooleanProperty("view.velocity.line", true);
 
-	/** ノートクリックによるアクティブパート切り替え */
+	/** Active part switching by note click */
 	public final Property<Boolean> activePartSwitch = new BooleanProperty("function.active_part_switch", false);
 
-	/** 精密なMML最適化 */
+	/** Precise MML optimization */
 //	public final Property<Boolean> enableMMLPreciseOptimize = new BooleanProperty("function.mml_precise_optimize", true, (t) -> MMLStringOptimizer.setEnablePreciseOptimize(t.booleanValue()));
 
-	/** MML最適化レベル */
+	/** MML optimization level */
 	public final EnumProperty<MMLOptimizeLevel> mmlOptimizeLevel = new EnumProperty<>("function.mml_optimize_level", MMLOptimizeLevel.values(), MMLOptimizeLevel.LV2, t -> t.change());
 
 	/** Midi Device */
@@ -109,21 +109,21 @@ public final class MabiIccoProperties {
 	/** Scale color */
 	public final EnumProperty<ScaleColor> scaleColor = new EnumProperty<>("scale.color", ScaleColor.values(), ScaleColor.C_MAJOR);
 
-	/** Midi キーボード 和音入力 */
+	/** MIDI keyboard chord input */
 	public final Property<Boolean> midiChordInput = new BooleanProperty("midi.chord_input", false);
 
-	/** ファイル履歴 */
+	/** File history */
 	public static final int MAX_FILE_HISTORY = 8;
 	private static final String FILE_HISTORY = "file.history";
 
-	/** 和音にテンポ出力を許可するかどうか */
-	// 2024/08/05 廃止.
+	/** Whether to allow tempo output to the harmony parts */
+	// Removed 2024/08/05.
 //	public final Property<Boolean> mmlTempoAllowChordPart = new BooleanProperty("function.mml_tempo_allow_chord_part", true, t -> MMLTrack.setTempoAllowChordPart(t.booleanValue()));
 
-	/** 打楽器モーション補正 */
+	/** Percussion motion correction */
 	public final Property<Boolean> percussionMotionFix = new BooleanProperty("function.percussion_motion_fix", false);
 
-	/** MML空補正 */
+	/** MML empty correction */
 	public final Property<String> mmlEmptyCorrection = new StringProperty("function.mml_empty_correction", AppResource.appText("mml.emptyCorrection.default"), t -> MMLText.setMelodyEmptyStr(t));
 
 	/** VZero Tempo */
@@ -135,24 +135,24 @@ public final class MabiIccoProperties {
 	/** LAF */
 	public final EnumProperty<Laf> laf = new EnumProperty<>("ui.laf", Laf.values(), Laf.LIGHT, t -> ColorSet.update(t.isLight()));
 
-	/** UIスケールを100%に固定する */
+	/** Fix the UI scale at 100% */
 	public final Property<Boolean> uiscaleDisable = new BooleanProperty("ui.scale_disable", false);
 
 	/** Overlap mode */
-	/* 2023/04/19 のアップデートにより、重複音が問題なくできるようになったので固定値へ変更 */
+	/* Since the 2023/04/19 update, overlapping notes work fine, so this is now a fixed value */
 	//	public final IndexProperty<OverlapMode> overlapMode = new IndexProperty<>("function.overlap_mode", OverlapMode.values(), OverlapMode.INST);
 	public final Property<OverlapMode> overlapMode = new FixedProperty<>(OverlapMode.ALL);
 
-	/** 内蔵音源を使用する */
+	/** Use the built-in sound source */
 	public final Property<Boolean> useDefaultSoundBank = new BooleanProperty("function.use_default_soundbank", false);
 
-	/** テンポ削除時にもTick変換のダイアログ表示をする */
+	/** Show the tick conversion dialog when deleting a tempo too */
 	public final Property<Boolean> enableTempoDeleteWithConvert = new BooleanProperty("function.tempoDeleteWithConvert", false);
 
-	/** マウスホイールによる横スクロール量 */
+	/** Horizontal scroll amount for the mouse wheel */
 	public final EnumProperty<MouseScrollWidth> mouseScrollWidth = new EnumProperty<>("function.mouse_scroll_width", MouseScrollWidth.values(), MouseScrollWidth.AUTO);
 
-	/** ファイルOpen時にMML再生成する (旧データとの比較をしない) */
+	/** Regenerate the MML when a file is opened (without comparing to the old data) */
 	public final Property<Boolean> reGenerateWithOpen = new BooleanProperty("function.reGenerateWithOpen", true);
 
 	/** Velocity Editor */
@@ -164,7 +164,7 @@ public final class MabiIccoProperties {
 	/** DrumConverter: custom map */
 	public final Property<String> drumConvertCustomMap = new StringProperty("function.drum_convert_custom_map");
 
-	/** 再生時のスクロール追従モード */
+	/** Scroll follow mode during playback */
 	public final EnumProperty<ScrollFollowMode> scrollFollowMode = new EnumProperty<>("function.scroll_follow_mode", ScrollFollowMode.values(), ScrollFollowMode.NORMAL);
 
 	public static MabiIccoProperties getInstance() {
@@ -386,7 +386,7 @@ public final class MabiIccoProperties {
 		}
 
 		private EnumProperty(String name, T[] values, T defaultValue, Consumer<T> optDo) {
-			super(name, defaultValue, null); // values代入前なので optDo処理は行わせない.
+			super(name, defaultValue, null); // values isn't assigned yet, so don't run optDo.
 			this.values = values;
 			this.optDo = optDo;
 			if (optDo != null) {

@@ -47,7 +47,7 @@ public class MabiIccoPropertiesTest {
 		String timeBox = "view.timeBox";
 		String soundEnv = "function.sound_env";
 
-		// 初期値
+		// Initial value
 		assertEquals("H8", obj.pianoRollNoteHeight.get().name());
 		assertEquals("MEASURE", obj.timebox.get().name());
 		assertEquals("MABINOGI", obj.soundEnv.get().name());
@@ -60,7 +60,7 @@ public class MabiIccoPropertiesTest {
 		assertEquals("MEASURE", obj.timebox.get().name());
 		assertEquals("MABINOGI", obj.soundEnv.get().name());
 
-		// 存在しない値
+		// Nonexistent value
 		properties.put(noteHeight, "H0");
 		properties.put(timeBox, "T0");
 		properties.put(soundEnv, "A0");
@@ -68,7 +68,7 @@ public class MabiIccoPropertiesTest {
 		assertEquals("MEASURE", obj.timebox.get().name());
 		assertEquals("MABINOGI", obj.soundEnv.get().name());
 
-		// Index値による指定
+		// Specified by index
 		properties.put(noteHeight, "4");
 		properties.put(timeBox, "1");
 		properties.put(soundEnv, "1");
@@ -76,7 +76,7 @@ public class MabiIccoPropertiesTest {
 		assertEquals("TIME", obj.timebox.get().name());
 		assertEquals("ARCHEAGE", obj.soundEnv.get().name());
 
-		// Index値による指定 (範囲外)
+		// Specified by index (out of range)
 		properties.put(noteHeight, "5");
 		properties.put(timeBox, "-1");
 		properties.put(soundEnv, "10000");

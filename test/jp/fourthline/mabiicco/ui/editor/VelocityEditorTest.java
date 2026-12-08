@@ -61,7 +61,7 @@ public final class VelocityEditorTest extends UseLoadingDLS {
 		editor = (MMLEditor) getField("editor");
 		velocityEditor = (VelocityEditor) getField("velocityEditor");
 
-		// 別のトラック
+		// Another track
 		obj.addMMLTrack(new MMLTrack().setMML("MML@,rv0<c;"));
 		obj.addMMLTrack(new MMLTrack());
 
@@ -72,7 +72,7 @@ public final class VelocityEditorTest extends UseLoadingDLS {
 		mmlpart.addMMLNoteEvent(new MMLNoteEvent(53, 48, 96+96+48, 10));
 		mmlpart.addMMLNoteEvent(new MMLNoteEvent(54, 48, 96+96+96, 11));
 
-		// 別のパート
+		// Another part
 		obj.getActiveTrack().getMMLEventAtIndex(2).addMMLNoteEvent(new MMLNoteEvent(48, 48, 96, 1));
 
 
@@ -134,38 +134,38 @@ public final class VelocityEditorTest extends UseLoadingDLS {
 
 		assertEquals(expects[0], velocityEditor.getEditMode().getEditNoteMap().toString());
 
-		// 右方向
+		// Rightward
 		testAction(velocityEditor, MouseAction.PRESS, createMouseEvent(2, 30, true), true, expects[1]);
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(20, 30, true), true, expects[2]);  // 横移動
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(20, 60, true), true, expects[3]);  // 縦移動
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(20, 100, true), true, expects[4]); // 縦移動
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(40, 100, true), true, expects[5]); // 横移動
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 100, true), true, expects[6]); // 横移動
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, -20, true), true, expects[7]); // 縦移動 (out)
-		testAction(velocityEditor, MouseAction.EXIT, createMouseEvent(60, -20, true), true, expects[7]); // 縦移動 (exit)
-		testAction(velocityEditor, MouseAction.ENTER, createMouseEvent(60, 0, true), true, null); // 縦移動 (enter)
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 100, true), true, expects[6]); // 元の場所
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 400, true), true, expects[8]); // 縦移動 (out)
-		testAction(velocityEditor, MouseAction.EXIT, createMouseEvent(60, 400, true), true, expects[8]); // 縦移動 (exit)
-		testAction(velocityEditor, MouseAction.ENTER, createMouseEvent(60, 100, true), true, null); // 縦移動 (enter)
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 100, true), true, expects[6]); // 元の場所
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(20, 30, true), true, expects[2]);  // horizontal move
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(20, 60, true), true, expects[3]);  // vertical move
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(20, 100, true), true, expects[4]); // vertical move
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(40, 100, true), true, expects[5]); // horizontal move
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 100, true), true, expects[6]); // horizontal move
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, -20, true), true, expects[7]); // vertical move (out)
+		testAction(velocityEditor, MouseAction.EXIT, createMouseEvent(60, -20, true), true, expects[7]); // vertical move (exit)
+		testAction(velocityEditor, MouseAction.ENTER, createMouseEvent(60, 0, true), true, null); // vertical move (enter)
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 100, true), true, expects[6]); // back to the original position
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 400, true), true, expects[8]); // vertical move (out)
+		testAction(velocityEditor, MouseAction.EXIT, createMouseEvent(60, 400, true), true, expects[8]); // vertical move (exit)
+		testAction(velocityEditor, MouseAction.ENTER, createMouseEvent(60, 100, true), true, null); // vertical move (enter)
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 100, true), true, expects[6]); // back to the original position
 		testAction(velocityEditor, MouseAction.RELEASE, createMouseEvent(60, 100, true), false, expects[9]);
 		assertEquals(expectMML1, obj.getActiveTrack().getMabiMML());
 
 		mmlpart.getMMLNoteEventList().forEach(t -> t.setVelocity(15));
 
-		// 左方向
+		// Leftward
 		testAction(velocityEditor, MouseAction.PRESS, createMouseEvent(60, 100, true), true, expects[10]);
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(2, 30, true), true, expects[11]);    // 横移動
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(2, 30, true), true, expects[11]);    // horizontal move
 		testAction(velocityEditor, MouseAction.RELEASE, createMouseEvent(2, 30, true), false, expects[12]);
 		assertEquals(expectMML2, obj.getActiveTrack().getMabiMML());
 
 		mmlpart.getMMLNoteEventList().forEach(t -> t.setVelocity(15));
 
-		// 元の場所に戻るケース
+		// Case that returns to the original position
 		testAction(velocityEditor, MouseAction.PRESS, createMouseEvent(2, 100, true), true, expects[13]);
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 30, true), true, expects[14]);    // 横移動
-		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(2, 100, true), true, expects[15]);    // 横移動
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(60, 30, true), true, expects[14]);    // horizontal move
+		testAction(velocityEditor, MouseAction.DRAG, createMouseEvent(2, 100, true), true, expects[15]);    // horizontal move
 		testAction(velocityEditor, MouseAction.RELEASE, createMouseEvent(2, 100, true), false, expects[16]);
 		assertEquals(expectMML3, obj.getActiveTrack().getMabiMML());
 	}

@@ -61,8 +61,8 @@ import java.io.File;
 
 
 /**
- * メイン画面.
- * Menu, ツールバー, 主表示部 {@link MMLSeqView} を生成する.
+ * Main window.
+ * Creates the menu, toolbar and main display area {@link MMLSeqView}.
  */
 public final class MainFrame extends JFrame implements ComponentListener, ActionListener {
 	private static final long serialVersionUID = -7484797594534384422L;
@@ -78,13 +78,13 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 
 	private final MabiIccoProperties appProperties = MabiIccoProperties.getInstance();
 
-	/** シーケンス再生中に無効化する機能のリスト */
+	/** Functions to disable while the sequence is playing */
 	private final ArrayList<PlayStateComponent<?>> noplayFunctions = new ArrayList<>();
 
-	/** ショートカットキー情報 */
+	/** Shortcut key info */
 	private final Map<String, List<KeyStroke>> shortcutMap = new LinkedHashMap<>();
 
-	/** 状態が変化するメニューたち */
+	/** Menus whose state changes */
 	private PlayStateComponent<JMenuItem> reloadMenuItem = null;
 	private PlayStateComponent<JMenuItem> undoMenu = null;
 	private PlayStateComponent<JMenuItem> redoMenu = null;
@@ -108,7 +108,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 
 	/**
 	 * Create the frame.
-	 * @param listener 関連付けるActionListener
+	 * @param listener the ActionListener to associate
 	 */
 	public MainFrame(ActionListener listener, IEditStateObserver editStateObserver) {
 		this.listener = listener;
@@ -158,7 +158,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 		setRemoveRestsBetweenNotesEnable(false);
 		setXExport(false);
 
-		// 閉じるボタンへのアクション設定
+		// Set the action for the close button
 		setDefaultCloseOperation( DO_NOTHING_ON_CLOSE );
 		addWindowListener(new WindowAdapter() {
 			@Override
@@ -168,7 +168,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 
 			@Override
 			public void windowActivated(WindowEvent e) {
-				// ウィンドウがアクティベートされたときにペースト可能などを更新する.
+				// When the window is activated, update whether paste is possible etc.
 				editStateObserver.notifyUpdateEditState();
 			}
 		});
@@ -367,7 +367,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 		/************************* Setting Menu *************************/
 		JMenu settingMenu = new JMenu(appText("menu.setting"));
 		menuBar.add(settingMenu);
-		// 表示に関わる設定
+		// Display settings
 		UIUtils.createGroupMenu(settingMenu, "menu.noteHeight", appProperties.pianoRollNoteHeight);
 		UIUtils.createGroupMenu(settingMenu, "menu.scale_color", appProperties.scaleColor);
 		createCheckMenu(settingMenu, "view.tempo", appProperties.enableViewTempo);
@@ -380,7 +380,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 		createCheckMenu(settingMenu, "ui.scale_disable", appProperties.uiscaleDisable);
 		UIUtils.createGroupMenu(settingMenu, "ui.scroll_follow_mode", appProperties.scrollFollowMode);
 		settingMenu.add(new JSeparator());
-		// 機能に関わる設定
+		// Function settings
 		createCheckMenu(settingMenu, "edit.enable", appProperties.enableEdit);
 		createCheckMenu(settingMenu, "edit.active_part_switch", appProperties.activePartSwitch);
 		createCheckMenu(settingMenu, "clickPlayMenu", appProperties.enableClickPlay);
@@ -388,7 +388,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 		UIUtils.createGroupMenu(settingMenu, "ui.mouse_scroll_width", appProperties.mouseScrollWidth);
 		createCheckMenu(settingMenu, "velocity_editor", appProperties.velocityEditor);
 		settingMenu.add(new JSeparator());
-		// MML生成に関わる設定
+		// MML generation settings
 		//		createCheckMenu(settingMenu, "mml.precise_optimize", appProperties.enableMMLPreciseOptimize, ActionDispatcher.MML_GENERATE);
 		UIUtils.createGroupMenu(settingMenu, "mml.optimize_level", appProperties.mmlOptimizeLevel);
 		//		createCheckMenu(settingMenu, "mml.tempo_allow_chord_part", appProperties.mmlTempoAllowChordPart, ActionDispatcher.MML_GENERATE);
@@ -398,8 +398,8 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 		createMenuItem(settingMenu, "mml.emptyCorrection", ActionDispatcher.INPUT_EMPTY_CORRECTION, true);
 		createCheckMenu(settingMenu, "mml.regenerate_with_open", appProperties.reGenerateWithOpen);
 		settingMenu.add(new JSeparator());
-		// DLSに関わる設定
-		//		createGroupMenu(settingMenu, "menu.overlap_mode", appProperties.overlapMode);  // 2023/04/19 のアップデートにより、重複音が問題なくできるようになったので固定値へ変更
+		// DLS settings
+		//		createGroupMenu(settingMenu, "menu.overlap_mode", appProperties.overlapMode);  // Since the 2023/04/19 update, overlapping notes work fine, so this is now a fixed value
 		UIUtils.createGroupMenu(settingMenu, "menu.sound_env", appProperties.soundEnv);
 		createCheckMenu(settingMenu, "menu.useDefaultSoundbank", appProperties.useDefaultSoundBank, ActionDispatcher.SHOW_RESTART_DIALOG, true);
 		createMenuItem(settingMenu, "menu.select_dls", ActionDispatcher.SELECT_DLS, true);
@@ -436,7 +436,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 	}
 
 	/**
-	 * 有効/無効の設定ボタンを作成します.
+	 * Creates an enable/disable setting button.
 	 * @param settingMenu
 	 */
 	private void createCheckMenu(JMenu settingMenu, String itemName, MabiIccoProperties.Property<Boolean> property) {
@@ -538,17 +538,17 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 
 		toolBar.add(newToolBarSeparator());
 
-		// 編集ツール
+		// Edit tool
 		editToolButton = UIUtils.createGroupJToggleButton(toolBar, EditTool.values(), EditTool.NORMAL);
 		toolBar.add(newToolBarSeparator());
 
-		// ビューの拡大/縮小ツールボタン
+		// View zoom in/out tool buttons
 		createToolButton(toolBar, "view.scale.up", ActionDispatcher.VIEW_SCALE_UP, false);
 		createToolButton(toolBar, "view.scale.down", ActionDispatcher.VIEW_SCALE_DOWN, false);
 
-		// 編集ノートタイプ
+		// Edit note type
 		noteTypeSelect.setFocusable(false);
-		noteTypeSelect.addActionListener(this); // MainFrameでAction処理します.
+		noteTypeSelect.addActionListener(this); // MainFrame handles the action.
 		noteTypeSelect.setSelectedItem(NoteAlign.DEFAULT_ALIGN);
 		setEditAlign();
 		toolBar.add(noteTypeSelect);
@@ -569,11 +569,11 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 
 		toolBar.add(newToolBarSeparator());
 
-		// レベルモニター
+		// Level monitor
 		var soundMonitor = new LevelMonitor();
 		toolBar.add(soundMonitor);
 
-		// 発音数モニター
+		// Polyphony monitor
 		var ployMonitor = PolyphonyMonitor.getInstance().getTextField();
 		toolBar.add(ployMonitor);
 
@@ -623,7 +623,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 		return mmlSeqView;
 	}
 
-	// JFrameのイベント
+	// JFrame events
 	@Override
 	public void componentHidden(ComponentEvent e) {}
 
@@ -641,7 +641,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 	public void componentShown(ComponentEvent e) {}
 
 	/**
-	 * 再生中に各機能を無効化する。
+	 * Disables functions during playback.
 	 */
 	public void disableNoplayItems() {
 		for (PlayStateComponent<?> component : noplayFunctions) {
@@ -650,7 +650,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 	}
 
 	/**
-	 * 再生中に無効化されている機能を有効にする。
+	 * Re-enables the functions disabled during playback.
 	 */
 	public void enableNoplayItems() {
 		for (PlayStateComponent<?> component : noplayFunctions) {
@@ -682,32 +682,32 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 	}
 
 	/**
-	 * 再読み込みUIの有効化
-	 * @param b trueで再読み込みUIが有効
+	 * Enables the reload UI
+	 * @param b true to enable the reload UI
 	 */
 	public void setCanReloadFile(boolean b) {
 		reloadMenuItem.setEnabled(b);
 	}
 
 	/**
-	 * Undo-UIの有効化
-	 * @param b trueでUndo-UIが有効
+	 * Enables the Undo UI
+	 * @param b true to enable the Undo UI
 	 */
 	public void setCanUndo(boolean b) {
 		undoMenu.setEnabled(b);
 	}
 
 	/**
-	 * Redo-UIの有効化
-	 * @param b trueでRedo-UIが有効
+	 * Enables the Redo UI
+	 * @param b true to enable the Redo UI
 	 */
 	public void setCanRedo(boolean b) {
 		redoMenu.setEnabled(b);
 	}
 
 	/**
-	 * 上書き保存UIの有効化
-	 * @param b trueで上書き保存UIが有効
+	 * Enables the Save UI
+	 * @param b true to enable the Save UI
 	 */
 	public void setCanSaveFile(boolean b) {
 		saveMenuItem.setEnabled(b);
@@ -758,7 +758,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 	}
 
 	/**
-	 * 編集中ノート変更
+	 * Changes the note type being edited
 	 * @param index
 	 */
 	private void changeNoteTypeSelect(int index) {
@@ -767,7 +767,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 	}
 
 	/**
-	 * 編集ツールの変更
+	 * Changes the edit tool
 	 */
 	private void changeEditTool(int index) {
 		if ( (index >= 0) && (index < editToolButton.size()) ) {
@@ -835,7 +835,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 				() -> this.listener.actionPerformed(new ActionEvent(this, 0, ActionDispatcher.PLAY)),
 				appText("shortcut.play"));
 
-		// 編集ノート長選択
+		// Edit note length selection
 		for (var noteAlign : NoteAlign.values()) {
 			if (noteAlign.getKeyCodeList() != null) {
 				AtomicInteger i = new AtomicInteger();
@@ -847,7 +847,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 			}
 		}
 
-		// 編集ツール選択
+		// Edit tool selection
 		for (var tool : EditTool.values()) {
 			var keyCode = tool.getKeyCode();
 			createKeyAction("edit_tool." + tool.toString(),
@@ -880,7 +880,7 @@ public final class MainFrame extends JFrame implements ComponentListener, Action
 	}
 
 	/**
-	 * 再生時に無効化することのできるコンポーネント
+	 * Component that can be disabled during playback
 	 */
 	static final class PlayStateComponent<T extends JComponent> {
 		private boolean noplay = true;

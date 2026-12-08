@@ -13,7 +13,7 @@ import java.util.TreeMap;
 
 
 /**
- * MML解析
+ * MML parser
  * @author たんらる
  */
 public final class MelodyParser {
@@ -166,7 +166,7 @@ public final class MelodyParser {
 	}
 
 	/**
-	 * ノートのmin, maxを記録する
+	 * Records the note min and max
 	 * @param note
 	 */
 	private void noteMinMax(int note) {

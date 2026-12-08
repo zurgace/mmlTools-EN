@@ -62,7 +62,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 	private RangeMode rangeMode = RangeMode.SELECTED_PART;
 
 	/**
-	 * Velocity表示幅
+	 * Velocity display width
 	 */
 	public enum VelocityWidth implements SettingButtonGroupItem {
 		W2(2), W4(4), W6(6), W8(8), W10(10);
@@ -81,7 +81,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 	}
 
 	/**
-	 * 補助線用
+	 * For guide lines
 	 */
 	private static final BasicStroke dashStroke = new BasicStroke(1.0f, 
 			BasicStroke.CAP_BUTT, 
@@ -91,7 +91,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 			0.0f);
 
 	/**
-	 * ノート幅用
+	 * For note width
 	 */
 	private static final BasicStroke velocityDashStroke = new BasicStroke(1.0f, 
 			BasicStroke.CAP_BUTT, 
@@ -140,7 +140,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 	}
 
 	/**
-	 * Velocityに対応するyを算出する.
+	 * Calculates the y for a velocity.
 	 * @param velocity
 	 * @return
 	 */
@@ -149,7 +149,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 	}
 
 	/**
-	 * Velocityの高さを算出する.
+	 * Calculates the height for a velocity.
 	 * @param velocity
 	 * @return
 	 */
@@ -158,7 +158,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 	}
 
 	/**
-	 * Viewのyに対応するVelocityを算出する
+	 * Calculates the velocity for a y in the view
 	 * @param y
 	 * @return
 	 */
@@ -170,7 +170,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 	}
 
 	/**
-	 * TickをViewのxへ変換する.
+	 * Converts a tick to an x in the view.
 	 * @param tick
 	 * @return
 	 */
@@ -251,14 +251,14 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 			if (velocity < 0)  velocity = 0;
 			if (velocity > MMLNoteEvent.MAX_VOL) velocity = MMLNoteEvent.MAX_VOL;
 
-			// 実のノート長を点線で描画
+			// Draw the actual note length as a dotted line
 			int width = Math.max(2, pianoRollView.convertTicktoX( noteEvent.getTick() ));
 			if (x + velocityWidth() < x + width) {
 				int x2 = x + width - 1;
 				int y1 = velocityToY(velocity);
 				int y2 = velocityToY(0);
 				g.setColor(this.getBackground());
-				g.drawLine(x, y1, x2, y1);   // 横の補助線を上塗り
+				g.drawLine(x, y1, x2, y1);   // paint over the horizontal guide line
 
 				var oldStroke = g.getStroke();
 				g.setColor(rectColor);
@@ -268,7 +268,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 				g.setStroke(oldStroke);
 			}
 
-			// 現状用の表示
+			// Display for the current state
 			UIUtils.drawRect(g, rectColor, fillColor, x, velocityToY(velocity), velocityWidth(), velocityToH(velocity)+1);
 		}
 	}
@@ -379,16 +379,16 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 
 			@Override
 			void update(VelocityEditor velocityEditor, int x, int y) {
-				// xと前のxが大きく離れていたらループして複数処理する.
+				// If x is far from the previous x, loop and process several points.
 				int delta = velocityEditor.velocityWidth() / 2;
 				Point endPoint = new Point(x, y);
 				if (currentPoint.x <= x) {
-					// 右方向
+					// Rightward
 					for (int i = currentPoint.x; i < x - delta; i += delta) {
 						updateNoteVelocity(velocityEditor, endPoint, i);
 					}
 				} else {
-					// 左方向
+					// Leftward
 					for (int i = currentPoint.x; i > x + delta; i -= delta) {
 						updateNoteVelocity(velocityEditor, endPoint, i);
 					}
@@ -443,7 +443,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 			}
 
 			/**
-			 * マウス位置で対象ノートがある場合に上部に表示する
+			 * If there is a target note at the mouse position, show it on top
 			 * @param velocityEditor
 			 * @param g
 			 */
@@ -517,11 +517,11 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 
 				for (MMLNoteEvent noteEvent : activePart.getMMLNoteEventList()) {
 					int tickOffset = noteEvent.getTickOffset();
-					int x = velocityEditor.tickToX(tickOffset) + velocityEditor.velocityWidth() / 2 - 1;   // 真ん中で基準をとる
+					int x = velocityEditor.tickToX(tickOffset) + velocityEditor.velocityWidth() / 2 - 1;   // use the middle as the reference
 					int velocity = xtoVelocity(startPoint, endPoint, x);
 					if (velocity < 0)  velocity = 0;
 					if (velocity > MMLNoteEvent.MAX_VOL) velocity = MMLNoteEvent.MAX_VOL;
-					// 更新用の表示
+					// Display for the update
 					if (leftPoint().x <= x) {
 						if (rightPoint().x <= x) {
 							break;
@@ -664,7 +664,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 			var b1 = new ModeButton("P", EditMode.PENCIL_MODE, actionListener, group, true);
 			var b2 = new ModeButton("L", EditMode.LINE_MODE, actionListener, group);
 
-			// サブボタン
+			// Sub button
 			var bt = new JButton(new RightIcon(10));
 			bt.addActionListener(event -> {
 				var menu = new JPopupMenu();
@@ -673,7 +673,7 @@ public final class VelocityEditor extends JPanel implements MouseInputListener, 
 			});
 			bt.setFocusable(false);
 
-			// Rangeボタン
+			// Range button
 			var br = new JButton("R");
 			br.setToolTipText(AppResource.appText("velocity_editor.range_button"));
 			br.addActionListener(event -> {

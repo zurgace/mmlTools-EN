@@ -12,7 +12,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 /**
- * テキストをセクションに区切って扱います.
+ * Handles text split into sections.
  * [section-name]
  * text...
  */
@@ -25,7 +25,7 @@ public final class SectionContents {
 	}
 
 	/**
-	 * セクション名を取得します.
+	 * Gets the section name.
 	 * @return
 	 */
 	public String getName() {
@@ -33,7 +33,7 @@ public final class SectionContents {
 	}
 
 	/**
-	 * セクションコンテンツ（text...部分）を取得します.
+	 * Gets the section contents (the text... part).
 	 * @return
 	 */
 	public String getContents() {
@@ -41,7 +41,7 @@ public final class SectionContents {
 	}
 
 	/**
-	 * InputStreamからセクションのリストを作成します.
+	 * Creates a list of sections from an InputStream.
 	 * @param istream
 	 * @return
 	 */
@@ -50,7 +50,7 @@ public final class SectionContents {
 	}
 
 	/**
-	 * InputStreamからセクションのリストを作成します.
+	 * Creates a list of sections from an InputStream.
 	 * @param istream
 	 * @param charsetName
 	 * @return

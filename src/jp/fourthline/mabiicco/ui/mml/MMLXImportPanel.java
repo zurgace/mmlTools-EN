@@ -168,7 +168,7 @@ public final class MMLXImportPanel extends JPanel {
 	}
 
 	/**
-	 * ダイアログを表示する.
+	 * Shows the dialog.
 	 */
 	public void showDialog() {
 		dialog.getContentPane().add(this);
